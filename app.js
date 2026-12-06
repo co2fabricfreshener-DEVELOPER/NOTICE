@@ -6,9 +6,19 @@
 (function () {
   "use strict";
 
+  if (!window.ACTUS_CONFIG) {
+    window.ACTUS_CONFIG = {
+      BRAND: { DOMAIN: window.location.origin },
+      OPERATIONS: { WHATSAPP_NUMBER: "919876543210", UPI_ID: "actusx@upi", UPI_PAYEE_NAME: "ACTUS-X", UPI_PREPAID_DISCOUNT: 100, MIN_ORDER_VALUE: 749, CURRENCY: "₹", APPS_SCRIPT_URL: "" },
+      DEFAULT_CATALOG: [],
+      DEFAULT_BATCHES: {},
+      ORDER_STAGES: ["ORDER REGISTERED", "ATELIER QUALITY CHECK & SEALING", "DISPATCHED VIA COURIER", "IN TRANSIT", "DELIVERED — BEGIN NIGHT-BEFORE PROTOCOL"]
+    };
+  }
+
   const STATE = {
-    catalog: [...ACTUS_CONFIG.DEFAULT_CATALOG],
-    batches: { ...ACTUS_CONFIG.DEFAULT_BATCHES },
+    catalog: [...(ACTUS_CONFIG.DEFAULT_CATALOG || [])],
+    batches: { ...(ACTUS_CONFIG.DEFAULT_BATCHES || {}) },
     bag: loadBagFromStorage(),
     activePdpSku: null,
     diagnostic: {
