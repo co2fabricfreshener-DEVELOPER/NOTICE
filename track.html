@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACTUS-X | Track Order</title>
-  <meta name="theme-color" content="#F4F0E8" />
+  <title>NOTICE | Live Order Tracking</title>
+  <meta name="theme-color" content="#070709" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -17,8 +17,8 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-mark">
-        <img data-brand-logo src="./assets/brand-logo.png" alt="Brand Logo" class="brand-mark__logo" style="display:none;" />
-        <span class="brand-mark__word" data-brand-name>ACTUS-X</span>
+        <img data-brand-logo src="./assets/brand-logo.png" alt="NOTICE Logo" class="brand-mark__logo" style="display:none;" />
+        <span class="brand-mark__word" data-brand-name>NOTICE</span>
         <span class="brand-mark__tag">TRACKING</span>
       </a>
 
@@ -33,15 +33,15 @@
   <main class="portal-main">
     <div class="container">
       <div class="track-box">
-        <span class="mono-kicker">CUSTOMER DISPATCH PORTAL</span>
+        <span class="gold-kicker">CUSTOMER DISPATCH TELEMETRY</span>
         <h1 class="section-title">Track Your Order</h1>
         <p class="section-desc" style="margin-top:8px;">
-          Enter your Order ID (e.g., <strong>ORD-1042</strong>) to check sealing status, batch code, and courier tracking.
+          Enter your NOTICE Order Reference ID (e.g., <strong>NTC-1042</strong>) to inspect sealing status, batch certificate, and courier AWB telemetry.
         </p>
 
         <form id="trackOrderForm" class="track-search">
-          <input type="text" id="trackOrderInput" class="text-input" placeholder="ENTER ORDER ID (e.g., ORD-1042)" required />
-          <button type="submit" id="trackSubmitBtn" class="btn btn--primary">TRACK ORDER</button>
+          <input type="text" id="trackOrderInput" class="text-input" placeholder="ENTER ORDER ID (e.g., NTC-1042)" required />
+          <button type="submit" id="trackSubmitBtn" class="btn btn--gold">LOCATE DISPATCH</button>
         </form>
 
         <div id="trackError" class="form-error" hidden></div>
@@ -49,11 +49,11 @@
         <section id="trackResultSection" hidden>
           <div class="track-meta-grid">
             <div class="telemetry-box">
-              <span class="telemetry-box__label">ORDER ID</span>
+              <span class="telemetry-box__label">ORDER REFERENCE</span>
               <strong class="telemetry-box__val" id="trkOrderId">—</strong>
             </div>
             <div class="telemetry-box">
-              <span class="telemetry-box__label">BATCH CODE</span>
+              <span class="telemetry-box__label">ASSIGNED BATCH</span>
               <strong class="telemetry-box__val" id="trkBatch">—</strong>
             </div>
             <div class="telemetry-box">
@@ -66,12 +66,12 @@
             </div>
           </div>
 
-          <div id="trkCourierBox" style="padding:18px; background:var(--bg-card); border:1px solid var(--border-strong); margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;" hidden>
+          <div id="trkCourierBox" style="padding:18px; background:var(--bg-slate); border:1px solid var(--gold-border); margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;" hidden>
             <div>
               <span class="mono-label">COURIER PARTNER</span>
-              <strong id="trkCourierName">—</strong>
+              <strong id="trkCourierName" style="color:var(--gold-foil);">—</strong>
             </div>
-            <a id="trkAwbLink" href="#" target="_blank" rel="noopener" class="btn btn--primary">OPEN COURIER TRACKING ↗</a>
+            <a id="trkAwbLink" href="#" target="_blank" rel="noopener" class="btn btn--gold">OPEN COURIER TRACKING ↗</a>
           </div>
 
           <div class="stage-timeline" id="stageTimeline">
@@ -86,7 +86,7 @@
               <div class="stage-item__marker">02</div>
               <div>
                 <h3>ATELIER QUALITY CHECK &amp; SEALING</h3>
-                <p style="font-size:0.86rem; color:var(--text-muted);">Vessel inspected, batch-coded, and tamper-sealed.</p>
+                <p style="font-size:0.86rem; color:var(--text-muted);">Atomizer calibrated, batch-coded, and tamper-sealed.</p>
               </div>
             </div>
             <div class="stage-item" data-stage-index="2">
@@ -100,14 +100,14 @@
               <div class="stage-item__marker">04</div>
               <div>
                 <h3>IN TRANSIT</h3>
-                <p style="font-size:0.86rem; color:var(--text-muted);">On the way to your delivery pincode.</p>
+                <p style="font-size:0.86rem; color:var(--text-muted);">En route to your delivery pincode.</p>
               </div>
             </div>
             <div class="stage-item" data-stage-index="4">
               <div class="stage-item__marker">05</div>
               <div>
-                <h3>DELIVERED — READY FOR USE</h3>
-                <p style="font-size:0.86rem; color:var(--text-muted);">Hang garment, mist at 25 cm, and allow 60s flash-dry.</p>
+                <h3>DELIVERED — READY FOR PROTOCOL</h3>
+                <p style="font-size:0.86rem; color:var(--text-muted);">Mist strictly from 30–45 cm onto dark textiles and allow 60s flash-dry.</p>
               </div>
             </div>
           </div>
