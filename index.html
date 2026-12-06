@@ -3,41 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACTUS-X | Garment Care Utility Storefront</title>
-  <meta name="description" content="Industrial D5-Silicone Garment Care Utility Spray (HSN 3307). 0% Water Liquid Dry-Cleaning and 72-Hour Fiber Bond for fine textiles." />
-  <meta name="theme-color" content="#F4F0E8" />
+  <title>NOTICE | Textile &amp; Wardrobe Spray (HSN 3307)</title>
+  <meta name="description" content="NOTICE Textile & Wardrobe Spray (HSN 3307). 0% Water, Clear Perfume-Grade Solvent Liquid Dry-Cleaning and 72-Hour Fiber Bond in 10ml, 30ml, 250ml & 1 Litre vessels." />
+  <meta name="theme-color" content="#070709" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body data-page="storefront">
 
-  <!-- WARM ALABASTER INTRO CURTAIN (AUTO-CLOSES IN 2.0s OR ON CLICK) -->
-  <div id="introCurtain" class="intro-curtain" aria-hidden="true">
-    <button type="button" class="intro-curtain__skip" onclick="window.__closeIntro && window.__closeIntro()">SKIP INTRO →</button>
-    <div class="intro-curtain__ring">
-      <div class="intro-curtain__core"></div>
+  <!-- MAISON VEIL PRELOADER (1.6s GOLD FOIL REVEAL + INSTANT SKIP) -->
+  <div id="maisonVeil" class="maison-veil" aria-hidden="true">
+    <button type="button" class="maison-veil__skip" onclick="window.__closeVeil && window.__closeVeil()">SKIP INTRO →</button>
+    <div class="maison-veil__frame">
+      <div class="maison-veil__title" data-brand-name>NOTICE</div>
+      <div class="maison-veil__sub">0% WATER // CLEAR PERFUME-GRADE SOLVENT</div>
+      <div class="maison-veil__bar"><div class="maison-veil__progress"></div></div>
     </div>
-    <div class="intro-curtain__brand" data-brand-name>ACTUS-X</div>
-    <p class="intro-curtain__sub">0% WATER // D5-SILICONE LIQUID DRY-CLEANING</p>
   </div>
   <script>
     (function () {
-      var curtain = document.getElementById("introCurtain");
-      if (!curtain) return;
-      if (sessionStorage.getItem("brand_intro_seen") === "1") {
-        curtain.remove();
+      var veil = document.getElementById("maisonVeil");
+      if (!veil) return;
+      if (sessionStorage.getItem("notice_veil_seen") === "1") {
+        veil.remove();
         return;
       }
-      window.__closeIntro = function () {
-        sessionStorage.setItem("brand_intro_seen", "1");
-        curtain.classList.add("is-hidden");
-        setTimeout(function () { if (curtain.parentNode) curtain.remove(); }, 450);
+      window.__closeVeil = function () {
+        sessionStorage.setItem("notice_veil_seen", "1");
+        veil.classList.add("is-hidden");
+        setTimeout(function () { if (veil.parentNode) veil.remove(); }, 500);
       };
-      setTimeout(window.__closeIntro, 2000);
+      setTimeout(window.__closeVeil, 1650);
     })();
   </script>
 
@@ -45,8 +45,8 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-mark">
-        <img data-brand-logo src="./assets/brand-logo.png" alt="Brand Logo" class="brand-mark__logo" style="display:none;" />
-        <span class="brand-mark__word" data-brand-name>ACTUS-X</span>
+        <img data-brand-logo src="./assets/brand-logo.png" alt="NOTICE Logo" class="brand-mark__logo" style="display:none;" />
+        <span class="brand-mark__word" data-brand-name>NOTICE</span>
         <span class="brand-mark__tag">HSN 3307</span>
       </a>
 
@@ -60,73 +60,121 @@
   </header>
 
   <main>
-    <!-- HERO FOLD -->
+    <!-- HERO FOLD WITH INTERACTIVE GOLD MICRO-MIST CANVAS -->
     <section class="hero">
+      <canvas id="heroMistCanvas" aria-hidden="true"></canvas>
+
       <div class="container hero__grid">
-        <div>
-          <span class="mono-kicker">GARMENT CARE UTILITY SPRAY // HSN 3307</span>
-          <h1 class="hero__title">Stop washing clean clothes.</h1>
-          <p class="hero__sub">
-            0% Water. Industrial Cyclopentasiloxane (D5) Liquid Dry-Cleaning engineered for silk, zari, wool, and structured couture.
+        <div class="reveal-up is-visible">
+          <div class="scarcity-pill">
+            <span class="scarcity-dot"></span>
+            <span id="heroBatchBanner">BATCH 04 ALLOCATION — 38 OF 250 SERIALIZED VESSELS REMAINING</span>
+          </div>
+
+          <span class="gold-kicker" id="heroKicker">HAUTE TEXTILE CARE // HSN 3307</span>
+          <h1 class="hero__title" id="heroTitle">Stop washing clean clothes.</h1>
+          <p class="hero__sub" id="heroSubtitle">
+            0% Water. Clear Perfume-Grade Solvent Liquid Dry-Cleaning engineered to preserve dark couture, structured wool, and heirloom weaves without water rings or metallic tarnish.
           </p>
 
           <div class="hero__actions">
-            <a href="#collection" class="btn btn--primary">EXPLORE THE VESSELS</a>
-            <a href="#heat-simulator" class="btn btn--ghost">THERMAL PROJECTION</a>
+            <a href="#collection" class="btn btn--gold">EXPLORE 10ML – 1L VESSELS</a>
+            <a href="#olfactory-atelier" class="btn btn--ghost">4 SIGNATURE FLAVOURS</a>
           </div>
 
-          <!-- Uploaded Label / Notice Strip -->
           <div class="notice-strip" role="alert">
-            <img data-notice-sticker src="./assets/notice-sticker.png" alt="Notice Sticker" class="notice-sticker-img" style="display:none;" />
+            <img data-notice-sticker src="./assets/notice-sticker.png" alt="NOTICE Compliance Sticker" class="notice-sticker-img" style="display:none;" />
             <span data-notice-text>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
           </div>
         </div>
 
-        <div class="hero__vessel-stage" id="heroVesselStage">
+        <div class="hero__vessel-stage reveal-up is-visible" id="heroVesselStage">
           <img
             id="heroVesselImg"
             src="./assets/hero-vessel.webp"
-            alt="Primary D5-Silicone Garment Care Vessel"
+            alt="NOTICE Textile & Wardrobe Spray Vessel"
             class="hero__img"
-            data-vessel-label="PRIMARY VESSEL // 100ML"
           />
         </div>
       </div>
     </section>
 
-    <!-- 3 CLINICAL PERFORMANCE METRICS -->
-    <section class="proof-strip">
-      <div class="container proof-strip__grid">
-        <article class="stat-block">
-          <span class="stat-block__code">SPEC 01</span>
-          <h2 class="stat-block__value">60s Flash-Dry</h2>
-          <p class="stat-block__desc">Pure D5-silicone carrier volatilizes completely in 60 seconds with zero moisture rings on delicate silk or lining.</p>
-        </article>
+    <!-- CONTINUOUS EDITORIAL MARQUEE -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track" id="editorialMarquee"></div>
+    </div>
 
-        <article class="stat-block">
-          <span class="stat-block__code">SPEC 02</span>
-          <h2 class="stat-block__value">0% Zari Tarnish</h2>
-          <p class="stat-block__desc">Zero water formulation prevents metallic oxidation on antique gold zari, zardozi embroidery, and brocade.</p>
-        </article>
+    <!-- SECTION 1: INTERACTIVE 4-FLAVOUR OLFACTORY ATELIER -->
+    <section class="section" id="olfactory-atelier">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <span class="gold-kicker">4 DISTINCT OLFACTORY COMPOSITIONS</span>
+            <h2 class="section-title">The Flavour Architecture</h2>
+          </div>
+          <p class="section-desc">
+            Select any of our four signature compositions below to inspect its jewel-toned bottle label, olfactory pyramid, and recommended dark textile pairing.
+          </p>
+        </div>
 
-        <article class="stat-block">
-          <span class="stat-block__code">SPEC 03</span>
-          <h2 class="stat-block__value">72hr Fiber Bond</h2>
-          <p class="stat-block__desc">Aromatic Fiber Profile anchors inside the weave and activates dynamically with natural body warmth.</p>
-        </article>
+        <div class="flavour-atelier reveal-up">
+          <div class="flavour-tabs" id="flavourTabsList"></div>
+
+          <div class="label-preview-stage" id="flavourPreviewStage">
+            <div class="label-preview-inner">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+                <div>
+                  <span class="gold-kicker" id="flvCodeLabel" style="margin-bottom:4px;">NO. 01</span>
+                  <h3 id="flvTitle" style="font-family:var(--font-serif); font-size:2.2rem; line-height:1.1;">Velours Noir</h3>
+                  <p style="font-family:var(--font-mono); font-size:0.7rem; color:var(--gold-foil); margin-top:4px;">
+                    TEXTILE &amp; WARDROBE SPRAY • CLEAR PERFUME-GRADE SOLVENT
+                  </p>
+                </div>
+                <img id="flvStickerImg" src="" alt="Flavour Label" class="notice-sticker-img" style="display:none;" />
+              </div>
+
+              <div class="notes-grid">
+                <div>
+                  <span class="mono-label">TOP NOTES</span>
+                  <strong id="flvTopNotes" style="font-size:0.84rem;">—</strong>
+                </div>
+                <div>
+                  <span class="mono-label">HEART NOTES</span>
+                  <strong id="flvHeartNotes" style="font-size:0.84rem;">—</strong>
+                </div>
+                <div>
+                  <span class="mono-label">BASE FIBER BOND</span>
+                  <strong id="flvBaseNotes" style="font-size:0.84rem;">—</strong>
+                </div>
+              </div>
+
+              <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(244,239,230,0.16); font-size:0.86rem;">
+                <span class="mono-label">RECOMMENDED TEXTILE PAIRING</span>
+                <span id="flvIdealFor">—</span>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+              <span style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.08em;">
+                AVAILABLE ACROSS 10ML, 30ML, 250ML &amp; 1 LITRE VESSELS
+              </span>
+              <a href="#collection" class="btn btn--gold">SELECT VESSEL SIZE ↓</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- VESSEL COLLECTION GRID -->
+    <!-- SECTION 2: SEPARATE VESSEL COLLECTION (10ML | 30ML | 250ML | 1 LITRE) -->
     <section class="section" id="collection">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-up">
           <div>
-            <span class="mono-kicker">CALIBRATED VESSELS</span>
-            <h2 class="section-title">The Collection</h2>
+            <span class="gold-kicker">10ML • 30ML • 250ML • 1 LITRE</span>
+            <h2 class="section-title">The Vessel Collection</h2>
           </div>
           <p class="section-desc">
-            Select any vessel below to inspect fabric compatibility, Aromatic Fiber Profile notes, and order directly.
+            Each capacity is crafted with its own signature flavour, dedicated foil sticker, and calibrated micro-mist atomizer. You may also customize your flavour before adding to bag.
           </p>
         </div>
 
@@ -134,98 +182,92 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE HEAT SIMULATOR -->
-    <section class="section" id="heat-simulator">
+    <!-- SECTION 3: WARDROBE PRESERVATION ECONOMICS CALCULATOR -->
+    <section class="section" id="economics">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-up">
           <div>
-            <span class="mono-kicker">THERMAL ACTIVATION PHYSICS</span>
-            <h2 class="section-title">The Radiator Effect</h2>
+            <span class="gold-kicker">COUTURE PRESERVATION ECONOMICS</span>
+            <h2 class="section-title">Dry-Cleaning Burn vs. NOTICE</h2>
           </div>
           <p class="section-desc">
-            Slide from ambient closet temperature (24°C) to body heat activation (37°C) to observe D5 fiber diffusion.
+            Calculate how much harsh chemical dry-cleaning costs your wardrobe each year compared to preserving garments with NOTICE's Clear Perfume-Grade Solvent.
           </p>
         </div>
 
-        <div class="simulator-card">
-          <div class="simulator-canvas-wrap">
-            <canvas id="radiatorCanvas"></canvas>
-            <div class="simulator-hud">
-              <span class="mono-chip" id="simTempBadge">TEMP: 24.0°C — AMBIENT CLOSET</span>
-              <span class="mono-chip" id="simStateChip">D5 MATRIX: CLOSET DORMANCY</span>
+        <div class="economics-grid reveal-up">
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:24px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem;">
+                <label for="calcGarmentsSlider">GARMENTS DRY-CLEANED PER MONTH</label>
+                <strong id="calcGarmentsVal" style="color:var(--gold-foil);">8 GARMENTS</strong>
+              </div>
+              <input type="range" id="calcGarmentsSlider" class="range-slider" min="1" max="30" value="8" />
             </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem;">
+                <label for="calcCostSlider">AVG COST PER GARMENT (₹)</label>
+                <strong id="calcCostVal" style="color:var(--gold-foil);">₹450</strong>
+              </div>
+              <input type="range" id="calcCostSlider" class="range-slider" min="200" max="2500" step="50" value="450" />
+            </div>
+
+            <p style="font-size:0.82rem; color:var(--text-muted);">
+              *Repeated hydrocarbon/perc dry-cleaning strips natural silk luster and oxidizes metallic zari. NOTICE refreshes garments in 60 seconds with 0% water.
+            </p>
           </div>
 
-          <div class="simulator-controls">
-            <div class="slider-labels">
-              <span>24°C (AMBIENT CLOSET)</span>
-              <span class="mono-highlight" id="simTempDisplay">24.0°C</span>
-              <span>37°C (BODY HEAT ACTIVATION)</span>
+          <div style="background:var(--bg-obsidian); border:1px solid var(--gold-border); padding:28px; display:flex; flex-direction:column; gap:18px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <div style="padding:16px; background:var(--bg-slate); border:1px solid var(--border-hairline);">
+                <span class="mono-label">ANNUAL DRY-CLEANING EXPENSE</span>
+                <strong id="calcAnnualBurn" style="font-family:var(--font-mono); font-size:1.5rem; color:#FF8A8C;">₹43,200</strong>
+              </div>
+              <div style="padding:16px; background:var(--bg-slate); border:1px solid var(--gold-border);">
+                <span class="mono-label">250ML MASTER DECANTER</span>
+                <strong id="calcDecanterCost" style="font-family:var(--font-mono); font-size:1.5rem; color:var(--gold-foil);">₹2,299</strong>
+              </div>
             </div>
-            <input type="range" id="thermalSlider" class="range-slider" min="24" max="37" step="0.1" value="24" />
-          </div>
 
-          <div class="simulator-telemetry">
-            <div class="telemetry-box">
-              <span class="telemetry-box__label">THERMAL PROJECTION RADIUS</span>
-              <strong class="telemetry-box__val" id="simRadiusVal">0.15 METERS (CLOSET CONTAINED)</strong>
+            <div style="padding:16px; background:rgba(200,169,106,0.1); border:1px solid var(--gold-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span style="font-family:var(--font-mono); font-size:0.72rem;">ESTIMATED ANNUAL SAVINGS</span>
+              <strong id="calcNetSavings" style="font-family:var(--font-mono); font-size:1.25rem; color:var(--gold-bright);">₹40,901 / YR</strong>
             </div>
-            <div class="telemetry-box">
-              <span class="telemetry-box__label">VOLATILITY STATE</span>
-              <strong class="telemetry-box__val" id="simVolatilityVal">STABLE D5-SILICONE LATTICE</strong>
-            </div>
-            <div class="telemetry-box">
-              <span class="telemetry-box__label">72-HOUR FIBER BOND STATUS</span>
-              <strong class="telemetry-box__val" id="simBondVal">ANCHORED — ZERO OXIDATION</strong>
-            </div>
+
+            <button type="button" id="claimDecanterBtn" class="btn btn--gold btn--full">
+              ADD 250ML MASTER DECANTER TO BAG
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3-STEP APPLICATION PROTOCOL -->
+    <!-- SECTION 4: WARDROBE PROTOCOL (EDITABLE IN ADMIN) -->
     <section class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-up">
           <div>
-            <span class="mono-kicker">EFFORTLESS GARMENT CARE</span>
-            <h2 class="section-title">How to Apply</h2>
+            <span class="gold-kicker">ATELIER APPLICATION STANDARDS</span>
+            <h2 class="section-title">Wardrobe Protocol</h2>
           </div>
         </div>
 
-        <div class="protocol-grid">
-          <article class="protocol-step">
-            <span class="protocol-step__num">STEP 01</span>
-            <h3>Hang Garment</h3>
-            <p>Suspend your silk, wool, or formal garment freely on a hanger in open room air.</p>
-          </article>
-
-          <article class="protocol-step">
-            <span class="protocol-step__num">STEP 02</span>
-            <h3>Mist at 25 cm</h3>
-            <p>Deliver 3–4 fine passes across collars, cuffs, and inner linings from 25 cm distance.</p>
-          </article>
-
-          <article class="protocol-step">
-            <span class="protocol-step__num">STEP 03</span>
-            <h3>60s Flash-Dry</h3>
-            <p>Wait 60 seconds for complete dry-evaporation. Ready for immediate wear or closet storage.</p>
-          </article>
-        </div>
+        <div class="protocol-grid reveal-up" id="protocolGrid"></div>
       </div>
     </section>
 
-    <!-- BATCH VERIFICATION -->
+    <!-- SECTION 5: LABORATORY BATCH VERIFICATION -->
     <section class="section" id="batch-verify">
       <div class="container">
-        <div class="batch-box">
-          <span class="mono-kicker">QUALITY TRACEABILITY</span>
-          <h2 class="section-title">Batch Verification</h2>
-          <p style="color: var(--text-muted); margin-top: 8px;">Enter the batch code etched on your bottle base (e.g., <strong>BATCH 01</strong>) to verify laboratory purity.</p>
+        <div class="batch-box reveal-up">
+          <span class="gold-kicker">QUALITY TRACEABILITY</span>
+          <h2 class="section-title">Batch Certificate Verification</h2>
+          <p style="color: var(--text-muted); margin-top: 8px;">Enter the batch code etched on your bottle base (e.g., <strong>BATCH 01</strong> or <strong>BATCH 04</strong>) to inspect laboratory release records.</p>
 
           <form id="batchVerifyForm" class="batch-form">
-            <input type="text" id="batchCodeInput" class="text-input" value="BATCH 01" placeholder="ENTER BATCH CODE" required />
-            <button type="submit" class="btn btn--primary">VERIFY BATCH</button>
+            <input type="text" id="batchCodeInput" class="text-input" value="BATCH 04" placeholder="ENTER BATCH CODE" required />
+            <button type="submit" class="btn btn--gold">VERIFY BATCH</button>
           </form>
 
           <div id="batchResultCard" class="batch-result" hidden></div>
@@ -238,28 +280,28 @@
   <footer class="site-footer">
     <div class="container">
       <div class="notice-strip" role="alert">
-        <img data-notice-sticker src="./assets/notice-sticker.png" alt="Notice Sticker" class="notice-sticker-img" style="display:none;" />
+        <img data-notice-sticker src="./assets/notice-sticker.png" alt="NOTICE Sticker" class="notice-sticker-img" style="display:none;" />
         <span data-notice-text>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
       </div>
 
       <div class="footer-grid">
         <div>
-          <strong class="brand-mark__word" data-brand-name>ACTUS-X</strong>
+          <strong class="brand-mark__word" data-brand-name>NOTICE</strong>
           <p class="footer-copy">
-            Garment Care Utility Spray (HSN 3307). 0% Water, Cyclopentasiloxane (D5) Liquid Dry-Cleaning matrix for fine textiles.
+            Garment Care Utility Spray (HSN 3307). Formulated with 0% Water and Clear Perfume-Grade Solvent for dark &amp; colorfast luxury textiles.
           </p>
         </div>
 
         <div class="footer-links">
-          <span class="mono-label">THREE PORTALS</span>
+          <span class="mono-label">THREE INTERFACES</span>
           <a href="index.html">01. Customer Storefront</a>
           <a href="track.html">02. Live Order Tracker</a>
           <a href="admin.html">03. Partner Admin Portal</a>
         </div>
 
         <div class="footer-links">
-          <span class="mono-label">CONCIERGE</span>
-          <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener">WhatsApp Support</a>
+          <span class="mono-label">ATELIER CONCIERGE</span>
+          <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener">WhatsApp Concierge</a>
           <span class="mono-label" style="margin-top:8px;">HSN 3307 // MADE IN INDIA</span>
         </div>
       </div>
@@ -271,7 +313,7 @@
 
   <aside id="pdpDrawer" class="drawer" aria-hidden="true">
     <div class="drawer__header">
-      <span class="mono-kicker" style="margin:0;" id="pdpSkuCode">V-01 // HSN 3307</span>
+      <span class="gold-kicker" style="margin:0;" id="pdpSkuCode">V-250 // HSN 3307</span>
       <button type="button" class="drawer__close" data-close-drawer>CLOSE ×</button>
     </div>
 
@@ -279,44 +321,49 @@
       <div class="pdp-visual" id="pdpVisualWrap"></div>
 
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
-        <h2 id="pdpTitle" style="font-family:var(--font-editorial); font-size:1.7rem;"></h2>
-        <div id="pdpPrice" style="font-family:var(--font-mono); font-size:1.3rem; font-weight:700;"></div>
+        <h2 id="pdpTitle" style="font-family:var(--font-serif); font-size:1.8rem;"></h2>
+        <div id="pdpPrice" style="font-family:var(--font-mono); font-size:1.3rem; font-weight:700; color:var(--gold-foil);"></div>
       </div>
-      <p id="pdpVolume" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted); margin:4px 0 12px;"></p>
+      <p id="pdpVolume" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted); margin:4px 0 14px;"></p>
       <p id="pdpSummary" style="font-size:0.92rem; color:var(--text-muted); margin-bottom:16px;"></p>
 
+      <div class="form-row">
+        <label class="field-label" for="pdpFlavourSelect">SELECT OLFACTORY FLAVOUR</label>
+        <select id="pdpFlavourSelect" class="text-input"></select>
+      </div>
+
       <div style="padding-top:14px; border-top:1px solid var(--border-hairline); margin-bottom:14px;">
-        <span class="mono-label">AROMATIC FIBER PROFILE</span>
-        <p id="pdpProfile" style="font-size:0.9rem; font-weight:500;"></p>
+        <span class="mono-label">SOLVENT &amp; FIBER SPECIFICATION</span>
+        <p style="font-size:0.88rem;">0% Water • Clear Perfume-Grade Solvent Matrix • 60-Second Flash-Dry</p>
       </div>
 
       <div style="padding-top:14px; border-top:1px solid var(--border-hairline);">
-        <span class="mono-label">VERIFIED FABRIC COMPATIBILITY</span>
+        <span class="mono-label">VERIFIED DARK TEXTILE COMPATIBILITY</span>
         <div id="pdpCompatibility" class="compat-tags"></div>
       </div>
 
       <div class="notice-strip notice-strip--compact">
-        <img data-notice-sticker src="./assets/notice-sticker.png" alt="Notice Sticker" class="notice-sticker-img" style="display:none;" />
+        <img data-notice-sticker src="./assets/notice-sticker.png" alt="NOTICE Sticker" class="notice-sticker-img" style="display:none;" />
         <span data-notice-text>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
       </div>
     </div>
 
     <div class="drawer__footer">
-      <button type="button" id="pdpAddToBagBtn" class="btn btn--primary btn--full">ADD TO BAG</button>
+      <button type="button" id="pdpAddToBagBtn" class="btn btn--gold btn--full">ADD TO BAG</button>
     </div>
   </aside>
 
   <!-- SLIDE-OUT BAG & 1-PAGE CHECKOUT DRAWER -->
   <aside id="bagDrawer" class="drawer" aria-hidden="true">
     <div class="drawer__header">
-      <span class="mono-kicker" style="margin:0;">DISPATCH BAG &amp; CHECKOUT</span>
+      <span class="gold-kicker" style="margin:0;">DISPATCH BAG &amp; CHECKOUT</span>
       <button type="button" class="drawer__close" data-close-drawer>CLOSE ×</button>
     </div>
 
     <div class="drawer__body">
       <div id="bagItemsContainer"></div>
       <div id="movAlert" class="form-error" hidden style="margin-top:12px;">
-        Minimum Order Value is ₹749.
+        Minimum Order Value is ₹499.
       </div>
 
       <div id="checkoutSection" hidden style="margin-top:20px;">
@@ -349,9 +396,9 @@
                 <input type="radio" name="paymentMode" value="UPI_PREPAID" checked />
                 <div class="pay-card__head">
                   <strong>PREPAID UPI (DIRECT)</strong>
-                  <span class="discount-pill">₹100 INSTANT DISCOUNT</span>
+                  <span class="discount-pill">₹100 INSTANT PRIORITY DISCOUNT</span>
                 </div>
-                <p style="font-size:0.8rem; color:var(--text-muted);">Pay directly via UPI app or QR code.</p>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Pay directly via any UPI app or QR code.</p>
               </label>
 
               <label class="pay-card" id="payOptionCod">
@@ -359,7 +406,7 @@
                 <div class="pay-card__head">
                   <strong>CASH ON DELIVERY (COD)</strong>
                 </div>
-                <p style="font-size:0.8rem; color:var(--text-muted);">Pay cash at doorstep after WhatsApp confirmation.</p>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Pay cash on doorstep after WhatsApp confirmation.</p>
               </label>
             </div>
           </div>
@@ -372,11 +419,11 @@
               <div>
                 <span class="mono-label">DIRECT UPI ID</span>
                 <div class="upi-id-row">
-                  <code id="displayUpiId">actusx@upi</code>
+                  <code id="displayUpiId">notice@upi</code>
                   <button type="button" id="copyUpiBtn" class="btn-mini">COPY</button>
                 </div>
                 <div style="font-family:var(--font-mono); font-size:0.85rem; margin-bottom:8px;">
-                  PAYABLE: <strong id="upiNetAmount">₹1,299</strong>
+                  PAYABLE: <strong id="upiNetAmount" style="color:var(--gold-foil);">₹0</strong>
                 </div>
                 <a id="upiDeepLinkBtn" href="#" class="btn btn--ghost btn--full" style="padding:10px;">OPEN UPI APP ↗</a>
               </div>
@@ -400,18 +447,18 @@
           </div>
 
           <div id="checkoutError" class="form-error" hidden></div>
-          <button type="submit" id="submitOrderBtn" class="btn btn--primary btn--full">PLACE ORDER NOW</button>
+          <button type="submit" id="submitOrderBtn" class="btn btn--gold btn--full">REGISTER ORDER WITH NOTICE</button>
         </form>
       </div>
 
       <div id="orderConfirmedPanel" class="confirmed-panel" hidden>
-        <span class="mono-kicker">ORDER CONFIRMED</span>
+        <span class="gold-kicker">ORDER CONFIRMED</span>
         <h3>DISPATCH REGISTERED</h3>
         <div class="confirmed-id-box">
-          <span class="mono-label">YOUR ORDER ID</span>
-          <strong id="confirmedOrderId" style="font-family:var(--font-mono); font-size:1.5rem;">ORD-1001</strong>
+          <span class="mono-label">YOUR ORDER REFERENCE ID</span>
+          <strong id="confirmedOrderId" style="font-family:var(--font-mono); font-size:1.55rem; color:var(--gold-foil);">NTC-1001</strong>
         </div>
-        <a id="confirmWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn--primary btn--full">
+        <a id="confirmWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn--gold btn--full">
           CONFIRM ON WHATSAPP ↗
         </a>
         <a id="confirmedTrackLink" href="track.html" class="btn btn--ghost btn--full" style="margin-top:10px;">
