@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Storefront | D5-Silicone Garment Care Utility</title>
+  <title>ACTUS-X | Garment Care Utility Storefront</title>
   <meta name="description" content="Industrial D5-Silicone Garment Care Utility Spray (HSN 3307). 0% Water Liquid Dry-Cleaning and 72-Hour Fiber Bond for fine textiles." />
-  <meta name="theme-color" content="#F5F2EB" />
+  <meta name="theme-color" content="#F4F0E8" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body data-page="storefront">
 
-  <!-- WARM ALABASTER INTRO CURTAIN (AUTO-CLOSES IN 2.2s OR ON CLICK) -->
+  <!-- WARM ALABASTER INTRO CURTAIN (AUTO-CLOSES IN 2.0s OR ON CLICK) -->
   <div id="introCurtain" class="intro-curtain" aria-hidden="true">
     <button type="button" class="intro-curtain__skip" onclick="window.__closeIntro && window.__closeIntro()">SKIP INTRO →</button>
     <div class="intro-curtain__ring">
       <div class="intro-curtain__core"></div>
     </div>
-    <div class="intro-curtain__brand" data-brand-name>YOUR BRAND NAME</div>
-    <p class="intro-curtain__sub">0% WATER // PURE D5-SILICONE LIQUID DRY-CLEANING</p>
+    <div class="intro-curtain__brand" data-brand-name>ACTUS-X</div>
+    <p class="intro-curtain__sub">0% WATER // D5-SILICONE LIQUID DRY-CLEANING</p>
   </div>
   <script>
     (function () {
@@ -35,9 +35,9 @@
       window.__closeIntro = function () {
         sessionStorage.setItem("brand_intro_seen", "1");
         curtain.classList.add("is-hidden");
-        setTimeout(function () { if (curtain.parentNode) curtain.remove(); }, 500);
+        setTimeout(function () { if (curtain.parentNode) curtain.remove(); }, 450);
       };
-      setTimeout(window.__closeIntro, 2200);
+      setTimeout(window.__closeIntro, 2000);
     })();
   </script>
 
@@ -45,8 +45,8 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-mark">
-        <img id="headerBrandLogo" src="./assets/brand-logo.png" alt="Brand Logo" class="brand-mark__logo" onerror="this.style.display='none'" />
-        <span class="brand-mark__word" data-brand-name>YOUR BRAND NAME</span>
+        <img data-brand-logo src="./assets/brand-logo.png" alt="Brand Logo" class="brand-mark__logo" style="display:none;" />
+        <span class="brand-mark__word" data-brand-name>ACTUS-X</span>
         <span class="brand-mark__tag">HSN 3307</span>
       </a>
 
@@ -60,12 +60,12 @@
   </header>
 
   <main>
-    <!-- HERO FOLD (LIGHT STONE GALLERY STAGE FOR DARK VESSELS) -->
+    <!-- HERO FOLD -->
     <section class="hero">
       <div class="container hero__grid">
         <div>
           <span class="mono-kicker">GARMENT CARE UTILITY SPRAY // HSN 3307</span>
-          <h1 class="hero__title">STOP WASHING CLEAN CLOTHES.</h1>
+          <h1 class="hero__title">Stop washing clean clothes.</h1>
           <p class="hero__sub">
             0% Water. Industrial Cyclopentasiloxane (D5) Liquid Dry-Cleaning engineered for silk, zari, wool, and structured couture.
           </p>
@@ -75,19 +75,20 @@
             <a href="#heat-simulator" class="btn btn--ghost">THERMAL PROJECTION</a>
           </div>
 
-          <!-- Uploaded Label / Compliance Notice Strip -->
+          <!-- Uploaded Label / Notice Strip -->
           <div class="notice-strip" role="alert">
-            <img id="heroNoticeSticker" src="./assets/notice-sticker.png" alt="Compliance Notice Sticker" class="notice-sticker-thumb" onerror="this.style.display='none'" />
+            <img data-notice-sticker src="./assets/notice-sticker.png" alt="Notice Sticker" class="notice-sticker-img" style="display:none;" />
             <span data-notice-text>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
           </div>
         </div>
 
-        <div class="hero__vessel-stage">
+        <div class="hero__vessel-stage" id="heroVesselStage">
           <img
+            id="heroVesselImg"
             src="./assets/hero-vessel.webp"
-            alt="Dark Matte D5-Silicone Garment Care Vessel"
+            alt="Primary D5-Silicone Garment Care Vessel"
             class="hero__img"
-            data-fallback-label="PRIMARY VESSEL // D5-SILICONE MATRIX"
+            data-vessel-label="PRIMARY VESSEL // 100ML"
           />
         </div>
       </div>
@@ -98,19 +99,19 @@
       <div class="container proof-strip__grid">
         <article class="stat-block">
           <span class="stat-block__code">SPEC 01</span>
-          <h2 class="stat-block__value">60s FLASH-DRY</h2>
+          <h2 class="stat-block__value">60s Flash-Dry</h2>
           <p class="stat-block__desc">Pure D5-silicone carrier volatilizes completely in 60 seconds with zero moisture rings on delicate silk or lining.</p>
         </article>
 
         <article class="stat-block">
           <span class="stat-block__code">SPEC 02</span>
-          <h2 class="stat-block__value">0% ZARI TARNISH</h2>
+          <h2 class="stat-block__value">0% Zari Tarnish</h2>
           <p class="stat-block__desc">Zero water formulation prevents metallic oxidation on antique gold zari, zardozi embroidery, and brocade.</p>
         </article>
 
         <article class="stat-block">
           <span class="stat-block__code">SPEC 03</span>
-          <h2 class="stat-block__value">72HR FIBER BOND</h2>
+          <h2 class="stat-block__value">72hr Fiber Bond</h2>
           <p class="stat-block__desc">Aromatic Fiber Profile anchors inside the weave and activates dynamically with natural body warmth.</p>
         </article>
       </div>
@@ -121,8 +122,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="mono-kicker">CALIBRATED DARK VESSELS</span>
-            <h2 class="section-title">THE COLLECTION</h2>
+            <span class="mono-kicker">CALIBRATED VESSELS</span>
+            <h2 class="section-title">The Collection</h2>
           </div>
           <p class="section-desc">
             Select any vessel below to inspect fabric compatibility, Aromatic Fiber Profile notes, and order directly.
@@ -139,7 +140,7 @@
         <div class="section-head">
           <div>
             <span class="mono-kicker">THERMAL ACTIVATION PHYSICS</span>
-            <h2 class="section-title">THE RADIATOR EFFECT</h2>
+            <h2 class="section-title">The Radiator Effect</h2>
           </div>
           <p class="section-desc">
             Slide from ambient closet temperature (24°C) to body heat activation (37°C) to observe D5 fiber diffusion.
@@ -182,32 +183,32 @@
       </div>
     </section>
 
-    <!-- SIMPLE 3-STEP APPLICATION PROTOCOL -->
+    <!-- 3-STEP APPLICATION PROTOCOL -->
     <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="mono-kicker">EFFORTLESS GARMENT CARE</span>
-            <h2 class="section-title">HOW TO APPLY</h2>
+            <h2 class="section-title">How to Apply</h2>
           </div>
         </div>
 
         <div class="protocol-grid">
           <article class="protocol-step">
             <span class="protocol-step__num">STEP 01</span>
-            <h3>HANG GARMENT</h3>
+            <h3>Hang Garment</h3>
             <p>Suspend your silk, wool, or formal garment freely on a hanger in open room air.</p>
           </article>
 
           <article class="protocol-step">
             <span class="protocol-step__num">STEP 02</span>
-            <h3>MIST AT 25 CM</h3>
+            <h3>Mist at 25 cm</h3>
             <p>Deliver 3–4 fine passes across collars, cuffs, and inner linings from 25 cm distance.</p>
           </article>
 
           <article class="protocol-step">
             <span class="protocol-step__num">STEP 03</span>
-            <h3>60s FLASH-DRY</h3>
+            <h3>60s Flash-Dry</h3>
             <p>Wait 60 seconds for complete dry-evaporation. Ready for immediate wear or closet storage.</p>
           </article>
         </div>
@@ -219,7 +220,7 @@
       <div class="container">
         <div class="batch-box">
           <span class="mono-kicker">QUALITY TRACEABILITY</span>
-          <h2 class="section-title">BATCH VERIFICATION</h2>
+          <h2 class="section-title">Batch Verification</h2>
           <p style="color: var(--text-muted); margin-top: 8px;">Enter the batch code etched on your bottle base (e.g., <strong>BATCH 01</strong>) to verify laboratory purity.</p>
 
           <form id="batchVerifyForm" class="batch-form">
@@ -237,13 +238,13 @@
   <footer class="site-footer">
     <div class="container">
       <div class="notice-strip" role="alert">
-        <img src="./assets/notice-sticker.png" alt="Notice Sticker" class="notice-sticker-thumb" onerror="this.style.display='none'" />
+        <img data-notice-sticker src="./assets/notice-sticker.png" alt="Notice Sticker" class="notice-sticker-img" style="display:none;" />
         <span data-notice-text>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
       </div>
 
       <div class="footer-grid">
         <div>
-          <strong class="brand-mark__word" data-brand-name>YOUR BRAND NAME</strong>
+          <strong class="brand-mark__word" data-brand-name>ACTUS-X</strong>
           <p class="footer-copy">
             Garment Care Utility Spray (HSN 3307). 0% Water, Cyclopentasiloxane (D5) Liquid Dry-Cleaning matrix for fine textiles.
           </p>
@@ -278,7 +279,7 @@
       <div class="pdp-visual" id="pdpVisualWrap"></div>
 
       <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
-        <h2 id="pdpTitle" style="font-family:var(--font-display); font-size:1.45rem;"></h2>
+        <h2 id="pdpTitle" style="font-family:var(--font-editorial); font-size:1.7rem;"></h2>
         <div id="pdpPrice" style="font-family:var(--font-mono); font-size:1.3rem; font-weight:700;"></div>
       </div>
       <p id="pdpVolume" style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted); margin:4px 0 12px;"></p>
@@ -295,7 +296,7 @@
       </div>
 
       <div class="notice-strip notice-strip--compact">
-        <img src="./assets/notice-sticker.png" alt="Notice Sticker" class="notice-sticker-thumb" onerror="this.style.display='none'" />
+        <img data-notice-sticker src="./assets/notice-sticker.png" alt="Notice Sticker" class="notice-sticker-img" style="display:none;" />
         <span data-notice-text>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
       </div>
     </div>
@@ -366,12 +367,12 @@
           <div id="upiPaymentPanel" class="upi-panel">
             <div class="upi-panel__grid">
               <div class="upi-qr-wrap">
-                <img src="./assets/upi-qr.png" alt="UPI QR" style="width:100%; height:100%; object-fit:contain;" onerror="this.parentElement.innerHTML='<span style=\'font-size:0.65rem;font-family:monospace;\'>SCAN / PAY UPI</span>'" />
+                <img id="upiQrImg" src="./assets/upi-qr.png" alt="UPI QR" style="width:100%; height:100%; object-fit:contain;" />
               </div>
               <div>
                 <span class="mono-label">DIRECT UPI ID</span>
                 <div class="upi-id-row">
-                  <code id="displayUpiId">yourbrand@upi</code>
+                  <code id="displayUpiId">actusx@upi</code>
                   <button type="button" id="copyUpiBtn" class="btn-mini">COPY</button>
                 </div>
                 <div style="font-family:var(--font-mono); font-size:0.85rem; margin-bottom:8px;">
