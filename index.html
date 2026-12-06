@@ -57,6 +57,53 @@
         <a href="#diagnostic" class="site-nav__link">DIAGNOSTIC</a>
         <a href="#collection" class="site-nav__link">COLLECTION</a>
         <a href="track.html" class="site-nav__link">TRACK ORDER</a>
+        <!-- 1. ENTRY RITUAL: WARDROBE PRE-LOADER (SELF-HEALING, 0MS SKIP) -->
+  <div id="wardrobePreloader" class="preloader" aria-hidden="true">
+    <video id="preloaderVideo" class="preloader__video" muted autoplay playsinline preload="auto" onerror="this.style.display='none'">
+      <source src="./assets/preloader-wardrobe.mp4" type="video/mp4" />
+    </video>
+    <div class="preloader__fallback-grid" aria-hidden="true">
+      <div class="preloader__scanline"></div>
+    </div>
+    <div class="preloader__vignette"></div>
+
+    <button id="skipIntroBtn" class="preloader__skip" type="button" onclick="window.__dismissActusIntro && window.__dismissActusIntro()">SKIP INTRO →</button>
+
+    <div class="preloader__copy">
+      <p class="preloader__line preloader__line--1">0% WATER. 0% ALCOHOL. PURE D5-SILICONE MATRIX.</p>
+      <p class="preloader__line preloader__line--2">LIQUID DRY-CLEANING FOR FINE TEXTILES.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById("wardrobePreloader");
+      if (!el) return;
+      if (sessionStorage.getItem("actusx_intro_seen") === "1") {
+        el.remove();
+        return;
+      }
+      window.__dismissActusIntro = function () {
+        sessionStorage.setItem("actusx_intro_seen", "1");
+        el.classList.add("is-hidden");
+        setTimeout(function () { if (el.parentNode) el.remove(); }, 550);
+      };
+      setTimeout(window.__dismissActusIntro, 3400);
+    })();
+  </script>
+
+  <!-- 2. MINIMALIST STICKY HEADER (ALL 3 PORTALS: STOREFRONT | TRACKER | OPERATOR) -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-mark" aria-label="ACTUS-X Home">
+        <span class="brand-mark__word">ACTUS-X</span>
+        <span class="brand-mark__tag">HSN 3307</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="site-nav__link" style="color: var(--text-primary);">STOREFRONT</a>
+        <a href="track.html" class="site-nav__link">TRACKER</a>
+        <a href="admin.html" class="site-nav__link">OPERATOR</a>
+        <a href="#collection" class="site-nav__link">VESSELS</a>
         <button id="openBagBtn" class="site-nav__bag" type="button" aria-label="Open Bag">
           BAG (<span id="headerBagCount">0</span>)
         </button>
