@@ -1,24 +1,26 @@
 /**
- * STOREFRONT, TRACKER & PARTNER ADMIN ENGINE
- * Auto-discovers uploaded GitHub repo images & syncs live with Google Sheets
+ * NOTICE — LUXURY STOREFRONT, TRACKER & FULL-CONTROL ADMIN ENGINE
+ * Zero external dependencies | Pure Vanilla JS
  */
 
 (function () {
   "use strict";
 
-  const CFG = window.ACTUS_CONFIG;
+  const CFG = window.NOTICE_CONFIG;
 
   const STATE = {
     brand: { ...CFG.BRAND },
     ops: { ...CFG.OPERATIONS },
+    flavours: [...CFG.DEFAULT_FLAVOURS],
     catalog: [...CFG.DEFAULT_CATALOG],
     batches: { ...CFG.DEFAULT_BATCHES },
+    activeFlavourIdx: 0,
     repoImages: [],
     bag: loadBag(),
     operator: {
-      key: sessionStorage.getItem("brand_op_key") || "",
-      partnerName: sessionStorage.getItem("brand_op_name") || "",
-      role: sessionStorage.getItem("brand_op_role") || "",
+      key: sessionStorage.getItem("notice_op_key") || "",
+      partnerName: sessionStorage.getItem("notice_op_name") || "",
+      role: sessionStorage.getItem("notice_op_role") || "",
       orders: []
     }
   };
@@ -40,26 +42,26 @@
     return url && !url.includes("YOUR_DEPLOYMENT_ID");
   }
 
-  /* Studio-Rendered Dark Obsidian Vessel SVG (Used only if a product photo is not yet uploaded) */
-  function createStudioVesselHTML(label) {
+  /* Studio-Rendered Luxury Flacon SVG (Fallback if photo not yet assigned) */
+  function createLuxuryFlaconHTML(label, accentHex) {
+    const jewel = accentHex || "#152645";
     return `
       <div class="studio-vessel-pedestal">
         <svg viewBox="0 0 120 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="46" y="12" width="28" height="22" rx="2" fill="#2A2A2E"/>
-          <rect x="42" y="34" width="36" height="10" rx="1" fill="#8C6D46"/>
-          <rect x="26" y="44" width="68" height="128" rx="6" fill="#161618"/>
-          <rect x="27" y="45" width="12" height="126" rx="4" fill="rgba(255,255,255,0.08)"/>
-          <rect x="34" y="74" width="52" height="64" fill="#FAF8F3"/>
-          <line x1="42" y1="88" x2="78" y2="88" stroke="#161618" stroke-width="2"/>
-          <line x1="42" y1="98" x2="70" y2="98" stroke="#8C6D46" stroke-width="1.5"/>
-          <line x1="42" y1="122" x2="78" y2="122" stroke="#B91C1C" stroke-width="2"/>
+          <rect x="46" y="10" width="28" height="24" rx="2" fill="#232329"/>
+          <rect x="43" y="34" width="34" height="8" fill="#C8A96A"/>
+          <rect x="24" y="42" width="72" height="132" rx="5" fill="#121216" stroke="#2D2D35" stroke-width="1.5"/>
+          <rect x="33" y="68" width="54" height="76" fill="${esc(jewel)}" stroke="#C8A96A" stroke-width="1.4"/>
+          <line x1="41" y1="84" x2="79" y2="84" stroke="#F4EFE6" stroke-width="1.6"/>
+          <line x1="45" y1="96" x2="75" y2="96" stroke="#C8A96A" stroke-width="1.2"/>
+          <line x1="41" y1="128" x2="79" y2="128" stroke="#D9383A" stroke-width="1.6"/>
         </svg>
         <span>${esc(label)}</span>
       </div>
     `;
   }
 
-  /* Smart Multi-Path Image Loader + GitHub Repo Auto-Discovery */
+  /* Smart Multi-Extension Image Loader */
   function loadSmartImage(imgEl, primaryUrl, onAllFailed) {
     if (!imgEl) return;
     const candidates = [];
@@ -92,7 +94,7 @@
     tryNext();
   }
 
-  /* Auto-discover every image uploaded to the user's GitHub repository */
+  /* Auto-Discover Uploaded Images in GitHub Repo */
   async function discoverGitHubRepoImages() {
     const host = window.location.hostname;
     const pathParts = window.location.pathname.split("/").filter(Boolean);
@@ -116,33 +118,32 @@
 
       STATE.repoImages = imageFiles;
 
-      // Auto-map obvious filenames if defaults failed
       const findMatch = (keywords) =>
         imageFiles.find((p) => keywords.some((kw) => p.toLowerCase().includes(kw)));
 
-      const stickerMatch = findMatch(["notice", "sticker", "warning", "label", "caution"]);
+      const stickerMatch = findMatch(["notice", "sticker", "warning", "label", "protocol"]);
       if (stickerMatch && STATE.brand.NOTICE_STICKER_IMAGE === "./assets/notice-sticker.png") {
         STATE.brand.NOTICE_STICKER_IMAGE = stickerMatch;
       }
 
-      const logoMatch = findMatch(["logo", "brand", "emblem", "mark"]);
+      const logoMatch = findMatch(["logo", "brand", "emblem"]);
       if (logoMatch && STATE.brand.LOGO_IMAGE === "./assets/brand-logo.png") {
         STATE.brand.LOGO_IMAGE = logoMatch;
       }
 
-      const heroMatch = findMatch(["hero", "banner", "main", "vessel"]);
+      const heroMatch = findMatch(["hero", "velours", "main"]);
       if (heroMatch && STATE.brand.HERO_IMAGE === "./assets/hero-vessel.webp") {
         STATE.brand.HERO_IMAGE = heroMatch;
       }
 
-      // Map remaining product images in order if default filenames don't exist
-      const productImages = imageFiles.filter(
+      // Auto-assign uploaded bottle photos across 10ml, 30ml, 250ml, 1L if defaults are missing
+      const bottleImages = imageFiles.filter(
         (p) => p !== stickerMatch && p !== logoMatch && !p.toLowerCase().includes("qr")
       );
-      if (productImages.length > 0) {
+      if (bottleImages.length > 0) {
         STATE.catalog.forEach((sku, i) => {
-          if (sku.image.startsWith("./assets/sku-") && productImages[i]) {
-            sku.image = productImages[i];
+          if (sku.image.startsWith("./assets/sku-") && bottleImages[i]) {
+            sku.image = bottleImages[i];
           }
         });
       }
@@ -153,13 +154,47 @@
     }
   }
 
-  function applyBrandIdentity() {
+  function applyBrandAndSegments() {
     document.querySelectorAll("[data-brand-name]").forEach((el) => {
-      el.textContent = STATE.brand.NAME;
+      el.textContent = "NOTICE";
     });
     document.querySelectorAll("[data-notice-text]").forEach((el) => {
       el.textContent = STATE.brand.NOTICE_TEXT;
     });
+
+    const heroTitle = document.getElementById("heroTitle");
+    if (heroTitle) heroTitle.textContent = STATE.brand.HERO_TITLE;
+    const heroSub = document.getElementById("heroSubtitle");
+    if (heroSub) heroSub.textContent = STATE.brand.HERO_SUBTITLE;
+    const heroKicker = document.getElementById("heroKicker");
+    if (heroKicker) heroKicker.textContent = STATE.brand.HERO_KICKER;
+    const batchBanner = document.getElementById("heroBatchBanner");
+    if (batchBanner) batchBanner.textContent = STATE.brand.BATCH_BANNER;
+
+    // Marquee
+    const marquee = document.getElementById("editorialMarquee");
+    if (marquee) {
+      const items = STATE.brand.MARQUEE_ITEMS || CFG.BRAND.MARQUEE_ITEMS;
+      const repeated = [...items, ...items, ...items];
+      marquee.innerHTML = repeated.map((t) => `<span>✦ ${esc(t)}</span>`).join("");
+    }
+
+    // Protocol Rules
+    const protoGrid = document.getElementById("protocolGrid");
+    if (protoGrid) {
+      const rules = STATE.brand.PROTOCOL_RULES || CFG.BRAND.PROTOCOL_RULES;
+      protoGrid.innerHTML = rules
+        .map(
+          (r) => `
+        <article class="protocol-step">
+          <span class="protocol-step__num">${esc(r.code)}</span>
+          <h3>${esc(r.title)}</h3>
+          <p>${esc(r.desc)}</p>
+        </article>
+      `
+        )
+        .join("");
+    }
 
     document.querySelectorAll("[data-brand-logo]").forEach((img) => {
       loadSmartImage(img, STATE.brand.LOGO_IMAGE, () => {
@@ -177,7 +212,7 @@
     if (heroImg) {
       loadSmartImage(heroImg, STATE.brand.HERO_IMAGE, () => {
         const stage = document.getElementById("heroVesselStage");
-        if (stage) stage.innerHTML = createStudioVesselHTML(`${STATE.brand.NAME} // 100ML VESSEL`);
+        if (stage) stage.innerHTML = createLuxuryFlaconHTML("NOTICE // CLEAR PERFUME-GRADE SOLVENT", "#152645");
       });
     }
 
@@ -191,8 +226,8 @@
     }
   }
 
-  /* Sync live Brand + Product Catalog from Google Sheets */
-  async function syncLiveCatalog() {
+  /* Sync Live Storefront State from Google Sheets */
+  async function syncLiveStorefront() {
     if (!isBackendLive()) return;
     try {
       const res = await fetch(`${STATE.ops.APPS_SCRIPT_URL}?action=catalog`);
@@ -200,12 +235,22 @@
       if (data && data.ok) {
         if (data.brand) {
           STATE.brand = { ...STATE.brand, ...data.brand };
+          if (data.brand.UPI_ID) STATE.ops.UPI_ID = data.brand.UPI_ID;
+          if (data.brand.WHATSAPP_NUMBER) STATE.ops.WHATSAPP_NUMBER = data.brand.WHATSAPP_NUMBER;
           if (data.brand.UPI_QR_IMAGE) STATE.ops.UPI_QR_IMAGE = data.brand.UPI_QR_IMAGE;
-          applyBrandIdentity();
+          if (typeof data.brand.MARQUEE_ITEMS === "string") {
+            STATE.brand.MARQUEE_ITEMS = data.brand.MARQUEE_ITEMS.split(",").map((s) => s.trim()).filter(Boolean);
+          }
+          applyBrandAndSegments();
+        }
+        if (Array.isArray(data.flavours) && data.flavours.length > 0) {
+          STATE.flavours = data.flavours;
+          renderFlavourAtelier();
         }
         if (Array.isArray(data.catalog) && data.catalog.length > 0) {
           STATE.catalog = data.catalog.filter((item) => item.active !== false);
           renderVesselGrid();
+          updateEconomicsCalculator();
         }
         if (data.batches) {
           STATE.batches = { ...STATE.batches, ...data.batches };
@@ -215,59 +260,29 @@
   }
 
   /* ========================================================================
-     WARM BRONZE HEAT SIMULATOR (24°C -> 37°C)
+     INTERACTIVE GOLD MICRO-MIST & SILK SHADER CANVAS (HERO BACKGROUND)
      ======================================================================== */
-  function initHeatSimulator() {
-    const canvas = document.getElementById("radiatorCanvas");
-    const slider = document.getElementById("thermalSlider");
-    if (!canvas || !slider) return;
-
+  function initHeroMistCanvas() {
+    const canvas = document.getElementById("heroMistCanvas");
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
-    const tempDisplay = document.getElementById("simTempDisplay");
-    const tempBadge = document.getElementById("simTempBadge");
-    const stateChip = document.getElementById("simStateChip");
-    const radiusVal = document.getElementById("simRadiusVal");
-    const volatilityVal = document.getElementById("simVolatilityVal");
-    const bondVal = document.getElementById("simBondVal");
 
-    let currentTemp = 24.0;
-    const particles = Array.from({ length: 65 }, (_, i) => ({
-      x: (i % 13) / 13,
-      y: Math.floor(i / 13) / 5,
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.4 + Math.random() * 0.8
-    }));
-
-    function updateReadout(temp) {
-      const ratio = (temp - 24) / 13;
-      const radius = (0.15 + ratio * 1.7).toFixed(2);
-      tempDisplay.textContent = `${temp.toFixed(1)}°C`;
-
-      if (temp < 28) {
-        tempBadge.textContent = `TEMP: ${temp.toFixed(1)}°C — AMBIENT CLOSET`;
-        stateChip.textContent = "D5 MATRIX: CLOSET DORMANCY";
-        radiusVal.textContent = `${radius} METERS (CLOSET CONTAINED)`;
-        volatilityVal.textContent = "STABLE D5-SILICONE LATTICE";
-        bondVal.textContent = "ANCHORED — ZERO OXIDATION";
-      } else if (temp < 33.5) {
-        tempBadge.textContent = `TEMP: ${temp.toFixed(1)}°C — WARMING WEAVE`;
-        stateChip.textContent = "D5 MATRIX: PRIMING DIFFUSION";
-        radiusVal.textContent = `${radius} METERS (PERSONAL AURA)`;
-        volatilityVal.textContent = "CONTROLLED MICRO-VAPOR RELEASE";
-        bondVal.textContent = "ACTIVE — FIBER EXPANSION";
-      } else {
-        tempBadge.textContent = `TEMP: ${temp.toFixed(1)}°C — BODY HEAT ACTIVATION`;
-        stateChip.textContent = "D5 MATRIX: FULL THERMAL PROJECTION";
-        radiusVal.textContent = `${radius} METERS (KINETIC PROJECTION)`;
-        volatilityVal.textContent = "PEAK DIFFUSION (72HR RESERVE)";
-        bondVal.textContent = "LOCKED TO TEXTILE WEAVE";
-      }
-    }
-
-    slider.addEventListener("input", (e) => {
-      currentTemp = parseFloat(e.target.value);
-      updateReadout(currentTemp);
+    let mouseX = -999;
+    let mouseY = -999;
+    window.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouseX = e.clientX - rect.left;
+      mouseY = e.clientY - rect.top;
     });
+
+    const motes = Array.from({ length: 70 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.8 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.0005,
+      vy: -0.0002 - Math.random() * 0.0006,
+      alpha: 0.15 + Math.random() * 0.55
+    }));
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -278,106 +293,170 @@
 
     resize();
     window.addEventListener("resize", resize);
-    updateReadout(currentTemp);
 
-    let tick = 0;
-    function draw() {
-      tick += 0.025;
+    let t = 0;
+    function render() {
+      t += 0.012;
       const w = canvas.width / window.devicePixelRatio;
       const h = canvas.height / window.devicePixelRatio;
-      const ratio = (currentTemp - 24) / 13;
 
       ctx.clearRect(0, 0, w, h);
 
-      ctx.strokeStyle = `rgba(22, 22, 24, ${0.06 + ratio * 0.06})`;
+      // Subtle golden silk wave contours
+      ctx.strokeStyle = "rgba(200, 169, 106, 0.07)";
       ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 30) {
+      for (let i = 0; i < 5; i++) {
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-      }
-      for (let y = 0; y < h; y += 30) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
+        for (let x = 0; x <= w; x += 40) {
+          const y = h * (0.25 + i * 0.14) + Math.sin(x * 0.003 + t + i) * 28;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
         ctx.stroke();
       }
 
-      particles.forEach((p) => {
-        const bx = (p.x + 0.04) * w;
-        const by = (p.y + 0.1) * h;
-        const amp = 3 + ratio * 24;
-        const px = bx + Math.cos(tick * p.speed + p.phase) * amp;
-        const py = by + Math.sin(tick * p.speed * 1.2 + p.phase) * amp - ratio * 10;
+      // Floating gold atomized mist motes
+      motes.forEach((m) => {
+        m.x += m.vx;
+        m.y += m.vy;
+        if (m.y < 0) m.y = 1;
+        if (m.x < 0) m.x = 1;
+        if (m.x > 1) m.x = 0;
 
-        if (ratio > 0.15) {
-          ctx.beginPath();
-          ctx.arc(px, py, 5 + ratio * 14, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(140, 109, 70, ${ratio * 0.22})`;
-          ctx.fill();
+        let px = m.x * w;
+        let py = m.y * h;
+
+        const dx = px - mouseX;
+        const dy = py - mouseY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 140 && dist > 0) {
+          px += (dx / dist) * (140 - dist) * 0.18;
+          py += (dy / dist) * (140 - dist) * 0.18;
         }
 
         ctx.beginPath();
-        ctx.arc(px, py, 2 + ratio * 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = ratio > 0.5 ? "#8C6D46" : "#161618";
+        ctx.arc(px, py, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(226, 199, 139, ${m.alpha})`;
         ctx.fill();
       });
 
-      requestAnimationFrame(draw);
+      requestAnimationFrame(render);
     }
 
-    draw();
+    render();
   }
 
   /* ========================================================================
-     VESSEL COLLECTION & PRODUCT DETAIL DRAWER
+     INTERACTIVE 4-FLAVOUR OLFACTORY ATELIER
+     ======================================================================== */
+  function renderFlavourAtelier() {
+    const tabsList = document.getElementById("flavourTabsList");
+    if (!tabsList || STATE.flavours.length === 0) return;
+
+    if (STATE.activeFlavourIdx >= STATE.flavours.length) STATE.activeFlavourIdx = 0;
+
+    tabsList.innerHTML = STATE.flavours
+      .map(
+        (flv, idx) => `
+      <button type="button" class="flavour-tab-btn ${idx === STATE.activeFlavourIdx ? "is-active" : ""}" data-flavour-idx="${idx}">
+        <div>
+          <span class="mono-label" style="margin-bottom:2px; color:var(--gold-foil);">${esc(flv.code)}</span>
+          <strong style="font-family:var(--font-serif); font-size:1.45rem;">${esc(flv.name)}</strong>
+        </div>
+        <span class="flavour-swatch" style="background-color:${esc(flv.jewelHex)};"></span>
+      </button>
+    `
+      )
+      .join("");
+
+    tabsList.querySelectorAll("[data-flavour-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        STATE.activeFlavourIdx = parseInt(btn.dataset.flavourIdx, 10);
+        renderFlavourAtelier();
+      });
+    });
+
+    const active = STATE.flavours[STATE.activeFlavourIdx];
+    const stage = document.getElementById("flavourPreviewStage");
+    stage.style.setProperty("--active-jewel", active.jewelHex || "#152645");
+
+    document.getElementById("flvCodeLabel").textContent = `${active.code} // SIGNATURE EDITION`;
+    document.getElementById("flvTitle").textContent = active.name;
+    document.getElementById("flvTopNotes").textContent = active.topNotes;
+    document.getElementById("flvHeartNotes").textContent = active.heartNotes;
+    document.getElementById("flvBaseNotes").textContent = active.baseNotes;
+    document.getElementById("flvIdealFor").textContent = active.idealFor;
+
+    const stickerEl = document.getElementById("flvStickerImg");
+    if (stickerEl) {
+      loadSmartImage(stickerEl, active.stickerImage, () => {
+        stickerEl.style.display = "none";
+      });
+    }
+  }
+
+  /* ========================================================================
+     SEPARATE VESSEL COLLECTION (10ML | 30ML | 250ML | 1 LITRE)
      ======================================================================== */
   function renderVesselGrid() {
     const grid = document.getElementById("vesselGrid");
     if (!grid) return;
 
     grid.innerHTML = STATE.catalog
-      .map(
-        (sku) => `
-      <article class="vessel-card">
-        <div class="vessel-card__media" data-open-pdp="${esc(sku.id)}">
-          ${sku.badge ? `<span class="sku-badge">${esc(sku.badge)}</span>` : ""}
-          <img data-sku-img="${esc(sku.id)}" alt="${esc(sku.name)}" style="display:none;" />
-        </div>
+      .map((sku) => {
+        const flavourObj = STATE.flavours.find((f) => f.name.toLowerCase() === String(sku.flavour || "").toLowerCase());
+        const jewelHex = flavourObj ? flavourObj.jewelHex : "#152645";
 
-        <div class="vessel-card__body">
-          <div>
-            <div class="vessel-card__top">
-              <h3 class="vessel-card__title" data-open-pdp="${esc(sku.id)}">${esc(sku.name)}</h3>
-              <span class="vessel-card__price">${formatINR(sku.price)}</span>
+        return `
+        <article class="vessel-card reveal-up is-visible">
+          <div class="vessel-card__media" data-open-pdp="${esc(sku.id)}">
+            ${sku.badge ? `<span class="sku-badge">${esc(sku.badge)}</span>` : ""}
+            <img data-sku-img="${esc(sku.id)}" alt="${esc(sku.name)}" style="display:none;" />
+            <div class="sku-sticker-badge" title="Dedicated Vessel Sticker">
+              <img data-sku-sticker="${esc(sku.id)}" alt="${esc(sku.flavour)} Sticker" style="display:none;" />
             </div>
-            <p class="vessel-card__vol">${esc(sku.volume)} • ${esc(sku.refreshes || "")}</p>
           </div>
 
-          <div class="vessel-card__profile">
-            <span class="mono-label">AROMATIC FIBER PROFILE</span>
-            ${esc(sku.profile)}
-          </div>
+          <div class="vessel-card__body">
+            <div>
+              <div class="vessel-card__top">
+                <h3 class="vessel-card__title" data-open-pdp="${esc(sku.id)}">${esc(sku.name)}</h3>
+                <span class="vessel-card__price">${formatINR(sku.price)}</span>
+              </div>
+              <p class="vessel-card__vol">${esc(sku.sizeLabel || "")} • ${esc(sku.volume)} • ${esc(sku.refreshes || "")}</p>
+            </div>
 
-          <div class="vessel-card__warn">▲ ${esc(STATE.brand.NOTICE_TEXT)}</div>
+            <div class="vessel-card__profile" style="border-left-color:${esc(jewelHex)};">
+              <span class="mono-label">SIGNATURE FLAVOUR &amp; SOLVENT</span>
+              <strong>${esc(sku.flavour)}</strong> — ${esc(sku.profile)}
+            </div>
 
-          <div class="vessel-card__actions">
-            <button type="button" class="btn btn--ghost" data-open-pdp="${esc(sku.id)}">DETAILS</button>
-            <button type="button" class="btn btn--primary" data-add-sku="${esc(sku.id)}">ADD TO BAG</button>
+            <div class="vessel-card__warn">▲ ${esc(STATE.brand.NOTICE_TEXT)}</div>
+
+            <div class="vessel-card__actions">
+              <button type="button" class="btn btn--ghost" data-open-pdp="${esc(sku.id)}">DETAILS &amp; FLAVOUR</button>
+              <button type="button" class="btn btn--gold" data-add-sku="${esc(sku.id)}">ADD TO BAG</button>
+            </div>
           </div>
-        </div>
-      </article>
-    `
-      )
+        </article>
+      `;
+      })
       .join("");
 
     STATE.catalog.forEach((sku) => {
+      const flavourObj = STATE.flavours.find((f) => f.name.toLowerCase() === String(sku.flavour || "").toLowerCase());
+      const jewelHex = flavourObj ? flavourObj.jewelHex : "#152645";
+
       const img = grid.querySelector(`[data-sku-img="${sku.id}"]`);
       loadSmartImage(img, sku.image, () => {
         const media = img.parentElement;
         img.remove();
-        media.insertAdjacentHTML("beforeend", createStudioVesselHTML(`${sku.skuCode} // ${sku.name}`));
+        media.insertAdjacentHTML("afterbegin", createLuxuryFlaconHTML(`${sku.sizeLabel || sku.skuCode} // ${sku.flavour}`, jewelHex));
+      });
+
+      const stickerImg = grid.querySelector(`[data-sku-sticker="${sku.id}"]`);
+      loadSmartImage(stickerImg, sku.stickerImage || STATE.brand.NOTICE_STICKER_IMAGE, () => {
+        if (stickerImg && stickerImg.parentElement) stickerImg.parentElement.style.display = "none";
       });
     });
   }
@@ -386,12 +465,11 @@
     const sku = STATE.catalog.find((s) => s.id === skuId);
     if (!sku) return;
 
-    document.getElementById("pdpSkuCode").textContent = `${sku.skuCode} // HSN 3307`;
+    document.getElementById("pdpSkuCode").textContent = `${sku.sizeLabel || sku.skuCode} // HSN 3307`;
     document.getElementById("pdpTitle").textContent = sku.name;
     document.getElementById("pdpPrice").textContent = formatINR(sku.price);
-    document.getElementById("pdpVolume").textContent = sku.volume;
+    document.getElementById("pdpVolume").textContent = `${sku.volume} • ${sku.refreshes || ""}`;
     document.getElementById("pdpSummary").textContent = sku.summary || "";
-    document.getElementById("pdpProfile").textContent = sku.profile;
 
     const visualWrap = document.getElementById("pdpVisualWrap");
     visualWrap.innerHTML = `
@@ -401,19 +479,24 @@
     const pdpImg = document.getElementById("pdpMainImg");
     loadSmartImage(pdpImg, sku.image, () => {
       pdpImg.remove();
-      visualWrap.insertAdjacentHTML("beforeend", createStudioVesselHTML(`${sku.skuCode} // ${sku.name}`));
+      visualWrap.insertAdjacentHTML("beforeend", createLuxuryFlaconHTML(`${sku.sizeLabel || sku.skuCode} // ${sku.name}`, "#152645"));
     });
+
+    const flavSelect = document.getElementById("pdpFlavourSelect");
+    flavSelect.innerHTML = STATE.flavours
+      .map((f) => `<option value="${esc(f.name)}" ${f.name === sku.flavour ? "selected" : ""}>${esc(f.code)} — ${esc(f.name)} (${esc(f.heartNotes)})</option>`)
+      .join("");
 
     document.getElementById("pdpCompatibility").innerHTML = (sku.compatibility || [])
       .map((c) => `<span class="compat-tag">${esc(c)}</span>`)
       .join("");
 
-    applyBrandIdentity();
+    applyBrandAndSegments();
 
     const addBtn = document.getElementById("pdpAddToBagBtn");
     addBtn.textContent = `ADD TO BAG — ${formatINR(sku.price)}`;
     addBtn.onclick = () => {
-      addToBag(sku.id);
+      addToBag(sku.id, flavSelect.value);
       closeAllDrawers();
       openBagDrawer();
     };
@@ -422,11 +505,56 @@
   }
 
   /* ========================================================================
-     BAG & CHECKOUT
+     WARDROBE ECONOMICS CALCULATOR
+     ======================================================================== */
+  function initEconomicsCalculator() {
+    const gSlider = document.getElementById("calcGarmentsSlider");
+    const cSlider = document.getElementById("calcCostSlider");
+    if (!gSlider || !cSlider) return;
+
+    gSlider.addEventListener("input", updateEconomicsCalculator);
+    cSlider.addEventListener("input", updateEconomicsCalculator);
+
+    const claimBtn = document.getElementById("claimDecanterBtn");
+    if (claimBtn) {
+      claimBtn.addEventListener("click", () => {
+        const decanter = STATE.catalog.find((s) => s.id === "NTC-250ML") || STATE.catalog[0];
+        if (decanter) {
+          addToBag(decanter.id, decanter.flavour);
+          openBagDrawer();
+        }
+      });
+    }
+
+    updateEconomicsCalculator();
+  }
+
+  function updateEconomicsCalculator() {
+    const gSlider = document.getElementById("calcGarmentsSlider");
+    const cSlider = document.getElementById("calcCostSlider");
+    if (!gSlider || !cSlider) return;
+
+    const garments = parseInt(gSlider.value, 10);
+    const cost = parseInt(cSlider.value, 10);
+    const annualBurn = garments * cost * 12;
+
+    const decanter = STATE.catalog.find((s) => s.id === "NTC-250ML") || STATE.catalog[0];
+    const decanterPrice = decanter ? decanter.price : 2299;
+    const netSavings = Math.max(0, annualBurn - decanterPrice);
+
+    document.getElementById("calcGarmentsVal").textContent = `${garments} GARMENT${garments > 1 ? "S" : ""}`;
+    document.getElementById("calcCostVal").textContent = formatINR(cost);
+    document.getElementById("calcAnnualBurn").textContent = formatINR(annualBurn);
+    document.getElementById("calcDecanterCost").textContent = formatINR(decanterPrice);
+    document.getElementById("calcNetSavings").textContent = `${formatINR(netSavings)} / YR`;
+  }
+
+  /* ========================================================================
+     BAG & DIRECT UPI / COD CHECKOUT
      ======================================================================== */
   function loadBag() {
     try {
-      const arr = JSON.parse(localStorage.getItem("brand_bag") || "[]");
+      const arr = JSON.parse(localStorage.getItem("notice_bag") || "[]");
       return Array.isArray(arr) ? arr : [];
     } catch {
       return [];
@@ -434,23 +562,28 @@
   }
 
   function saveBag() {
-    localStorage.setItem("brand_bag", JSON.stringify(STATE.bag));
+    localStorage.setItem("notice_bag", JSON.stringify(STATE.bag));
     const countEl = document.getElementById("headerBagCount");
     if (countEl) {
       countEl.textContent = String(STATE.bag.reduce((s, i) => s + i.qty, 0));
     }
   }
 
-  function addToBag(skuId) {
-    const found = STATE.bag.find((i) => i.id === skuId);
+  function addToBag(skuId, chosenFlavour) {
+    const sku = STATE.catalog.find((s) => s.id === skuId);
+    if (!sku) return;
+    const flavour = chosenFlavour || sku.flavour || "Velours Noir";
+    const key = `${skuId}::${flavour}`;
+
+    const found = STATE.bag.find((i) => i.key === key);
     if (found) found.qty += 1;
-    else STATE.bag.push({ id: skuId, qty: 1 });
+    else STATE.bag.push({ key, id: skuId, flavour, qty: 1 });
     saveBag();
     renderBag();
   }
 
-  function updateQty(skuId, delta) {
-    const idx = STATE.bag.findIndex((i) => i.id === skuId);
+  function updateQty(bagKey, delta) {
+    const idx = STATE.bag.findIndex((i) => i.key === bagKey);
     if (idx === -1) return;
     STATE.bag[idx].qty += delta;
     if (STATE.bag[idx].qty <= 0) STATE.bag.splice(idx, 1);
@@ -465,7 +598,7 @@
       const sku = STATE.catalog.find((s) => s.id === entry.id);
       if (sku) {
         subtotal += sku.price * entry.qty;
-        items.push({ ...sku, qty: entry.qty });
+        items.push({ ...sku, bagKey: entry.key, selectedFlavour: entry.flavour, qty: entry.qty });
       }
     });
     const modeEl = document.querySelector('input[name="paymentMode"]:checked');
@@ -493,7 +626,7 @@
     const summary = getBagTotals();
 
     if (summary.items.length === 0) {
-      container.innerHTML = `<p style="padding:28px 0; text-align:center; color:var(--text-muted); font-family:var(--font-mono); font-size:0.8rem;">YOUR BAG IS EMPTY.</p>`;
+      container.innerHTML = `<p style="padding:28px 0; text-align:center; color:var(--text-muted); font-family:var(--font-mono); font-size:0.8rem;">YOUR DISPATCH BAG IS EMPTY.</p>`;
       if (checkoutSection) checkoutSection.hidden = true;
       if (movAlert) movAlert.hidden = true;
       return;
@@ -504,13 +637,14 @@
         (item) => `
       <div class="bag-item">
         <div>
-          <strong>${esc(item.name)}</strong>
-          <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">${esc(item.volume)} • ${formatINR(item.price)}</div>
+          <strong>${esc(item.name)} (${esc(item.sizeLabel || "")})</strong>
+          <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold-foil);">Flavour: ${esc(item.selectedFlavour)}</div>
+          <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">${formatINR(item.price)} each</div>
         </div>
         <div class="qty-controls">
-          <button type="button" class="qty-btn" data-qty-delta="-1" data-sku-id="${esc(item.id)}">−</button>
+          <button type="button" class="qty-btn" data-qty-delta="-1" data-bag-key="${esc(item.bagKey)}">−</button>
           <span class="qty-val">${item.qty}</span>
-          <button type="button" class="qty-btn" data-qty-delta="1" data-sku-id="${esc(item.id)}">+</button>
+          <button type="button" class="qty-btn" data-qty-delta="1" data-bag-key="${esc(item.bagKey)}">+</button>
         </div>
       </div>
     `
@@ -534,7 +668,7 @@
     document.getElementById("displayUpiId").textContent = STATE.ops.UPI_ID;
     document.getElementById("upiNetAmount").textContent = formatINR(summary.total);
     document.getElementById("upiDeepLinkBtn").href = `upi://pay?pa=${encodeURIComponent(STATE.ops.UPI_ID)}&pn=${encodeURIComponent(
-      STATE.brand.NAME
+      "NOTICE Textile Care"
     )}&am=${summary.total}&cu=INR`;
   }
 
@@ -613,8 +747,8 @@
         return;
       }
 
-      const orderId = "ORD-" + Math.floor(1000 + Math.random() * 9000);
-      const itemsText = summary.items.map((i) => `${i.name} x${i.qty}`).join(", ");
+      const orderId = "NTC-" + Math.floor(1000 + Math.random() * 9000);
+      const itemsText = summary.items.map((i) => `${i.name} [${i.sizeLabel} • ${i.selectedFlavour}] x${i.qty}`).join(", ");
       const orderPayload = {
         action: "createOrder",
         orderId,
@@ -629,7 +763,7 @@
         paymentMode: summary.paymentMode,
         utrNumber: summary.paymentMode === "UPI_PREPAID" ? utr : "COD_PENDING",
         stage: CFG.ORDER_STAGES[0],
-        batchNumber: "BATCH 01",
+        batchNumber: "BATCH 04",
         verificationStatus: "UNVERIFIED",
         courierName: "",
         awbUrl: "",
@@ -637,12 +771,12 @@
       };
 
       btn.disabled = true;
-      btn.textContent = "SUBMITTING ORDER...";
+      btn.textContent = "REGISTERING WITH NOTICE...";
 
       try {
-        const local = JSON.parse(localStorage.getItem("brand_local_orders") || "{}");
+        const local = JSON.parse(localStorage.getItem("notice_local_orders") || "{}");
         local[orderId] = orderPayload;
-        localStorage.setItem("brand_local_orders", JSON.stringify(local));
+        localStorage.setItem("notice_local_orders", JSON.stringify(local));
       } catch {}
 
       if (isBackendLive()) {
@@ -663,7 +797,7 @@
       document.getElementById("confirmedOrderId").textContent = orderId;
       document.getElementById("confirmedTrackLink").href = `track.html?orderId=${encodeURIComponent(orderId)}`;
 
-      const waMsg = `Hello ${STATE.brand.NAME},\nOrder ID: *${orderId}*\nItems: ${itemsText}\nTotal: ${formatINR(
+      const waMsg = `Hello NOTICE Atelier,\nOrder ID: *${orderId}*\nItems: ${itemsText}\nTotal: ${formatINR(
         summary.total
       )}\nPayment: ${summary.paymentMode} (${orderPayload.utrNumber})\nAddress: ${address} (${pincode})`;
       document.getElementById("confirmWhatsappBtn").href = `https://wa.me/${STATE.ops.WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -671,7 +805,7 @@
       )}`;
 
       btn.disabled = false;
-      btn.textContent = "PLACE ORDER NOW";
+      btn.textContent = "REGISTER ORDER WITH NOTICE";
     });
   }
 
@@ -687,21 +821,21 @@
       card.hidden = false;
 
       if (!batch) {
-        card.innerHTML = `<span style="color:var(--accent-hazard);">Batch "${esc(code)}" not found. Try "BATCH 01".</span>`;
+        card.innerHTML = `<span style="color:#FF8A8C;">Batch "${esc(code)}" not found. Try "BATCH 01" or "BATCH 04".</span>`;
         return;
       }
 
       card.innerHTML = `
-        <strong>CERTIFICATE: ${esc(batch.batchCode)} — ${esc(batch.status)}</strong><br/>
-        <span>MATRIX: ${esc(batch.formulation)}</span><br/>
-        <span>BATCH SIZE: ${esc(batch.batchSize)} | QC: ${esc(batch.flashDryTest)}</span>
+        <strong style="color:var(--gold-foil);">CERTIFICATE: ${esc(batch.batchCode)} — ${esc(batch.status)}</strong><br/>
+        <span>FORMULA: ${esc(batch.formulation)}</span><br/>
+        <span>BATCH VOLUME: ${esc(batch.batchSize)} | LAB QC: ${esc(batch.flashDryTest)}</span>
       `;
     });
 
     const waLink = document.getElementById("footerWhatsappLink");
     if (waLink) {
       waLink.href = `https://wa.me/${STATE.ops.WHATSAPP_NUMBER}?text=${encodeURIComponent(
-        `Hello ${STATE.brand.NAME} — I have a question about your Garment Care Utility vessels.`
+        "Hello NOTICE Concierge — I need assistance with your Textile & Wardrobe Spray vessels."
       )}`;
     }
   }
@@ -743,21 +877,21 @@
 
     if (!order) {
       try {
-        const local = JSON.parse(localStorage.getItem("brand_local_orders") || "{}");
+        const local = JSON.parse(localStorage.getItem("notice_local_orders") || "{}");
         if (local[orderId]) order = local[orderId];
       } catch {}
     }
 
     if (!order) {
       section.hidden = true;
-      errBox.textContent = `No order found for "${orderId}".`;
+      errBox.textContent = `No NOTICE dispatch found matching "${orderId}".`;
       errBox.hidden = false;
       return;
     }
 
     section.hidden = false;
     document.getElementById("trkOrderId").textContent = order.orderId;
-    document.getElementById("trkBatch").textContent = order.batchNumber || "BATCH 01";
+    document.getElementById("trkBatch").textContent = order.batchNumber || "BATCH 04";
     document.getElementById("trkPaymentStatus").textContent = `${order.paymentMode} // ${order.verificationStatus}`;
     document.getElementById("trkUpdated").textContent = order.updatedAt
       ? new Date(order.updatedAt).toLocaleString("en-IN")
@@ -782,7 +916,7 @@
   }
 
   /* ========================================================================
-     INTERFACE 3: PARTNER ADMIN PORTAL + GITHUB MEDIA ASSIGNER (admin.html)
+     INTERFACE 3: FULL-CONTROL PARTNER ADMIN CONSOLE (admin.html)
      ======================================================================== */
   function initAdminPage() {
     const form = document.getElementById("operatorLoginForm");
@@ -799,7 +933,7 @@
     });
 
     document.getElementById("operatorLogoutBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("brand_op_key");
+      sessionStorage.removeItem("notice_op_key");
       window.location.reload();
     });
 
@@ -810,6 +944,8 @@
         const tab = btn.dataset.adminTab;
         document.getElementById("adminTabOrders").hidden = tab !== "orders";
         document.getElementById("adminTabCatalog").hidden = tab !== "catalog";
+        document.getElementById("adminTabFlavours").hidden = tab !== "flavours";
+        document.getElementById("adminTabSegments").hidden = tab !== "segments";
       });
     });
 
@@ -820,28 +956,55 @@
     document.getElementById("scanGithubAssetsBtn").addEventListener("click", async () => {
       await discoverGitHubRepoImages();
       renderGitHubMediaBrowser();
-      showToast(`Found ${STATE.repoImages.length} image(s) in your GitHub repository.`);
+      showToast(`Scanned GitHub repo: found ${STATE.repoImages.length} image(s).`);
     });
 
+    // Add New Vessel SKU
     document.getElementById("addNewSkuBtn").addEventListener("click", () => {
       STATE.catalog.push({
-        id: "SKU-" + Date.now().toString().slice(-4),
-        skuCode: "V-0" + (STATE.catalog.length + 1),
-        name: "New Product Vessel",
-        volume: "100ml Vessel",
-        price: 1299,
-        badge: "NEW",
+        id: "NTC-" + Date.now().toString().slice(-4),
+        skuCode: "V-" + (STATE.catalog.length + 1),
+        sizeLabel: "50 ML",
+        name: "New Custom Vessel",
+        volume: "50ml Matte Glass Vessel",
+        flavour: STATE.flavours[0] ? STATE.flavours[0].name : "Velours Noir",
+        price: 1199,
+        badge: "NEW RELEASE",
         active: true,
-        image: "./assets/sku-kit-1399.webp",
-        refreshes: "200+ applications",
-        profile: "Smoked Vetiver & Mineral Amber",
-        compatibility: ["Raw Silk", "Bespoke Wool"],
-        summary: "D5-Silicone Garment Care Utility vessel."
+        image: "./assets/sku-30ml.webp",
+        stickerImage: "./assets/notice-sticker.png",
+        refreshes: "220+ calibrated passes",
+        profile: "Clear Perfume-Grade Solvent Matrix",
+        compatibility: ["Dark Silk", "Bespoke Wool"],
+        summary: "Calibrated Clear Perfume-Grade Solvent Garment Care vessel."
       });
       renderAdminCatalog();
+      showToast("New vessel added. Edit its fields and click PUBLISH ALL CHANGES LIVE.");
     });
 
-    document.getElementById("saveCatalogBtn").addEventListener("click", saveAdminCatalog);
+    // Add New Flavour
+    document.getElementById("addNewFlavourBtn").addEventListener("click", () => {
+      const num = STATE.flavours.length + 1;
+      STATE.flavours.push({
+        id: "flavour-" + num,
+        code: `NO. 0${num}`,
+        name: `Edition No. 0${num}`,
+        jewelHex: "#1E293B",
+        topNotes: "Bergamot, Spiced Pepper",
+        heartNotes: "Cedarwood, Vetiver",
+        baseNotes: "Amber Resin, Musk",
+        idealFor: "Dark Couture & Structured Tailoring",
+        stickerImage: "./assets/notice-sticker.png"
+      });
+      renderAdminFlavours();
+      showToast("New flavour added. Edit its notes & color, then click PUBLISH ALL CHANGES LIVE.");
+    });
+
+    // Master Save Listeners
+    document.getElementById("saveAllMasterBtn").addEventListener("click", saveAllMasterChanges);
+    document.querySelectorAll("[data-trigger-master-save]").forEach((b) => {
+      b.addEventListener("click", saveAllMasterChanges);
+    });
   }
 
   async function postAdmin(payload) {
@@ -866,13 +1029,14 @@
         result = { ok: false, error: "Could not reach Google Apps Script." };
       }
     } else {
-      const localOrders = Object.values(JSON.parse(localStorage.getItem("brand_local_orders") || "{}"));
+      const localOrders = Object.values(JSON.parse(localStorage.getItem("notice_local_orders") || "{}"));
       result = {
         ok: true,
-        partnerName: "MASTER PARTNER",
+        partnerName: "FOUNDER MASTER",
         role: "MASTER",
         orders: localOrders,
         catalog: STATE.catalog,
+        flavours: STATE.flavours,
         brand: STATE.brand
       };
     }
@@ -887,13 +1051,15 @@
     STATE.operator.role = result.role || "MASTER";
     STATE.operator.orders = result.orders || [];
     if (Array.isArray(result.catalog) && result.catalog.length > 0) STATE.catalog = result.catalog;
+    if (Array.isArray(result.flavours) && result.flavours.length > 0) STATE.flavours = result.flavours;
     if (result.brand) {
       STATE.brand = { ...STATE.brand, ...result.brand };
+      if (result.brand.UPI_ID) STATE.ops.UPI_ID = result.brand.UPI_ID;
+      if (result.brand.WHATSAPP_NUMBER) STATE.ops.WHATSAPP_NUMBER = result.brand.WHATSAPP_NUMBER;
       if (result.brand.UPI_QR_IMAGE) STATE.ops.UPI_QR_IMAGE = result.brand.UPI_QR_IMAGE;
-      applyBrandIdentity();
     }
 
-    sessionStorage.setItem("brand_op_key", key);
+    sessionStorage.setItem("notice_op_key", key);
     document.getElementById("operatorGate").hidden = true;
     document.getElementById("operatorWorkspace").hidden = false;
     document.getElementById("operatorLogoutBtn").hidden = false;
@@ -901,55 +1067,9 @@
 
     renderAdminOrders();
     renderAdminCatalog();
+    renderAdminFlavours();
+    renderAdminSegments();
     renderGitHubMediaBrowser();
-  }
-
-  function renderGitHubMediaBrowser() {
-    const grid = document.getElementById("githubRepoAssetsGrid");
-    if (!grid) return;
-
-    if (STATE.repoImages.length === 0) {
-      grid.innerHTML = `<p style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">No uploaded images detected yet via GitHub Pages URL, or upload images into your GitHub repository and click Scan.</p>`;
-      return;
-    }
-
-    grid.innerHTML = STATE.repoImages
-      .map(
-        (path) => `
-      <div class="repo-asset-card">
-        <img src="${esc(path)}" alt="${esc(path)}" />
-        <code style="font-size:0.65rem; word-break:break-all;">${esc(path)}</code>
-        <select class="text-input" style="padding:6px; font-size:0.7rem;" data-assign-path="${esc(path)}">
-          <option value="">ASSIGN TO SLOT...</option>
-          <option value="LOGO">SET AS BRAND LOGO</option>
-          <option value="STICKER">SET AS NOTICE STICKER</option>
-          <option value="HERO">SET AS HERO BOTTLE</option>
-          <option value="UPI_QR">SET AS UPI QR CODE</option>
-          ${STATE.catalog.map((s, i) => `<option value="SKU_${i}">SET AS PRODUCT ${i + 1} (${esc(s.name)})</option>`).join("")}
-        </select>
-      </div>
-    `
-      )
-      .join("");
-
-    grid.querySelectorAll("[data-assign-path]").forEach((sel) => {
-      sel.addEventListener("change", () => {
-        const path = sel.dataset.assignPath;
-        const target = sel.value;
-        if (!target) return;
-
-        if (target === "LOGO") document.getElementById("adminLogoUrlInput").value = path;
-        else if (target === "STICKER") document.getElementById("adminStickerUrlInput").value = path;
-        else if (target === "HERO") document.getElementById("adminHeroUrlInput").value = path;
-        else if (target === "UPI_QR") document.getElementById("adminUpiQrUrlInput").value = path;
-        else if (target.startsWith("SKU_")) {
-          const idx = parseInt(target.replace("SKU_", ""), 10);
-          const card = document.querySelector(`#adminCatalogEditor [data-sku-idx="${idx}"]`);
-          if (card) card.querySelector('[data-cat="image"]').value = path;
-        }
-        showToast(`Assigned ${path} -> ${target}. Click "SAVE & PUBLISH LIVE" to apply.`);
-      });
-    });
   }
 
   function showToast(msg) {
@@ -974,7 +1094,7 @@
         const stages = CFG.ORDER_STAGES.map(
           (st) => `<option value="${esc(st)}" ${o.stage === st ? "selected" : ""}>${esc(st)}</option>`
         ).join("");
-        const waMsg = `Hello ${o.customerName}, update for Order *${o.orderId}* from ${STATE.brand.NAME}:\nStatus: *${o.stage}*\n${
+        const waMsg = `Hello ${o.customerName}, update for your NOTICE Order *${o.orderId}*:\nStatus: *${o.stage}*\n${
           o.awbUrl ? `Track Courier: ${o.awbUrl}` : ""
         }`;
 
@@ -982,14 +1102,14 @@
         <article class="order-admin-card" data-order-card="${esc(o.orderId)}">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:12px; border-bottom:1px solid var(--border-hairline);">
             <strong>${esc(o.orderId)} — ${esc(o.paymentMode)} (${esc(o.verificationStatus)})</strong>
-            <strong style="font-family:var(--font-mono);">${formatINR(o.totalAmount)}</strong>
+            <strong style="font-family:var(--font-mono); color:var(--gold-foil);">${formatINR(o.totalAmount)}</strong>
           </div>
 
           <div class="order-admin-card__grid">
             <div style="font-size:0.86rem; display:flex; flex-direction:column; gap:6px;">
               <div><strong>CUSTOMER:</strong> ${esc(o.customerName)} (+91 ${esc(o.phone)})</div>
               <div><strong>ADDRESS:</strong> ${esc(o.address)} (${esc(o.pincode)})</div>
-              <div><strong>ITEMS:</strong> ${esc(o.items)}</div>
+              <div><strong>VESSELS:</strong> ${esc(o.items)}</div>
               <div><strong>UTR / REF:</strong> <code>${esc(o.utrNumber || "—")}</code></div>
               <a href="https://wa.me/91${esc(o.phone)}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener" class="btn btn--ghost" style="margin-top:8px;">
                 WHATSAPP CUSTOMER ↗
@@ -1022,8 +1142,8 @@
                 </div>
               </div>
 
-              <button type="button" class="btn btn--primary btn--full" data-save-order="${esc(o.orderId)}">
-                SAVE &amp; UPDATE TRACKER
+              <button type="button" class="btn btn--gold btn--full" data-save-order="${esc(o.orderId)}">
+                SAVE &amp; UPDATE LIVE TRACKER
               </button>
             </div>
           </div>
@@ -1040,7 +1160,7 @@
           orderId,
           verificationStatus: card.querySelector('[data-field="verificationStatus"]').value,
           stage: card.querySelector('[data-field="stage"]').value,
-          batchNumber: "BATCH 01",
+          batchNumber: "BATCH 04",
           courierName: card.querySelector('[data-field="courierName"]').value.trim(),
           awbUrl: card.querySelector('[data-field="awbUrl"]').value.trim()
         };
@@ -1054,39 +1174,50 @@
   }
 
   function renderAdminCatalog() {
-    document.getElementById("adminBrandNameInput").value = STATE.brand.NAME;
-    document.getElementById("adminNoticeTextInput").value = STATE.brand.NOTICE_TEXT;
-    document.getElementById("adminLogoUrlInput").value = STATE.brand.LOGO_IMAGE || "";
-    document.getElementById("adminStickerUrlInput").value = STATE.brand.NOTICE_STICKER_IMAGE || "";
-    document.getElementById("adminHeroUrlInput").value = STATE.brand.HERO_IMAGE || "";
-    document.getElementById("adminUpiQrUrlInput").value = STATE.ops.UPI_QR_IMAGE || "";
-
     const editor = document.getElementById("adminCatalogEditor");
     editor.innerHTML = STATE.catalog
       .map(
         (sku, idx) => `
       <div class="catalog-edit-card" data-sku-idx="${idx}">
-        <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
-          <span class="mono-kicker" style="margin:0;">${esc(sku.id)}</span>
-          <label style="font-family:var(--font-mono); font-size:0.74rem;">
-            <input type="checkbox" data-cat="active" ${sku.active !== false ? "checked" : ""} /> VISIBLE
-          </label>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="gold-kicker" style="margin:0;">${esc(sku.id)}</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label style="font-family:var(--font-mono); font-size:0.7rem;">
+              <input type="checkbox" data-cat="active" ${sku.active !== false ? "checked" : ""} /> ACTIVE
+            </label>
+            <button type="button" class="btn btn--danger" style="padding:5px 10px; font-size:0.64rem;" data-delete-sku="${idx}">DELETE</button>
+          </div>
         </div>
 
         <div class="form-row form-row--split">
           <div>
-            <label class="field-label">PRODUCT NAME</label>
+            <label class="field-label">VESSEL NAME</label>
             <input type="text" class="text-input" data-cat="name" value="${esc(sku.name)}" />
           </div>
+          <div>
+            <label class="field-label">SIZE LABEL (e.g., 10 ML / 30 ML / 250 ML / 1 LITRE)</label>
+            <input type="text" class="text-input" data-cat="sizeLabel" value="${esc(sku.sizeLabel || "")}" />
+          </div>
+        </div>
+
+        <div class="form-row form-row--split">
           <div>
             <label class="field-label">PRICE (₹)</label>
             <input type="number" class="text-input" data-cat="price" value="${Number(sku.price)}" />
           </div>
+          <div>
+            <label class="field-label">ASSIGNED FLAVOUR</label>
+            <select class="text-input" data-cat="flavour">
+              ${STATE.flavours
+                .map((f) => `<option value="${esc(f.name)}" ${f.name === sku.flavour ? "selected" : ""}>${esc(f.name)}</option>`)
+                .join("")}
+            </select>
+          </div>
         </div>
 
         <div class="form-row form-row--split">
           <div>
-            <label class="field-label">VOLUME / SIZE</label>
+            <label class="field-label">VOLUME DESCRIPTION</label>
             <input type="text" class="text-input" data-cat="volume" value="${esc(sku.volume)}" />
           </div>
           <div>
@@ -1095,57 +1226,242 @@
           </div>
         </div>
 
-        <div class="form-row">
-          <label class="field-label">PRODUCT IMAGE PATH</label>
-          <input type="text" class="text-input" data-cat="image" value="${esc(sku.image)}" />
+        <div class="form-row form-row--split">
+          <div>
+            <label class="field-label">VESSEL IMAGE PATH</label>
+            <input type="text" class="text-input" data-cat="image" value="${esc(sku.image)}" />
+          </div>
+          <div>
+            <label class="field-label">DEDICATED STICKER IMAGE PATH</label>
+            <input type="text" class="text-input" data-cat="stickerImage" value="${esc(sku.stickerImage || "")}" />
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-bottom:0;">
+          <label class="field-label">DESCRIPTION / SOLVENT SUMMARY</label>
+          <input type="text" class="text-input" data-cat="summary" value="${esc(sku.summary || "")}" />
         </div>
       </div>
     `
       )
       .join("");
+
+    editor.querySelectorAll("[data-delete-sku]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.dataset.deleteSku, 10);
+        STATE.catalog.splice(idx, 1);
+        renderAdminCatalog();
+        showToast("Vessel removed from list. Click PUBLISH ALL CHANGES LIVE to save.");
+      });
+    });
   }
 
-  async function saveAdminCatalog() {
-    const brandUpdates = {
-      NAME: document.getElementById("adminBrandNameInput").value.trim() || STATE.brand.NAME,
-      NOTICE_TEXT: document.getElementById("adminNoticeTextInput").value.trim() || STATE.brand.NOTICE_TEXT,
-      LOGO_IMAGE: document.getElementById("adminLogoUrlInput").value.trim(),
-      NOTICE_STICKER_IMAGE: document.getElementById("adminStickerUrlInput").value.trim(),
-      HERO_IMAGE: document.getElementById("adminHeroUrlInput").value.trim(),
-      UPI_QR_IMAGE: document.getElementById("adminUpiQrUrlInput").value.trim()
-    };
+  function renderAdminFlavours() {
+    const editor = document.getElementById("adminFlavoursEditor");
+    editor.innerHTML = STATE.flavours
+      .map(
+        (flv, idx) => `
+      <div class="catalog-edit-card" data-flv-idx="${idx}">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="gold-kicker" style="margin:0;">${esc(flv.code)}</span>
+          <button type="button" class="btn btn--danger" style="padding:5px 10px; font-size:0.64rem;" data-delete-flv="${idx}">DELETE</button>
+        </div>
 
-    STATE.brand = { ...STATE.brand, ...brandUpdates };
-    STATE.ops.UPI_QR_IMAGE = brandUpdates.UPI_QR_IMAGE;
-    applyBrandIdentity();
+        <div class="form-row form-row--split">
+          <div>
+            <label class="field-label">FLAVOUR NAME</label>
+            <input type="text" class="text-input" data-flv="name" value="${esc(flv.name)}" />
+          </div>
+          <div>
+            <label class="field-label">JEWEL LABEL COLOR (HEX)</label>
+            <input type="color" class="text-input" style="height:44px; padding:4px;" data-flv="jewelHex" value="${esc(flv.jewelHex || "#152645")}" />
+          </div>
+        </div>
 
-    const updated = [];
+        <div class="form-row form-row--split">
+          <div>
+            <label class="field-label">TOP NOTES</label>
+            <input type="text" class="text-input" data-flv="topNotes" value="${esc(flv.topNotes)}" />
+          </div>
+          <div>
+            <label class="field-label">HEART NOTES</label>
+            <input type="text" class="text-input" data-flv="heartNotes" value="${esc(flv.heartNotes)}" />
+          </div>
+        </div>
+
+        <div class="form-row form-row--split">
+          <div>
+            <label class="field-label">BASE FIBER BOND</label>
+            <input type="text" class="text-input" data-flv="baseNotes" value="${esc(flv.baseNotes)}" />
+          </div>
+          <div>
+            <label class="field-label">STICKER IMAGE PATH</label>
+            <input type="text" class="text-input" data-flv="stickerImage" value="${esc(flv.stickerImage || "")}" />
+          </div>
+        </div>
+
+        <div class="form-row" style="margin-bottom:0;">
+          <label class="field-label">RECOMMENDED TEXTILE PAIRING</label>
+          <input type="text" class="text-input" data-flv="idealFor" value="${esc(flv.idealFor)}" />
+        </div>
+      </div>
+    `
+      )
+      .join("");
+
+    editor.querySelectorAll("[data-delete-flv]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.dataset.deleteFlv, 10);
+        STATE.flavours.splice(idx, 1);
+        renderAdminFlavours();
+        renderAdminCatalog();
+      });
+    });
+  }
+
+  function renderAdminSegments() {
+    document.getElementById("segHeroTitle").value = STATE.brand.HERO_TITLE || "";
+    document.getElementById("segBatchBanner").value = STATE.brand.BATCH_BANNER || "";
+    document.getElementById("segHeroSubtitle").value = STATE.brand.HERO_SUBTITLE || "";
+    document.getElementById("segNoticeText").value = STATE.brand.NOTICE_TEXT || "";
+    document.getElementById("segMarqueeText").value = (STATE.brand.MARQUEE_ITEMS || []).join(", ");
+    document.getElementById("segHeroImg").value = STATE.brand.HERO_IMAGE || "";
+    document.getElementById("segStickerImg").value = STATE.brand.NOTICE_STICKER_IMAGE || "";
+    document.getElementById("segLogoImg").value = STATE.brand.LOGO_IMAGE || "";
+    document.getElementById("segUpiQrImg").value = STATE.ops.UPI_QR_IMAGE || "";
+    document.getElementById("segUpiId").value = STATE.ops.UPI_ID || "";
+    document.getElementById("segWhatsapp").value = STATE.ops.WHATSAPP_NUMBER || "";
+  }
+
+  function renderGitHubMediaBrowser() {
+    const grid = document.getElementById("githubRepoAssetsGrid");
+    if (!grid) return;
+
+    if (STATE.repoImages.length === 0) {
+      grid.innerHTML = `<p style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">No images auto-detected yet, or click Scan GitHub Images on your live github.io URL.</p>`;
+      return;
+    }
+
+    grid.innerHTML = STATE.repoImages
+      .map(
+        (path) => `
+      <div class="repo-asset-card">
+        <img src="${esc(path)}" alt="${esc(path)}" />
+        <code style="font-size:0.64rem; word-break:break-all; color:var(--gold-foil);">${esc(path)}</code>
+        <select class="text-input" style="padding:6px; font-size:0.68rem;" data-assign-path="${esc(path)}">
+          <option value="">ASSIGN IMAGE TO...</option>
+          <option value="HERO">HERO VESSEL</option>
+          <option value="STICKER">GLOBAL NOTICE STICKER</option>
+          <option value="LOGO">BRAND LOGO</option>
+          <option value="UPI_QR">UPI QR CODE</option>
+          ${STATE.catalog.map((s, i) => `<option value="SKU_IMG_${i}">VESSEL PHOTO: ${esc(s.sizeLabel)} (${esc(s.name)})</option>`).join("")}
+          ${STATE.catalog.map((s, i) => `<option value="SKU_STK_${i}">VESSEL STICKER: ${esc(s.sizeLabel)}</option>`).join("")}
+          ${STATE.flavours.map((f, i) => `<option value="FLV_STK_${i}">FLAVOUR STICKER: ${esc(f.name)}</option>`).join("")}
+        </select>
+      </div>
+    `
+      )
+      .join("");
+
+    grid.querySelectorAll("[data-assign-path]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const path = sel.dataset.assignPath;
+        const target = sel.value;
+        if (!target) return;
+
+        if (target === "HERO") document.getElementById("segHeroImg").value = path;
+        else if (target === "STICKER") document.getElementById("segStickerImg").value = path;
+        else if (target === "LOGO") document.getElementById("segLogoImg").value = path;
+        else if (target === "UPI_QR") document.getElementById("segUpiQrImg").value = path;
+        else if (target.startsWith("SKU_IMG_")) {
+          const i = parseInt(target.replace("SKU_IMG_", ""), 10);
+          const card = document.querySelector(`#adminCatalogEditor [data-sku-idx="${i}"]`);
+          if (card) card.querySelector('[data-cat="image"]').value = path;
+        } else if (target.startsWith("SKU_STK_")) {
+          const i = parseInt(target.replace("SKU_STK_", ""), 10);
+          const card = document.querySelector(`#adminCatalogEditor [data-sku-idx="${i}"]`);
+          if (card) card.querySelector('[data-cat="stickerImage"]').value = path;
+        } else if (target.startsWith("FLV_STK_")) {
+          const i = parseInt(target.replace("FLV_STK_", ""), 10);
+          const card = document.querySelector(`#adminFlavoursEditor [data-flv-idx="${i}"]`);
+          if (card) card.querySelector('[data-flv="stickerImage"]').value = path;
+        }
+        showToast(`Mapped ${path} -> ${target}. Click PUBLISH ALL CHANGES LIVE to deploy.`);
+      });
+    });
+  }
+
+  async function saveAllMasterChanges() {
+    // Collect Catalog
+    const updatedCatalog = [];
     document.querySelectorAll("#adminCatalogEditor .catalog-edit-card").forEach((card, idx) => {
       const base = STATE.catalog[idx];
-      updated.push({
+      const flavName = card.querySelector('[data-cat="flavour"]').value;
+      updatedCatalog.push({
         ...base,
         active: card.querySelector('[data-cat="active"]').checked,
         name: card.querySelector('[data-cat="name"]').value.trim(),
+        sizeLabel: card.querySelector('[data-cat="sizeLabel"]').value.trim(),
         price: Number(card.querySelector('[data-cat="price"]').value) || base.price,
+        flavour: flavName,
+        profile: `${flavName} — Clear Perfume-Grade Solvent Matrix`,
         volume: card.querySelector('[data-cat="volume"]').value.trim(),
         badge: card.querySelector('[data-cat="badge"]').value.trim(),
-        image: card.querySelector('[data-cat="image"]').value.trim()
+        image: card.querySelector('[data-cat="image"]').value.trim(),
+        stickerImage: card.querySelector('[data-cat="stickerImage"]').value.trim(),
+        summary: card.querySelector('[data-cat="summary"]').value.trim()
       });
     });
-    STATE.catalog = updated;
+    STATE.catalog = updatedCatalog;
+
+    // Collect Flavours
+    const updatedFlavours = [];
+    document.querySelectorAll("#adminFlavoursEditor .catalog-edit-card").forEach((card, idx) => {
+      const base = STATE.flavours[idx];
+      updatedFlavours.push({
+        ...base,
+        code: `NO. 0${idx + 1}`,
+        name: card.querySelector('[data-flv="name"]').value.trim(),
+        jewelHex: card.querySelector('[data-flv="jewelHex"]').value,
+        topNotes: card.querySelector('[data-flv="topNotes"]').value.trim(),
+        heartNotes: card.querySelector('[data-flv="heartNotes"]').value.trim(),
+        baseNotes: card.querySelector('[data-flv="baseNotes"]').value.trim(),
+        stickerImage: card.querySelector('[data-flv="stickerImage"]').value.trim(),
+        idealFor: card.querySelector('[data-flv="idealFor"]').value.trim()
+      });
+    });
+    STATE.flavours = updatedFlavours;
+
+    // Collect Segments
+    const brandUpdates = {
+      NAME: "NOTICE",
+      HERO_TITLE: document.getElementById("segHeroTitle").value.trim(),
+      BATCH_BANNER: document.getElementById("segBatchBanner").value.trim(),
+      HERO_SUBTITLE: document.getElementById("segHeroSubtitle").value.trim(),
+      NOTICE_TEXT: document.getElementById("segNoticeText").value.trim(),
+      MARQUEE_ITEMS: document.getElementById("segMarqueeText").value.trim(),
+      HERO_IMAGE: document.getElementById("segHeroImg").value.trim(),
+      NOTICE_STICKER_IMAGE: document.getElementById("segStickerImg").value.trim(),
+      LOGO_IMAGE: document.getElementById("segLogoImg").value.trim(),
+      UPI_QR_IMAGE: document.getElementById("segUpiQrImg").value.trim(),
+      UPI_ID: document.getElementById("segUpiId").value.trim(),
+      WHATSAPP_NUMBER: document.getElementById("segWhatsapp").value.trim()
+    };
 
     if (isBackendLive()) {
       const res = await postAdmin({
-        action: "saveCatalog",
-        catalog: updated,
+        action: "saveMasterState",
+        catalog: updatedCatalog,
+        flavours: updatedFlavours,
         brand: brandUpdates
       });
       if (!res.ok) {
-        showToast(res.error || "MASTER key required.");
+        showToast(res.error || "MASTER key required to publish changes.");
         return;
       }
     }
-    showToast("Images, Brand Name, Sticker & Product Prices published live!");
+
+    showToast("All Vessels, Flavours, Stickers & Storefront Segments published live!");
   }
 
   /* ========================================================================
@@ -1162,7 +1478,7 @@
     }
 
     const qty = e.target.closest("[data-qty-delta]");
-    if (qty) return updateQty(qty.dataset.skuId, parseInt(qty.dataset.qtyDelta, 10));
+    if (qty) return updateQty(qty.dataset.bagKey, parseInt(qty.dataset.qtyDelta, 10));
 
     if (e.target.closest("[data-close-drawer]") || e.target.id === "drawerBackdrop") {
       closeAllDrawers();
@@ -1174,17 +1490,29 @@
     if (openBagBtn) openBagBtn.addEventListener("click", openBagDrawer);
     saveBag();
 
-    // Auto-discover uploaded GitHub repo images first
     await discoverGitHubRepoImages();
-    applyBrandIdentity();
+    applyBrandAndSegments();
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("is-visible");
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll(".reveal-up").forEach((el) => observer.observe(el));
 
     const page = document.body.dataset.page;
     if (page === "storefront") {
+      initHeroMistCanvas();
+      renderFlavourAtelier();
       renderVesselGrid();
-      initHeatSimulator();
+      initEconomicsCalculator();
       initCheckout();
       initBatchVerifier();
-      syncLiveCatalog();
+      syncLiveStorefront();
     } else if (page === "track") {
       initTrackingPage();
     } else if (page === "admin") {
