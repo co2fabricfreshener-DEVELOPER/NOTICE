@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACTUS-X | Live Order Tracking Portal</title>
+  <meta name="description" content="Track your ACTUS-X Garment Care Utility shipment in real time." />
+  <meta name="theme-color" content="#0B0B0C" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="track">
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-mark__word">ACTUS-X</span>
+        <span class="brand-mark__tag">TRACKING</span>
+      </a>
+
+      <nav class="site-nav">
+        <a href="index.html#collection" class="site-nav__link">COLLECTION</a>
+        <a href="index.html#diagnostic" class="site-nav__link">DIAGNOSTIC</a>
+        <a href="admin.html" class="site-nav__link">OPERATOR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="track-main">
+    <div class="container track-container">
+      <div class="track-header">
+        <span class="mono-kicker">ATELIER DISPATCH TELEMETRY</span>
+        <h1 class="section-title">LIVE ORDER TRACKING</h1>
+        <p class="section-desc">
+          Enter your ACTUS-X Order Reference ID to inspect sealing status, batch assignment, and courier AWB telemetry.
+        </p>
+      </div>
+
+      <form id="trackOrderForm" class="track-search">
+        <input
+          type="text"
+          id="trackOrderInput"
+          class="text-input text-input--lg"
+          placeholder="ENTER ORDER ID (e.g., ACTX-1042)"
+          aria-label="Enter Order ID"
+          required
+        />
+        <button type="submit" id="trackSubmitBtn" class="btn btn--primary">LOCATE DISPATCH</button>
+      </form>
+
+      <div id="trackError" class="form-error" hidden></div>
+
+      <!-- Tracking Dossier Result -->
+      <section id="trackResultSection" class="track-result" hidden aria-live="polite">
+        <div class="track-meta-grid">
+          <div class="telemetry-box">
+            <span class="telemetry-box__label">ORDER REFERENCE</span>
+            <strong class="telemetry-box__val" id="trkOrderId">ACTX-1042</strong>
+          </div>
+          <div class="telemetry-box">
+            <span class="telemetry-box__label">ASSIGNED BATCH</span>
+            <strong class="telemetry-box__val" id="trkBatch">BATCH 01</strong>
+          </div>
+          <div class="telemetry-box">
+            <span class="telemetry-box__label">SETTLEMENT STATUS</span>
+            <strong class="telemetry-box__val" id="trkPaymentStatus">VERIFIED</strong>
+          </div>
+          <div class="telemetry-box">
+            <span class="telemetry-box__label">LAST TELEMETRY UPDATE</span>
+            <strong class="telemetry-box__val" id="trkUpdated">—</strong>
+          </div>
+        </div>
+
+        <!-- Courier & AWB Strip -->
+        <div id="trkCourierBox" class="courier-strip" hidden>
+          <div>
+            <span class="mono-label">COURIER CARRIER</span>
+            <strong id="trkCourierName">—</strong>
+          </div>
+          <a id="trkAwbLink" href="#" target="_blank" rel="noopener" class="btn btn--primary">
+            OPEN COURIER AWB TRACKING ↗
+          </a>
+        </div>
+
+        <!-- 5-Stage Luxury Progress Tracker -->
+        <div class="stage-timeline" id="stageTimeline">
+          <div class="stage-item" data-stage-index="0">
+            <div class="stage-item__marker">01</div>
+            <div class="stage-item__content">
+              <h3>ORDER REGISTERED</h3>
+              <p>Order logged in ACTUS-X Textile Labs queue and queued for settlement verification.</p>
+            </div>
+          </div>
+
+          <div class="stage-item" data-stage-index="1">
+            <div class="stage-item__marker">02</div>
+            <div class="stage-item__content">
+              <h3>ATELIER QUALITY CHECK &amp; SEALING</h3>
+              <p>Actuator pressure tested, batch code laser-etched, and vessel tamper-sealed in obsidian sleeve.</p>
+            </div>
+          </div>
+
+          <div class="stage-item" data-stage-index="2">
+            <div class="stage-item__marker">03</div>
+            <div class="stage-item__content">
+              <h3>DISPATCHED VIA COURIER</h3>
+              <p>Handed over to surface/air courier partner with AWB telemetry active.</p>
+            </div>
+          </div>
+
+          <div class="stage-item" data-stage-index="3">
+            <div class="stage-item__marker">04</div>
+            <div class="stage-item__content">
+              <h3>IN TRANSIT</h3>
+              <p>En route to your destination pincode.</p>
+            </div>
+          </div>
+
+          <div class="stage-item" data-stage-index="4">
+            <div class="stage-item__marker">05</div>
+            <div class="stage-item__content">
+              <h3>DELIVERED — BEGIN NIGHT-BEFORE PROTOCOL</h3>
+              <p>Suspension, 25 cm misting, 60-second flash-dry, and 72-Hour Fiber Bond ready.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="hazard-banner">
+        <span class="hazard-banner__dot"></span>
+        <span>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
