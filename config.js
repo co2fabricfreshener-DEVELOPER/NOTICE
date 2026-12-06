@@ -22,7 +22,7 @@ window.ACTUS_CONFIG = {
   },
 
   OPERATIONS: {
-    WHATSAPP_NUMBER: "919876543210", // Your 10-digit WhatsApp number with 91 prefix
+    WHATSAPP_NUMBER: "75559423971", // Your 10-digit WhatsApp number with 91 prefix
     UPI_ID: "yourbrand@upi",           // Your direct UPI ID (no Razorpay/gateway needed)
     UPI_PAYEE_NAME: "Textile Care Labs",
     UPI_PREPAID_DISCOUNT: 100,         // ₹100 instant discount on Prepaid UPI
