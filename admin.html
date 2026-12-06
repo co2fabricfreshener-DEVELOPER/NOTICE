@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACTUS-X | Admin Portal</title>
+  <title>NOTICE | Partner Admin Console</title>
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#F4F0E8" />
+  <meta name="theme-color" content="#070709" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -18,8 +18,8 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-mark">
-        <img data-brand-logo src="./assets/brand-logo.png" alt="Brand Logo" class="brand-mark__logo" style="display:none;" />
-        <span class="brand-mark__word" data-brand-name>ACTUS-X</span>
+        <img data-brand-logo src="./assets/brand-logo.png" alt="NOTICE Logo" class="brand-mark__logo" style="display:none;" />
+        <span class="brand-mark__word" data-brand-name>NOTICE</span>
         <span class="brand-mark__tag">ADMIN</span>
       </a>
 
@@ -37,15 +37,15 @@
 
       <!-- KEY LOGIN GATE -->
       <section id="operatorGate" class="gate-card">
-        <span class="mono-kicker">PARTNER KEY AUTHENTICATION</span>
-        <h1 class="section-title">Admin Portal</h1>
+        <span class="gold-kicker">PARTNER KEY AUTHENTICATION</span>
+        <h1 class="section-title">Admin Console</h1>
         <p class="section-desc" style="margin-top:8px;">
-          Enter your Partner Key (default master key: <strong>BRAND-MASTER-2026</strong>) to verify orders, update delivery stages, assign your uploaded GitHub images, or edit product names and prices.
+          Enter your Partner Key (default master key: <strong>NOTICE-MASTER-2026</strong>) to verify payments, update live delivery stages, or add/edit/delete vessels, flavours, stickers, and storefront segments.
         </p>
 
         <form id="operatorLoginForm" style="margin-top:22px; display:flex; flex-direction:column; gap:14px;">
           <input type="password" id="operatorKeyInput" class="text-input" placeholder="ENTER PARTNER KEY" required />
-          <button type="submit" id="operatorLoginBtn" class="btn btn--primary btn--full">UNLOCK ADMIN CONSOLE →</button>
+          <button type="submit" id="operatorLoginBtn" class="btn btn--gold btn--full">UNLOCK ADMIN CONSOLE →</button>
         </form>
 
         <div id="operatorAuthError" class="form-error" hidden style="margin-top:14px;"></div>
@@ -55,89 +55,142 @@
       <section id="operatorWorkspace" hidden>
         <div class="admin-topbar">
           <div>
-            <span class="mono-kicker" id="operatorIdentityBadge">VERIFIED PARTNER</span>
-            <h2 class="section-title">Operations &amp; Visual Catalog</h2>
+            <span class="gold-kicker" id="operatorIdentityBadge">VERIFIED PARTNER</span>
+            <h2 class="section-title">NOTICE Command Center</h2>
           </div>
 
           <div class="tab-bar">
-            <button type="button" class="tab-btn is-active" data-admin-tab="orders">01. ORDERS &amp; DELIVERY (<span id="adminOrderCount">0</span>)</button>
-            <button type="button" class="tab-btn" data-admin-tab="catalog">02. IMAGES, BRAND &amp; PRICES</button>
+            <button type="button" class="tab-btn is-active" data-admin-tab="orders">01. ORDERS (<span id="adminOrderCount">0</span>)</button>
+            <button type="button" class="tab-btn" data-admin-tab="catalog">02. VESSELS &amp; PRICES</button>
+            <button type="button" class="tab-btn" data-admin-tab="flavours">03. 4 FLAVOURS &amp; STICKERS</button>
+            <button type="button" class="tab-btn" data-admin-tab="segments">04. SEGMENTS &amp; GITHUB MEDIA</button>
           </div>
         </div>
 
         <div id="adminToast" class="admin-toast" hidden></div>
 
-        <!-- TAB 1: ORDERS & DELIVERY -->
+        <!-- TAB 01: ORDERS & DELIVERY -->
         <div id="adminTabOrders">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
-            <span class="mono-label">VERIFY UPI UTRs &amp; PUSH LIVE DELIVERY UPDATES</span>
+            <span class="mono-label">VERIFY UPI UTRs, APPROVE COD &amp; PUSH LIVE DELIVERY UPDATES</span>
             <button type="button" id="refreshOrdersBtn" class="btn btn--ghost">↻ REFRESH ORDERS</button>
           </div>
           <div id="adminOrdersList"></div>
         </div>
 
-        <!-- TAB 2: BRAND, UPLOADED IMAGES & PRODUCT PRICES -->
+        <!-- TAB 02: VESSELS (10ML, 30ML, 250ML, 1L — ADD / EDIT / DELETE) -->
         <div id="adminTabCatalog" hidden>
-          <!-- Auto-Discovered GitHub Repository Images -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+            <div>
+              <span class="gold-kicker" style="margin:0;">MANAGE VESSELS, SIZES, STICKERS &amp; PRICES</span>
+              <p style="font-size:0.86rem; color:var(--text-muted);">Add new vessels, delete existing ones, or edit sizes (10ml / 30ml / 250ml / 1L), flavours, images, and prices.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="addNewSkuBtn" class="btn btn--ghost">+ ADD NEW VESSEL</button>
+              <button type="button" id="saveAllMasterBtn" class="btn btn--gold">PUBLISH ALL CHANGES LIVE</button>
+            </div>
+          </div>
+
+          <div id="adminCatalogEditor" class="admin-catalog-grid"></div>
+        </div>
+
+        <!-- TAB 03: 4 FLAVOURS & STICKERS (ADD / EDIT / DELETE) -->
+        <div id="adminTabFlavours" hidden>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+            <div>
+              <span class="gold-kicker" style="margin:0;">MANAGE OLFACTORY FLAVOURS &amp; JEWEL LABELS</span>
+              <p style="font-size:0.86rem; color:var(--text-muted);">Edit or add flavours, jewel background colors, top/heart/base notes, and dedicated label stickers.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="addNewFlavourBtn" class="btn btn--ghost">+ ADD FLAVOUR</button>
+              <button type="button" class="btn btn--gold" data-trigger-master-save>PUBLISH ALL CHANGES LIVE</button>
+            </div>
+          </div>
+
+          <div id="adminFlavoursEditor" class="admin-catalog-grid"></div>
+        </div>
+
+        <!-- TAB 04: SEGMENTS, SCARCITY & GITHUB REPO IMAGE MAPPER -->
+        <div id="adminTabSegments" hidden>
           <div class="catalog-edit-card" style="margin-bottom:24px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
               <div>
-                <span class="mono-kicker" style="margin:0;">UPLOADED GITHUB MEDIA BROWSER</span>
+                <span class="gold-kicker" style="margin:0;">UPLOADED GITHUB REPO MEDIA BROWSER</span>
                 <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
-                  Click any image you uploaded to your GitHub repository to assign it as your Brand Logo, Notice Sticker, Hero Image, or Product Photo.
+                  Click the dropdown below any uploaded image in your GitHub repository to assign it to a Vessel, Flavour Sticker, Logo, Hero, or UPI QR.
                 </p>
               </div>
-              <button type="button" id="scanGithubAssetsBtn" class="btn btn--ghost">↻ SCAN GITHUB REPO IMAGES</button>
+              <button type="button" id="scanGithubAssetsBtn" class="btn btn--ghost">↻ SCAN GITHUB IMAGES</button>
             </div>
             <div id="githubRepoAssetsGrid" class="repo-gallery-grid"></div>
           </div>
 
-          <!-- Brand Name, Sticker & Notice Settings -->
-          <div class="catalog-edit-card" style="margin-bottom:24px;">
-            <span class="mono-kicker">BRAND IDENTITY, STICKER &amp; NOTICE</span>
-            <div class="form-row form-row--split" style="margin-top:12px;">
+          <div class="catalog-edit-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+              <span class="gold-kicker" style="margin:0;">STOREFRONT SEGMENTS, SCARCITY &amp; PAYMENT SETTINGS</span>
+              <button type="button" class="btn btn--gold" data-trigger-master-save>PUBLISH ALL CHANGES LIVE</button>
+            </div>
+
+            <div class="form-row form-row--split">
               <div>
-                <label class="field-label" for="adminBrandNameInput">BRAND NAME</label>
-                <input type="text" id="adminBrandNameInput" class="text-input" />
+                <label class="field-label" for="segHeroTitle">HERO HEADLINE</label>
+                <input type="text" id="segHeroTitle" class="text-input" />
               </div>
               <div>
-                <label class="field-label" for="adminNoticeTextInput">COMPLIANCE NOTICE TEXT</label>
-                <input type="text" id="adminNoticeTextInput" class="text-input" />
+                <label class="field-label" for="segBatchBanner">LIVE SCARCITY / BATCH ALLOCATION BAR</label>
+                <input type="text" id="segBatchBanner" class="text-input" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="field-label" for="segHeroSubtitle">HERO SUBTITLE</label>
+              <textarea id="segHeroSubtitle" class="text-input" rows="2"></textarea>
+            </div>
+
+            <div class="form-row form-row--split">
+              <div>
+                <label class="field-label" for="segNoticeText">MANDATORY COMPLIANCE NOTICE TEXT</label>
+                <input type="text" id="segNoticeText" class="text-input" />
+              </div>
+              <div>
+                <label class="field-label" for="segMarqueeText">MARQUEE TICKER ITEMS (COMMA SEPARATED)</label>
+                <input type="text" id="segMarqueeText" class="text-input" />
               </div>
             </div>
 
             <div class="form-row form-row--split">
               <div>
-                <label class="field-label" for="adminLogoUrlInput">BRAND LOGO IMAGE PATH</label>
-                <input type="text" id="adminLogoUrlInput" class="text-input" placeholder="./assets/your-logo.png" />
+                <label class="field-label" for="segHeroImg">HERO VESSEL IMAGE PATH</label>
+                <input type="text" id="segHeroImg" class="text-input" />
               </div>
               <div>
-                <label class="field-label" for="adminStickerUrlInput">NOTICE STICKER IMAGE PATH</label>
-                <input type="text" id="adminStickerUrlInput" class="text-input" placeholder="./assets/your-sticker.png" />
+                <label class="field-label" for="segStickerImg">GLOBAL NOTICE STICKER PATH</label>
+                <input type="text" id="segStickerImg" class="text-input" />
+              </div>
+            </div>
+
+            <div class="form-row form-row--split">
+              <div>
+                <label class="field-label" for="segLogoImg">BRAND LOGO IMAGE PATH</label>
+                <input type="text" id="segLogoImg" class="text-input" />
+              </div>
+              <div>
+                <label class="field-label" for="segUpiQrImg">UPI QR CODE IMAGE PATH</label>
+                <input type="text" id="segUpiQrImg" class="text-input" />
               </div>
             </div>
 
             <div class="form-row form-row--split" style="margin-bottom:0;">
               <div>
-                <label class="field-label" for="adminHeroUrlInput">HERO VESSEL IMAGE PATH</label>
-                <input type="text" id="adminHeroUrlInput" class="text-input" placeholder="./assets/your-hero.webp" />
+                <label class="field-label" for="segUpiId">DIRECT UPI ID</label>
+                <input type="text" id="segUpiId" class="text-input" />
               </div>
               <div>
-                <label class="field-label" for="adminUpiQrUrlInput">UPI QR CODE IMAGE PATH</label>
-                <input type="text" id="adminUpiQrUrlInput" class="text-input" placeholder="./assets/upi-qr.png" />
+                <label class="field-label" for="segWhatsapp">WHATSAPP BUSINESS NUMBER (91XXXXXXXXXX)</label>
+                <input type="text" id="segWhatsapp" class="text-input" />
               </div>
             </div>
           </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
-            <span class="mono-label">EDIT PRODUCT NAMES, VOLUMES, IMAGES &amp; PRICES</span>
-            <div style="display:flex; gap:10px;">
-              <button type="button" id="addNewSkuBtn" class="btn btn--ghost">+ ADD PRODUCT</button>
-              <button type="button" id="saveCatalogBtn" class="btn btn--primary">SAVE &amp; PUBLISH LIVE</button>
-            </div>
-          </div>
-
-          <div id="adminCatalogEditor" class="admin-catalog-grid"></div>
         </div>
       </section>
 
