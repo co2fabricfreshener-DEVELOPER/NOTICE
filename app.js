@@ -1,6 +1,6 @@
 /**
  * STOREFRONT, TRACKER & PARTNER ADMIN ENGINE
- * Zero external dependencies | Pure Vanilla JS
+ * Auto-discovers uploaded GitHub repo images & syncs live with Google Sheets
  */
 
 (function () {
@@ -10,8 +10,10 @@
 
   const STATE = {
     brand: { ...CFG.BRAND },
+    ops: { ...CFG.OPERATIONS },
     catalog: [...CFG.DEFAULT_CATALOG],
     batches: { ...CFG.DEFAULT_BATCHES },
+    repoImages: [],
     bag: loadBag(),
     operator: {
       key: sessionStorage.getItem("brand_op_key") || "",
@@ -22,7 +24,7 @@
   };
 
   function formatINR(val) {
-    return CFG.OPERATIONS.CURRENCY + Number(val || 0).toLocaleString("en-IN");
+    return STATE.ops.CURRENCY + Number(val || 0).toLocaleString("en-IN");
   }
 
   function esc(str) {
@@ -34,11 +36,123 @@
   }
 
   function isBackendLive() {
-    const url = CFG.OPERATIONS.APPS_SCRIPT_URL;
+    const url = STATE.ops.APPS_SCRIPT_URL;
     return url && !url.includes("YOUR_DEPLOYMENT_ID");
   }
 
-  /* Apply Brand Name & Notice Text dynamically across every page */
+  /* Studio-Rendered Dark Obsidian Vessel SVG (Used only if a product photo is not yet uploaded) */
+  function createStudioVesselHTML(label) {
+    return `
+      <div class="studio-vessel-pedestal">
+        <svg viewBox="0 0 120 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="46" y="12" width="28" height="22" rx="2" fill="#2A2A2E"/>
+          <rect x="42" y="34" width="36" height="10" rx="1" fill="#8C6D46"/>
+          <rect x="26" y="44" width="68" height="128" rx="6" fill="#161618"/>
+          <rect x="27" y="45" width="12" height="126" rx="4" fill="rgba(255,255,255,0.08)"/>
+          <rect x="34" y="74" width="52" height="64" fill="#FAF8F3"/>
+          <line x1="42" y1="88" x2="78" y2="88" stroke="#161618" stroke-width="2"/>
+          <line x1="42" y1="98" x2="70" y2="98" stroke="#8C6D46" stroke-width="1.5"/>
+          <line x1="42" y1="122" x2="78" y2="122" stroke="#B91C1C" stroke-width="2"/>
+        </svg>
+        <span>${esc(label)}</span>
+      </div>
+    `;
+  }
+
+  /* Smart Multi-Path Image Loader + GitHub Repo Auto-Discovery */
+  function loadSmartImage(imgEl, primaryUrl, onAllFailed) {
+    if (!imgEl) return;
+    const candidates = [];
+    if (primaryUrl) {
+      candidates.push(primaryUrl);
+      const clean = primaryUrl.replace(/^\.?\//, "");
+      const baseName = clean.replace(/^assets\//, "").replace(/\.[^.]+$/, "");
+      ["webp", "png", "jpg", "jpeg"].forEach((ext) => {
+        candidates.push(`./assets/${baseName}.${ext}`);
+        candidates.push(`./${baseName}.${ext}`);
+      });
+    }
+
+    const unique = [...new Set(candidates)];
+    let idx = 0;
+
+    function tryNext() {
+      if (idx >= unique.length) {
+        if (typeof onAllFailed === "function") onAllFailed();
+        return;
+      }
+      const src = unique[idx++];
+      imgEl.onload = function () {
+        imgEl.style.display = "block";
+      };
+      imgEl.onerror = tryNext;
+      imgEl.src = src;
+    }
+
+    tryNext();
+  }
+
+  /* Auto-discover every image uploaded to the user's GitHub repository */
+  async function discoverGitHubRepoImages() {
+    const host = window.location.hostname;
+    const pathParts = window.location.pathname.split("/").filter(Boolean);
+    let owner = "";
+    let repo = "";
+
+    if (host.endsWith(".github.io")) {
+      owner = host.replace(".github.io", "");
+      repo = pathParts[0] || `${owner}.github.io`;
+    }
+
+    if (!owner || !repo) return [];
+
+    try {
+      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/main?recursive=1`);
+      if (!res.ok) return [];
+      const data = await res.json();
+      const imageFiles = (data.tree || [])
+        .filter((node) => node.type === "blob" && /\.(png|jpe?g|webp|gif|svg)$/i.test(node.path))
+        .map((node) => "./" + node.path);
+
+      STATE.repoImages = imageFiles;
+
+      // Auto-map obvious filenames if defaults failed
+      const findMatch = (keywords) =>
+        imageFiles.find((p) => keywords.some((kw) => p.toLowerCase().includes(kw)));
+
+      const stickerMatch = findMatch(["notice", "sticker", "warning", "label", "caution"]);
+      if (stickerMatch && STATE.brand.NOTICE_STICKER_IMAGE === "./assets/notice-sticker.png") {
+        STATE.brand.NOTICE_STICKER_IMAGE = stickerMatch;
+      }
+
+      const logoMatch = findMatch(["logo", "brand", "emblem", "mark"]);
+      if (logoMatch && STATE.brand.LOGO_IMAGE === "./assets/brand-logo.png") {
+        STATE.brand.LOGO_IMAGE = logoMatch;
+      }
+
+      const heroMatch = findMatch(["hero", "banner", "main", "vessel"]);
+      if (heroMatch && STATE.brand.HERO_IMAGE === "./assets/hero-vessel.webp") {
+        STATE.brand.HERO_IMAGE = heroMatch;
+      }
+
+      // Map remaining product images in order if default filenames don't exist
+      const productImages = imageFiles.filter(
+        (p) => p !== stickerMatch && p !== logoMatch && !p.toLowerCase().includes("qr")
+      );
+      if (productImages.length > 0) {
+        STATE.catalog.forEach((sku, i) => {
+          if (sku.image.startsWith("./assets/sku-") && productImages[i]) {
+            sku.image = productImages[i];
+          }
+        });
+      }
+
+      return imageFiles;
+    } catch {
+      return [];
+    }
+  }
+
   function applyBrandIdentity() {
     document.querySelectorAll("[data-brand-name]").forEach((el) => {
       el.textContent = STATE.brand.NAME;
@@ -46,42 +160,47 @@
     document.querySelectorAll("[data-notice-text]").forEach((el) => {
       el.textContent = STATE.brand.NOTICE_TEXT;
     });
-    if (document.title.includes("Storefront")) {
-      document.title = `${STATE.brand.NAME} | Official Storefront`;
-    } else if (document.title.includes("Track")) {
-      document.title = `${STATE.brand.NAME} | Track Order`;
-    } else if (document.title.includes("Admin")) {
-      document.title = `${STATE.brand.NAME} | Admin Portal`;
-    }
-  }
 
-  function setupImageFallbacks() {
-    document.querySelectorAll("img").forEach((img) => {
-      if (img.dataset.fallbackBound) return;
-      img.dataset.fallbackBound = "true";
-      img.addEventListener("error", function () {
-        if (img.classList.contains("brand-mark__logo") || img.classList.contains("notice-sticker-thumb")) {
-          img.style.display = "none";
-          return;
-        }
-        const label = img.dataset.fallbackLabel || `${STATE.brand.NAME} // DARK VESSEL`;
-        const box = document.createElement("div");
-        box.className = "asset-fallback-box";
-        box.innerHTML = `<span>${esc(label)}</span>`;
-        if (img.parentNode) img.parentNode.replaceChild(box, img);
+    document.querySelectorAll("[data-brand-logo]").forEach((img) => {
+      loadSmartImage(img, STATE.brand.LOGO_IMAGE, () => {
+        img.style.display = "none";
       });
     });
+
+    document.querySelectorAll("[data-notice-sticker]").forEach((img) => {
+      loadSmartImage(img, STATE.brand.NOTICE_STICKER_IMAGE, () => {
+        img.style.display = "none";
+      });
+    });
+
+    const heroImg = document.getElementById("heroVesselImg");
+    if (heroImg) {
+      loadSmartImage(heroImg, STATE.brand.HERO_IMAGE, () => {
+        const stage = document.getElementById("heroVesselStage");
+        if (stage) stage.innerHTML = createStudioVesselHTML(`${STATE.brand.NAME} // 100ML VESSEL`);
+      });
+    }
+
+    const qrImg = document.getElementById("upiQrImg");
+    if (qrImg) {
+      loadSmartImage(qrImg, STATE.ops.UPI_QR_IMAGE, () => {
+        qrImg.parentElement.innerHTML = `<span style="font-family:var(--font-mono);font-size:0.65rem;text-align:center;">PAY UPI:<br/>${esc(
+          STATE.ops.UPI_ID
+        )}</span>`;
+      });
+    }
   }
 
   /* Sync live Brand + Product Catalog from Google Sheets */
   async function syncLiveCatalog() {
     if (!isBackendLive()) return;
     try {
-      const res = await fetch(`${CFG.OPERATIONS.APPS_SCRIPT_URL}?action=catalog`);
+      const res = await fetch(`${STATE.ops.APPS_SCRIPT_URL}?action=catalog`);
       const data = await res.json();
       if (data && data.ok) {
-        if (data.brand && data.brand.NAME) {
+        if (data.brand) {
           STATE.brand = { ...STATE.brand, ...data.brand };
+          if (data.brand.UPI_QR_IMAGE) STATE.ops.UPI_QR_IMAGE = data.brand.UPI_QR_IMAGE;
           applyBrandIdentity();
         }
         if (Array.isArray(data.catalog) && data.catalog.length > 0) {
@@ -92,9 +211,7 @@
           STATE.batches = { ...STATE.batches, ...data.batches };
         }
       }
-    } catch (e) {
-      // Fallback to config.js seamlessly
-    }
+    } catch {}
   }
 
   /* ========================================================================
@@ -172,8 +289,7 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle architectural weave grid
-      ctx.strokeStyle = `rgba(20, 20, 22, ${0.06 + ratio * 0.06})`;
+      ctx.strokeStyle = `rgba(22, 22, 24, ${0.06 + ratio * 0.06})`;
       ctx.lineWidth = 1;
       for (let x = 0; x < w; x += 30) {
         ctx.beginPath();
@@ -188,7 +304,6 @@
         ctx.stroke();
       }
 
-      // Bronze thermal diffusion particles
       particles.forEach((p) => {
         const bx = (p.x + 0.04) * w;
         const by = (p.y + 0.1) * h;
@@ -199,13 +314,13 @@
         if (ratio > 0.15) {
           ctx.beginPath();
           ctx.arc(px, py, 5 + ratio * 14, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(154, 123, 79, ${ratio * 0.22})`;
+          ctx.fillStyle = `rgba(140, 109, 70, ${ratio * 0.22})`;
           ctx.fill();
         }
 
         ctx.beginPath();
         ctx.arc(px, py, 2 + ratio * 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = ratio > 0.5 ? "#9A7B4F" : "#141416";
+        ctx.fillStyle = ratio > 0.5 ? "#8C6D46" : "#161618";
         ctx.fill();
       });
 
@@ -227,8 +342,8 @@
         (sku) => `
       <article class="vessel-card">
         <div class="vessel-card__media" data-open-pdp="${esc(sku.id)}">
-          <img src="${esc(sku.image)}" alt="${esc(sku.name)}" data-fallback-label="${esc(sku.skuCode)} // ${esc(sku.name.toUpperCase())}" />
           ${sku.badge ? `<span class="sku-badge">${esc(sku.badge)}</span>` : ""}
+          <img data-sku-img="${esc(sku.id)}" alt="${esc(sku.name)}" style="display:none;" />
         </div>
 
         <div class="vessel-card__body">
@@ -257,7 +372,14 @@
       )
       .join("");
 
-    setupImageFallbacks();
+    STATE.catalog.forEach((sku) => {
+      const img = grid.querySelector(`[data-sku-img="${sku.id}"]`);
+      loadSmartImage(img, sku.image, () => {
+        const media = img.parentElement;
+        img.remove();
+        media.insertAdjacentHTML("beforeend", createStudioVesselHTML(`${sku.skuCode} // ${sku.name}`));
+      });
+    });
   }
 
   function openProductDrawer(skuId) {
@@ -271,15 +393,22 @@
     document.getElementById("pdpSummary").textContent = sku.summary || "";
     document.getElementById("pdpProfile").textContent = sku.profile;
 
-    document.getElementById("pdpVisualWrap").innerHTML = `
-      <img src="${esc(sku.image)}" alt="${esc(sku.name)}" data-fallback-label="${esc(sku.skuCode)} // ${esc(sku.name.toUpperCase())}" />
+    const visualWrap = document.getElementById("pdpVisualWrap");
+    visualWrap.innerHTML = `
       ${sku.badge ? `<span class="sku-badge">${esc(sku.badge)}</span>` : ""}
+      <img id="pdpMainImg" alt="${esc(sku.name)}" style="display:none;" />
     `;
-    setupImageFallbacks();
+    const pdpImg = document.getElementById("pdpMainImg");
+    loadSmartImage(pdpImg, sku.image, () => {
+      pdpImg.remove();
+      visualWrap.insertAdjacentHTML("beforeend", createStudioVesselHTML(`${sku.skuCode} // ${sku.name}`));
+    });
 
     document.getElementById("pdpCompatibility").innerHTML = (sku.compatibility || [])
       .map((c) => `<span class="compat-tag">${esc(c)}</span>`)
       .join("");
+
+    applyBrandIdentity();
 
     const addBtn = document.getElementById("pdpAddToBagBtn");
     addBtn.textContent = `ADD TO BAG — ${formatINR(sku.price)}`;
@@ -342,8 +471,8 @@
     const modeEl = document.querySelector('input[name="paymentMode"]:checked');
     const paymentMode = modeEl ? modeEl.value : "UPI_PREPAID";
     const discount =
-      subtotal >= CFG.OPERATIONS.MIN_ORDER_VALUE && paymentMode === "UPI_PREPAID"
-        ? CFG.OPERATIONS.UPI_PREPAID_DISCOUNT
+      subtotal >= STATE.ops.MIN_ORDER_VALUE && paymentMode === "UPI_PREPAID"
+        ? STATE.ops.UPI_PREPAID_DISCOUNT
         : 0;
     return {
       items,
@@ -351,7 +480,7 @@
       discount,
       total: Math.max(0, subtotal - discount),
       paymentMode,
-      meetsMov: subtotal >= CFG.OPERATIONS.MIN_ORDER_VALUE
+      meetsMov: subtotal >= STATE.ops.MIN_ORDER_VALUE
     };
   }
 
@@ -402,9 +531,9 @@
     document.getElementById("bagTotal").textContent = formatINR(summary.total);
     document.getElementById("discountRow").style.display = summary.paymentMode === "UPI_PREPAID" ? "flex" : "none";
 
-    document.getElementById("displayUpiId").textContent = CFG.OPERATIONS.UPI_ID;
+    document.getElementById("displayUpiId").textContent = STATE.ops.UPI_ID;
     document.getElementById("upiNetAmount").textContent = formatINR(summary.total);
-    document.getElementById("upiDeepLinkBtn").href = `upi://pay?pa=${encodeURIComponent(CFG.OPERATIONS.UPI_ID)}&pn=${encodeURIComponent(
+    document.getElementById("upiDeepLinkBtn").href = `upi://pay?pa=${encodeURIComponent(STATE.ops.UPI_ID)}&pn=${encodeURIComponent(
       STATE.brand.NAME
     )}&am=${summary.total}&cu=INR`;
   }
@@ -454,7 +583,7 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(CFG.OPERATIONS.UPI_ID);
+          await navigator.clipboard.writeText(STATE.ops.UPI_ID);
           copyBtn.textContent = "COPIED";
         } catch {}
       });
@@ -518,7 +647,7 @@
 
       if (isBackendLive()) {
         try {
-          await fetch(CFG.OPERATIONS.APPS_SCRIPT_URL, {
+          await fetch(STATE.ops.APPS_SCRIPT_URL, {
             method: "POST",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(orderPayload)
@@ -537,7 +666,7 @@
       const waMsg = `Hello ${STATE.brand.NAME},\nOrder ID: *${orderId}*\nItems: ${itemsText}\nTotal: ${formatINR(
         summary.total
       )}\nPayment: ${summary.paymentMode} (${orderPayload.utrNumber})\nAddress: ${address} (${pincode})`;
-      document.getElementById("confirmWhatsappBtn").href = `https://wa.me/${CFG.OPERATIONS.WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      document.getElementById("confirmWhatsappBtn").href = `https://wa.me/${STATE.ops.WHATSAPP_NUMBER}?text=${encodeURIComponent(
         waMsg
       )}`;
 
@@ -571,7 +700,7 @@
 
     const waLink = document.getElementById("footerWhatsappLink");
     if (waLink) {
-      waLink.href = `https://wa.me/${CFG.OPERATIONS.WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      waLink.href = `https://wa.me/${STATE.ops.WHATSAPP_NUMBER}?text=${encodeURIComponent(
         `Hello ${STATE.brand.NAME} — I have a question about your Garment Care Utility vessels.`
       )}`;
     }
@@ -606,7 +735,7 @@
     let order = null;
     if (isBackendLive()) {
       try {
-        const res = await fetch(`${CFG.OPERATIONS.APPS_SCRIPT_URL}?action=track&orderId=${encodeURIComponent(orderId)}`);
+        const res = await fetch(`${STATE.ops.APPS_SCRIPT_URL}?action=track&orderId=${encodeURIComponent(orderId)}`);
         const data = await res.json();
         if (data && data.ok && data.order) order = data.order;
       } catch {}
@@ -653,7 +782,7 @@
   }
 
   /* ========================================================================
-     INTERFACE 3: PARTNER ADMIN PORTAL (admin.html)
+     INTERFACE 3: PARTNER ADMIN PORTAL + GITHUB MEDIA ASSIGNER (admin.html)
      ======================================================================== */
   function initAdminPage() {
     const form = document.getElementById("operatorLoginForm");
@@ -688,6 +817,12 @@
       authenticateOperator(STATE.operator.key);
     });
 
+    document.getElementById("scanGithubAssetsBtn").addEventListener("click", async () => {
+      await discoverGitHubRepoImages();
+      renderGitHubMediaBrowser();
+      showToast(`Found ${STATE.repoImages.length} image(s) in your GitHub repository.`);
+    });
+
     document.getElementById("addNewSkuBtn").addEventListener("click", () => {
       STATE.catalog.push({
         id: "SKU-" + Date.now().toString().slice(-4),
@@ -710,7 +845,7 @@
   }
 
   async function postAdmin(payload) {
-    const res = await fetch(CFG.OPERATIONS.APPS_SCRIPT_URL, {
+    const res = await fetch(STATE.ops.APPS_SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ ...payload, operatorKey: STATE.operator.key })
@@ -752,8 +887,9 @@
     STATE.operator.role = result.role || "MASTER";
     STATE.operator.orders = result.orders || [];
     if (Array.isArray(result.catalog) && result.catalog.length > 0) STATE.catalog = result.catalog;
-    if (result.brand && result.brand.NAME) {
+    if (result.brand) {
       STATE.brand = { ...STATE.brand, ...result.brand };
+      if (result.brand.UPI_QR_IMAGE) STATE.ops.UPI_QR_IMAGE = result.brand.UPI_QR_IMAGE;
       applyBrandIdentity();
     }
 
@@ -765,6 +901,55 @@
 
     renderAdminOrders();
     renderAdminCatalog();
+    renderGitHubMediaBrowser();
+  }
+
+  function renderGitHubMediaBrowser() {
+    const grid = document.getElementById("githubRepoAssetsGrid");
+    if (!grid) return;
+
+    if (STATE.repoImages.length === 0) {
+      grid.innerHTML = `<p style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">No uploaded images detected yet via GitHub Pages URL, or upload images into your GitHub repository and click Scan.</p>`;
+      return;
+    }
+
+    grid.innerHTML = STATE.repoImages
+      .map(
+        (path) => `
+      <div class="repo-asset-card">
+        <img src="${esc(path)}" alt="${esc(path)}" />
+        <code style="font-size:0.65rem; word-break:break-all;">${esc(path)}</code>
+        <select class="text-input" style="padding:6px; font-size:0.7rem;" data-assign-path="${esc(path)}">
+          <option value="">ASSIGN TO SLOT...</option>
+          <option value="LOGO">SET AS BRAND LOGO</option>
+          <option value="STICKER">SET AS NOTICE STICKER</option>
+          <option value="HERO">SET AS HERO BOTTLE</option>
+          <option value="UPI_QR">SET AS UPI QR CODE</option>
+          ${STATE.catalog.map((s, i) => `<option value="SKU_${i}">SET AS PRODUCT ${i + 1} (${esc(s.name)})</option>`).join("")}
+        </select>
+      </div>
+    `
+      )
+      .join("");
+
+    grid.querySelectorAll("[data-assign-path]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        const path = sel.dataset.assignPath;
+        const target = sel.value;
+        if (!target) return;
+
+        if (target === "LOGO") document.getElementById("adminLogoUrlInput").value = path;
+        else if (target === "STICKER") document.getElementById("adminStickerUrlInput").value = path;
+        else if (target === "HERO") document.getElementById("adminHeroUrlInput").value = path;
+        else if (target === "UPI_QR") document.getElementById("adminUpiQrUrlInput").value = path;
+        else if (target.startsWith("SKU_")) {
+          const idx = parseInt(target.replace("SKU_", ""), 10);
+          const card = document.querySelector(`#adminCatalogEditor [data-sku-idx="${idx}"]`);
+          if (card) card.querySelector('[data-cat="image"]').value = path;
+        }
+        showToast(`Assigned ${path} -> ${target}. Click "SAVE & PUBLISH LIVE" to apply.`);
+      });
+    });
   }
 
   function showToast(msg) {
@@ -772,7 +957,7 @@
     if (!el) return;
     el.textContent = msg;
     el.hidden = false;
-    setTimeout(() => (el.hidden = true), 4000);
+    setTimeout(() => (el.hidden = true), 4500);
   }
 
   function renderAdminOrders() {
@@ -871,6 +1056,10 @@
   function renderAdminCatalog() {
     document.getElementById("adminBrandNameInput").value = STATE.brand.NAME;
     document.getElementById("adminNoticeTextInput").value = STATE.brand.NOTICE_TEXT;
+    document.getElementById("adminLogoUrlInput").value = STATE.brand.LOGO_IMAGE || "";
+    document.getElementById("adminStickerUrlInput").value = STATE.brand.NOTICE_STICKER_IMAGE || "";
+    document.getElementById("adminHeroUrlInput").value = STATE.brand.HERO_IMAGE || "";
+    document.getElementById("adminUpiQrUrlInput").value = STATE.ops.UPI_QR_IMAGE || "";
 
     const editor = document.getElementById("adminCatalogEditor");
     editor.innerHTML = STATE.catalog
@@ -907,7 +1096,7 @@
         </div>
 
         <div class="form-row">
-          <label class="field-label">IMAGE PATH (./assets/...)</label>
+          <label class="field-label">PRODUCT IMAGE PATH</label>
           <input type="text" class="text-input" data-cat="image" value="${esc(sku.image)}" />
         </div>
       </div>
@@ -917,10 +1106,17 @@
   }
 
   async function saveAdminCatalog() {
-    const newBrandName = document.getElementById("adminBrandNameInput").value.trim() || STATE.brand.NAME;
-    const newNoticeText = document.getElementById("adminNoticeTextInput").value.trim() || STATE.brand.NOTICE_TEXT;
-    STATE.brand.NAME = newBrandName;
-    STATE.brand.NOTICE_TEXT = newNoticeText;
+    const brandUpdates = {
+      NAME: document.getElementById("adminBrandNameInput").value.trim() || STATE.brand.NAME,
+      NOTICE_TEXT: document.getElementById("adminNoticeTextInput").value.trim() || STATE.brand.NOTICE_TEXT,
+      LOGO_IMAGE: document.getElementById("adminLogoUrlInput").value.trim(),
+      NOTICE_STICKER_IMAGE: document.getElementById("adminStickerUrlInput").value.trim(),
+      HERO_IMAGE: document.getElementById("adminHeroUrlInput").value.trim(),
+      UPI_QR_IMAGE: document.getElementById("adminUpiQrUrlInput").value.trim()
+    };
+
+    STATE.brand = { ...STATE.brand, ...brandUpdates };
+    STATE.ops.UPI_QR_IMAGE = brandUpdates.UPI_QR_IMAGE;
     applyBrandIdentity();
 
     const updated = [];
@@ -942,14 +1138,14 @@
       const res = await postAdmin({
         action: "saveCatalog",
         catalog: updated,
-        brand: { NAME: newBrandName, NOTICE_TEXT: newNoticeText }
+        brand: brandUpdates
       });
       if (!res.ok) {
         showToast(res.error || "MASTER key required.");
         return;
       }
     }
-    showToast("Brand name, notice & product prices published live!");
+    showToast("Images, Brand Name, Sticker & Product Prices published live!");
   }
 
   /* ========================================================================
@@ -973,13 +1169,14 @@
     }
   });
 
-  document.addEventListener("DOMContentLoaded", () => {
-    applyBrandIdentity();
-    setupImageFallbacks();
-
+  document.addEventListener("DOMContentLoaded", async () => {
     const openBagBtn = document.getElementById("openBagBtn");
     if (openBagBtn) openBagBtn.addEventListener("click", openBagDrawer);
     saveBag();
+
+    // Auto-discover uploaded GitHub repo images first
+    await discoverGitHubRepoImages();
+    applyBrandIdentity();
 
     const page = document.body.dataset.page;
     if (page === "storefront") {
