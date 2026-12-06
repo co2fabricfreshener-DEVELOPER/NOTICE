@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ACTUS-X Textile Labs | D5-Silicone Liquid Dry-Cleaning &amp; Wardrobe Armor</title>
+  <meta name="description" content="ACTUS-X Garment Care Utility Spray (HSN 3307). 0% Water, 0% Alcohol, pure Cyclopentasiloxane (D5) Liquid Dry-Cleaning and 72-Hour Fiber Bond for fine textiles." />
+  <meta name="theme-color" content="#0B0B0C" />
+
+  <!-- Fonts: Space Grotesk + Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data (Strictly Garment Care Utility HSN 3307) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Brand",
+    "name": "ACTUS-X Textile Labs",
+    "description": "Industrial D5-Silicone Garment Care Utility Spray (HSN 3307) for Liquid Dry-Cleaning and 72-Hour Fiber Bond on fine textiles.",
+    "url": "https://actusx.in"
+  }
+  </script>
+</head>
+<body data-page="storefront">
+
+  <!-- 1. ENTRY RITUAL: WARDROBE PRE-LOADER (3.2s, once per session) -->
+  <div id="wardrobePreloader" class="preloader" aria-hidden="true">
+    <video id="preloaderVideo" class="preloader__video" muted autoplay playsinline preload="auto">
+      <source src="/assets/preloader-wardrobe.mp4" type="video/mp4" />
+    </video>
+    <div class="preloader__fallback-grid" aria-hidden="true">
+      <div class="preloader__scanline"></div>
+    </div>
+    <div class="preloader__vignette"></div>
+
+    <button id="skipIntroBtn" class="preloader__skip" type="button">SKIP INTRO →</button>
+
+    <div class="preloader__copy">
+      <p class="preloader__line preloader__line--1">0% WATER. 0% ALCOHOL. PURE D5-SILICONE MATRIX.</p>
+      <p class="preloader__line preloader__line--2">LIQUID DRY-CLEANING FOR FINE TEXTILES.</p>
+    </div>
+  </div>
+
+  <!-- 2. MINIMALIST STICKY HEADER -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-mark" aria-label="ACTUS-X Home">
+        <span class="brand-mark__word">ACTUS-X</span>
+        <span class="brand-mark__tag">HSN 3307</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#diagnostic" class="site-nav__link">DIAGNOSTIC</a>
+        <a href="#collection" class="site-nav__link">COLLECTION</a>
+        <a href="track.html" class="site-nav__link">TRACK ORDER</a>
+        <button id="openBagBtn" class="site-nav__bag" type="button" aria-label="Open Bag">
+          BAG (<span id="headerBagCount">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. HERO FOLD -->
+    <section class="hero">
+      <div class="hero__media">
+        <img
+          src="/assets/hero-vessel.webp"
+          alt="ACTUS-X 100ml matte obsidian D5-silicone garment care vessel"
+          class="hero__img"
+          data-fallback-label="ACTUS-X // 100ML D5 VESSEL"
+        />
+        <div class="hero__overlay"></div>
+      </div>
+
+      <div class="container hero__content">
+        <div class="mono-kicker">GARMENT CARE UTILITY SPRAY // HSN 3307 // INDIA</div>
+        <h1 class="hero__title">STOP WASHING CLEAN CLOTHES.</h1>
+        <p class="hero__sub">0% Water. 0% Alcohol. Industrial D5-Silicone Liquid Dry-Cleaning.</p>
+
+        <div class="hero__actions">
+          <a href="#collection" class="btn btn--primary">EXPLORE THE VESSELS</a>
+          <a href="#diagnostic" class="btn btn--ghost">RUN FABRIC DIAGNOSTIC</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE 60-SECOND PROOF STRIP -->
+    <section class="proof-strip" aria-label="Clinical Performance Metrics">
+      <div class="container proof-strip__grid">
+        <div class="proof-strip__media">
+          <video class="proof-strip__video" muted autoplay loop playsinline preload="metadata">
+            <source src="/assets/proof-60s.mp4" type="video/mp4" />
+          </video>
+          <div class="proof-strip__media-fallback">
+            <span class="mono-label">MACRO FLASH-DRY TELEMETRY // 0.00% RESIDUE</span>
+          </div>
+          <span class="proof-strip__badge">LIVE D5 EVAPORATION LOOP</span>
+        </div>
+
+        <div class="proof-strip__stats">
+          <article class="stat-block">
+            <span class="stat-block__code">SPEC 01</span>
+            <h2 class="stat-block__value">60s FLASH-DRY</h2>
+            <p class="stat-block__desc">Cyclopentasiloxane carrier volatilizes cleanly in under 60 seconds without dampening silk, wool, or lining.</p>
+          </article>
+
+          <article class="stat-block">
+            <span class="stat-block__code">SPEC 02</span>
+            <h2 class="stat-block__value">0% ZARI TARNISH</h2>
+            <p class="stat-block__desc">Zero water and zero ethanol eliminate metallic oxidation on antique gold zari, zardozi, and silver brocade.</p>
+          </article>
+
+          <article class="stat-block">
+            <span class="stat-block__code">SPEC 03</span>
+            <h2 class="stat-block__value">72HR FIBER BOND</h2>
+            <p class="stat-block__desc">Aromatic Fiber Profile locks onto textile weave fibers for up to 72 hours across multi-day events.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE "RADIATOR EFFECT" HEAT SIMULATOR -->
+    <section class="section simulator-section" id="radiator-simulator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-kicker">THERMAL ACTIVATION PHYSICS</span>
+            <h2 class="section-title">THE RADIATOR EFFECT</h2>
+          </div>
+          <p class="section-desc">
+            Unlike alcohol sprays that flash off immediately, ACTUS-X remains dormant inside cool closets and activates kinetically when warmed by body heat.
+          </p>
+        </div>
+
+        <div class="simulator-card">
+          <div class="simulator-canvas-wrap">
+            <canvas id="radiatorCanvas" width="960" height="340" aria-label="Interactive textile weave thermal particle simulation"></canvas>
+            <div class="simulator-hud">
+              <span class="mono-chip" id="simTempBadge">TEMP: 24.0°C — AMBIENT CLOSET</span>
+              <span class="mono-chip" id="simStateChip">D5 MATRIX: DORMANT</span>
+            </div>
+          </div>
+
+          <div class="simulator-controls">
+            <div class="slider-labels">
+              <span>24°C (AMBIENT CLOSET)</span>
+              <span class="mono-highlight" id="simTempDisplay">24.0°C</span>
+              <span>37°C (BODY HEAT ACTIVATION)</span>
+            </div>
+            <input
+              type="range"
+              id="thermalSlider"
+              class="range-slider"
+              min="24"
+              max="37"
+              step="0.1"
+              value="24"
+              aria-label="Adjust textile temperature from 24 degrees to 37 degrees Celsius"
+            />
+          </div>
+
+          <div class="simulator-telemetry">
+            <div class="telemetry-box">
+              <span class="telemetry-box__label">THERMAL PROJECTION RADIUS</span>
+              <strong class="telemetry-box__val" id="simRadiusVal">0.15 METERS (CLOSET CONTAINED)</strong>
+            </div>
+            <div class="telemetry-box">
+              <span class="telemetry-box__label">VOLATILITY STATE</span>
+              <strong class="telemetry-box__val" id="simVolatilityVal">STABLE LIQUID-SILICONE LATTICE</strong>
+            </div>
+            <div class="telemetry-box">
+              <span class="telemetry-box__label">72-HOUR FIBER BOND STATUS</span>
+              <strong class="telemetry-box__val" id="simBondVal">ANCHORED — ZERO OXIDATION</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE VESSEL COLLECTION GRID -->
+    <section class="section collection-section" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-kicker">CALIBRATED VESSELS // MOV ENFORCED</span>
+            <h2 class="section-title">THE VESSEL COLLECTION</h2>
+          </div>
+          <p class="section-desc">
+            Select any vessel to inspect weave compatibility, Textile Architecture notes, and batch specifications.
+          </p>
+        </div>
+
+        <div id="catalogSyncStatus" class="sync-indicator">
+          <span class="sync-dot"></span>
+          <span id="catalogSyncText">LIVE ATELIER INVENTORY ACTIVE</span>
+        </div>
+
+        <div id="vesselGrid" class="vessel-grid" aria-live="polite">
+          <!-- Populated dynamically from Google Sheets Catalog / config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE TABBED UTILITY TOOLS -->
+    <section class="section utility-section" id="diagnostic">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-kicker">ATELIER CALIBRATION &amp; ECONOMICS</span>
+            <h2 class="section-title">TEXTILE UTILITY LAB</h2>
+          </div>
+          <div class="tab-bar" role="tablist" aria-label="Textile Utility Tools">
+            <button
+              type="button"
+              role="tab"
+              id="tabBtnDiagnostic"
+              class="tab-btn is-active"
+              aria-selected="true"
+              aria-controls="panelDiagnostic"
+            >
+              TAB A — WARDROBE PRESCRIPTION
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tabBtnCalculator"
+              class="tab-btn"
+              aria-selected="false"
+              aria-controls="panelCalculator"
+            >
+              TAB B — DRY-CLEANING BURN CALCULATOR
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB A: WARDROBE PRESCRIPTION DIAGNOSTIC -->
+        <div id="panelDiagnostic" class="utility-panel is-active" role="tabpanel" aria-labelledby="tabBtnDiagnostic">
+          <div class="diagnostic-grid">
+            <div class="diagnostic-inputs">
+              <div class="diag-group">
+                <label class="diag-label">01 // SELECT GARMENT TEXTILE</label>
+                <div class="pill-row" data-diag-group="garment">
+                  <button type="button" class="diag-pill is-selected" data-value="Raw Silk">Raw Silk</button>
+                  <button type="button" class="diag-pill" data-value="Zardozi Bridal">Zardozi Bridal</button>
+                  <button type="button" class="diag-pill" data-value="Bespoke Wool">Bespoke Wool</button>
+                  <button type="button" class="diag-pill" data-value="Heavy Linen">Heavy Linen</button>
+                </div>
+              </div>
+
+              <div class="diag-group">
+                <label class="diag-label">02 // PRIMARY TEXTILE THREAT</label>
+                <div class="pill-row" data-diag-group="threat">
+                  <button type="button" class="diag-pill is-selected" data-value="Cupboard Humidity">Cupboard Humidity</button>
+                  <button type="button" class="diag-pill" data-value="Smoke & Food Odor">Smoke &amp; Food Odor</button>
+                  <button type="button" class="diag-pill" data-value="Sweat Lining">Sweat Lining</button>
+                  <button type="button" class="diag-pill" data-value="Dry-Cleaner Fatigue">Dry-Cleaner Fatigue</button>
+                </div>
+              </div>
+
+              <div class="diag-group">
+                <label class="diag-label">03 // REQUIRED PROTECTION DURATION</label>
+                <div class="pill-row" data-diag-group="duration">
+                  <button type="button" class="diag-pill is-selected" data-value="4 Hrs">4 Hrs</button>
+                  <button type="button" class="diag-pill" data-value="Full Wedding">Full Wedding</button>
+                  <button type="button" class="diag-pill" data-value="Multi-Day Travel">Multi-Day Travel</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Output Dossier Card -->
+            <div class="dossier-card" id="garmentDossier">
+              <div class="dossier-card__top">
+                <span class="mono-kicker">GARMENT CARE DOSSIER // LIVE OUTPUT</span>
+                <span class="dossier-badge" id="dossierCode">RX-SILK-04</span>
+              </div>
+
+              <h3 class="dossier-card__title" id="dossierHeadline">RAW SILK — CUPBOARD HUMIDITY PROTOCOL</h3>
+
+              <div class="dossier-metrics">
+                <div class="dossier-metric">
+                  <span>MISTING DISTANCE</span>
+                  <strong id="dossierDistance">25 CM</strong>
+                </div>
+                <div class="dossier-metric">
+                  <span>CALIBRATED PUMPS</span>
+                  <strong id="dossierPumps">4 PUMPS</strong>
+                </div>
+                <div class="dossier-metric">
+                  <span>CURE WINDOW</span>
+                  <strong id="dossierCure">60s FLASH-DRY</strong>
+                </div>
+              </div>
+
+              <p class="dossier-notes" id="dossierNotes">
+                Apply 2 pumps to inner shoulder lining and 2 pumps across outer drape 12 hours prior to wear. Zero water prevents silk watermark rings.
+              </p>
+
+              <div class="dossier-rec">
+                <div>
+                  <span class="mono-label">RECOMMENDED VESSEL SYSTEM</span>
+                  <strong id="dossierKitName">Wardrobe Armor Kit (100ml + 30ml) — ₹1,399</strong>
+                </div>
+              </div>
+
+              <div class="dossier-actions">
+                <button type="button" id="addPrescribedKitBtn" class="btn btn--primary">ADD PRESCRIBED KIT</button>
+                <a id="sharePrescriptionWa" href="#" target="_blank" rel="noopener" class="btn btn--ghost">
+                  SHARE PRESCRIPTION ON WHATSAPP
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: DRY-CLEANING BURN CALCULATOR -->
+        <div id="panelCalculator" class="utility-panel" role="tabpanel" aria-labelledby="tabBtnCalculator" hidden>
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="calc-slider-box">
+                <div class="slider-labels">
+                  <label for="garmentsPerMonth">GARMENTS DRY-CLEANED / MONTH</label>
+                  <span class="mono-highlight" id="garmentsPerMonthVal">8 GARMENTS</span>
+                </div>
+                <input type="range" id="garmentsPerMonth" class="range-slider" min="1" max="30" step="1" value="8" />
+              </div>
+
+              <div class="calc-slider-box">
+                <div class="slider-labels">
+                  <label for="avgCostPerGarment">AVG ₹ PER GARMENT (PERC / HYDROCARBON)</label>
+                  <span class="mono-highlight" id="avgCostPerGarmentVal">₹450</span>
+                </div>
+                <input type="range" id="avgCostPerGarment" class="range-slider" min="200" max="2500" step="50" value="450" />
+              </div>
+
+              <p class="calc-footnote">
+                *Commercial dry-cleaning uses harsh Perc solvents and steam pressing that strip natural lanolin from wool and dull metallic zari after 4–6 cycles.
+              </p>
+            </div>
+
+            <div class="calc-output">
+              <div class="calc-stat-row">
+                <div class="calc-stat calc-stat--danger">
+                  <span>ANNUAL ₹ BURNED ON DRY-CLEANING</span>
+                  <strong id="annualBurnVal">₹43,200</strong>
+                  <small id="solventDegradationVal">HIGH SOLVENT DEGRADATION (96 CYCLES/YR)</small>
+                </div>
+
+                <div class="calc-stat calc-stat--good">
+                  <span>ACTUS-X WARDROBE ARMOR KIT</span>
+                  <strong id="kitComparisonPrice">₹1,399</strong>
+                  <small>250+ REFRESHES (₹5.60 PER GARMENT)</small>
+                </div>
+              </div>
+
+              <div class="calc-savings-banner">
+                <span>ESTIMATED ANNUAL TEXTILE PRESERVATION SAVINGS</span>
+                <strong id="netSavingsVal">₹41,801 / YEAR</strong>
+              </div>
+
+              <button type="button" id="claimKitCalcBtn" class="btn btn--primary btn--full">
+                CLAIM THE KIT — REPLACE CHEMICAL DRY-CLEANING
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. THE NIGHT-BEFORE PROTOCOL -->
+    <section class="section protocol-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-kicker">12-HOUR PRE-WEAR RITUAL</span>
+            <h2 class="section-title">THE NIGHT-BEFORE PROTOCOL</h2>
+          </div>
+          <p class="section-desc">
+            Execute four precision steps the evening before ceremonial or formal wear to establish a 72-Hour Fiber Bond.
+          </p>
+        </div>
+
+        <div class="protocol-grid">
+          <article class="protocol-step">
+            <span class="protocol-step__num">01</span>
+            <h3>SUSPEND &amp; AERATE</h3>
+            <p>Hang the garment on a wide contoured hanger in open room air at 24°C. Ensure pleats and linings hang freely.</p>
+          </article>
+
+          <article class="protocol-step">
+            <span class="protocol-step__num">02</span>
+            <h3>MIST AT 25 CM</h3>
+            <p>Hold the ACTUS-X vessel 25 cm from the textile. Deliver 3–4 calibrated passes across collars, cuffs, and inner linings.</p>
+          </article>
+
+          <article class="protocol-step">
+            <span class="protocol-step__num">03</span>
+            <h3>60-SECOND FLASH-DRY</h3>
+            <p>Allow 60 seconds for the 0% water D5-silicone carrier to evaporate cleanly, anchoring the Aromatic Fiber Profile inside the weave.</p>
+          </article>
+
+          <article class="protocol-step">
+            <span class="protocol-step__num">04</span>
+            <h3>CLOSET DORMANCY → WEAR</h3>
+            <p>Return to garment bag overnight. When worn the next day, 37°C body warmth triggers continuous Thermal Projection for 72 hours.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ATELIER BATCH VERIFICATION -->
+    <section class="section batch-section" id="batch-verify">
+      <div class="container">
+        <div class="batch-box">
+          <div class="batch-box__info">
+            <span class="mono-kicker">LABORATORY TRACEABILITY</span>
+            <h2 class="section-title">ATELIER BATCH VERIFICATION</h2>
+            <p>Enter the batch code laser-etched on the base of your vessel (try <code>BATCH 01</code>) to inspect gas-chromatography purity and zari oxidation logs.</p>
+          </div>
+
+          <form id="batchVerifyForm" class="batch-form">
+            <input
+              type="text"
+              id="batchCodeInput"
+              class="text-input"
+              placeholder="ENTER BATCH CODE (e.g., BATCH 01)"
+              value="BATCH 01"
+              aria-label="Enter Batch Code"
+              required
+            />
+            <button type="submit" class="btn btn--primary">VERIFY LAB SPEC</button>
+          </form>
+
+          <div id="batchResultCard" class="batch-result" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. COMPLIANCE FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="hazard-banner" role="alert">
+        <span class="hazard-banner__dot"></span>
+        <span>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <div class="brand-mark">
+            <span class="brand-mark__word">ACTUS-X</span>
+            <span class="brand-mark__tag">TEXTILE LABS</span>
+          </div>
+          <p class="footer-copy">
+            Legal Classification: Garment Care Utility Spray (HSN 3307). Formulated with 0% Water, 0% Alcohol, and pure Cyclopentasiloxane (D5) carrier matrix for Textile Deodorizer and Liquid Dry-Cleaning applications.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <span class="mono-label">NAVIGATION &amp; PORTALS</span>
+          <a href="#collection">Vessel Collection</a>
+          <a href="#diagnostic">Wardrobe Prescription</a>
+          <a href="track.html">Live Order Tracking</a>
+          <a href="admin.html">Partner Operator Console</a>
+        </div>
+
+        <div class="footer-links">
+          <span class="mono-label">ATELIER CONCIERGE &amp; COMPLIANCE</span>
+          <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener">WhatsApp Textile Concierge</a>
+          <button type="button" id="openTermsBtn" class="link-btn">Terms &amp; Non-Dermal Textile Declaration</button>
+          <span class="footer-meta">HSN 3307 // MADE IN INDIA</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER PRODUCT DETAIL DRAWER -->
+  <div id="drawerBackdrop" class="backdrop" hidden></div>
+
+  <aside id="pdpDrawer" class="drawer" aria-hidden="true" aria-labelledby="pdpTitle">
+    <div class="drawer__header">
+      <span class="mono-kicker" id="pdpSkuCode">AX-01 // HSN 3307</span>
+      <button type="button" class="drawer__close" data-close-drawer aria-label="Close product details">ESC / CLOSE ×</button>
+    </div>
+
+    <div class="drawer__body">
+      <div class="pdp-visual">
+        <img id="pdpImage" src="" alt="" data-fallback-label="ACTUS-X VESSEL" />
+        <span id="pdpBadge" class="sku-badge">MOST SELECTED</span>
+      </div>
+
+      <div class="pdp-head">
+        <h2 id="pdpTitle" class="pdp-title">Wardrobe Armor Kit</h2>
+        <div id="pdpPrice" class="pdp-price">₹1,399</div>
+      </div>
+      <p id="pdpVolume" class="pdp-volume">100ml Standard Vessel + 30ml Transit Armor</p>
+      <p id="pdpSummary" class="pdp-summary"></p>
+
+      <div class="pdp-spec-block">
+        <span class="mono-label">AROMATIC FIBER PROFILE</span>
+        <p id="pdpProfile" class="pdp-profile-text"></p>
+      </div>
+
+      <div class="pdp-spec-block">
+        <span class="mono-label">TEXTILE ARCHITECTURE</span>
+        <ul class="arch-list">
+          <li><strong>60s Flash-Dry:</strong> <span id="pdpFlashDry"></span></li>
+          <li><strong>Closet Dormancy:</strong> <span id="pdpDormancy"></span></li>
+          <li><strong>Thermal Release:</strong> <span id="pdpThermal"></span></li>
+        </ul>
+      </div>
+
+      <div class="pdp-spec-block">
+        <span class="mono-label">VERIFIED FABRIC COMPATIBILITY</span>
+        <div id="pdpCompatibility" class="compat-tags"></div>
+      </div>
+
+      <div class="hazard-banner hazard-banner--compact" role="alert">
+        <span>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
+      </div>
+    </div>
+
+    <div class="drawer__footer">
+      <button type="button" id="pdpAddToBagBtn" class="btn btn--primary btn--full">ADD TO BAG — ₹1,399</button>
+    </div>
+  </aside>
+
+  <!-- SLIDE-OUT BAG & 1-PAGE CHECKOUT DRAWER -->
+  <aside id="bagDrawer" class="drawer drawer--wide" aria-hidden="true" aria-labelledby="bagDrawerTitle">
+    <div class="drawer__header">
+      <span class="mono-kicker" id="bagDrawerTitle">WARDROBE DISPATCH BAG</span>
+      <button type="button" class="drawer__close" data-close-drawer aria-label="Close bag">CLOSE ×</button>
+    </div>
+
+    <div class="drawer__body">
+      <!-- Bag Items List -->
+      <div id="bagItemsContainer" class="bag-items"></div>
+
+      <!-- MOV Alert -->
+      <div id="movAlert" class="mov-alert" hidden>
+        Minimum Order Value is ₹749 to maintain cold-chain and sealed transit integrity.
+      </div>
+
+      <!-- Checkout Section (Visible when bag has items) -->
+      <div id="checkoutSection" class="checkout-box" hidden>
+        <div class="checkout-divider">
+          <span>1-PAGE DISPATCH &amp; DIRECT SETTLEMENT</span>
+        </div>
+
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="form-row">
+            <label class="field-label" for="custName">FULL NAME *</label>
+            <input type="text" id="custName" class="text-input" placeholder="e.g., Vikramaditya Rao" required />
+          </div>
+
+          <div class="form-row form-row--split">
+            <div>
+              <label class="field-label" for="custPhone">WHATSAPP MOBILE (10-DIGIT) *</label>
+              <input type="tel" id="custPhone" class="text-input" placeholder="9876543210" maxlength="10" pattern="[6-9][0-9]{9}" required />
+            </div>
+            <div>
+              <label class="field-label" for="custPincode">PINCODE *</label>
+              <input type="text" id="custPincode" class="text-input" placeholder="400001" maxlength="6" pattern="[0-9]{6}" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label" for="custAddress">COMPLETE DELIVERY ADDRESS *</label>
+            <textarea id="custAddress" class="text-input text-input--area" rows="2" placeholder="Flat / House No., Street, Landmark, City, State" required></textarea>
+          </div>
+
+          <!-- Payment Mode Selector (No Payment Gateway Needed) -->
+          <div class="form-row">
+            <span class="field-label">SETTLEMENT METHOD</span>
+            <div class="payment-options">
+              <label class="pay-card is-selected" id="payOptionUpi">
+                <input type="radio" name="paymentMode" value="UPI_PREPAID" checked />
+                <div class="pay-card__head">
+                  <strong>PREPAID UPI (DIRECT)</strong>
+                  <span class="discount-pill">₹100 INSTANT PRIORITY DISCOUNT</span>
+                </div>
+                <p>Instant dispatch priority. Pay directly via any UPI app or QR code—zero gateway fees.</p>
+              </label>
+
+              <label class="pay-card" id="payOptionCod">
+                <input type="radio" name="paymentMode" value="COD" />
+                <div class="pay-card__head">
+                  <strong>CASH ON DELIVERY (COD)</strong>
+                  <span class="mono-pill">STANDARD QUEUE</span>
+                </div>
+                <p>Full MRP applies. Requires 1-click WhatsApp confirmation before atelier sealing.</p>
+              </label>
+            </div>
+          </div>
+
+          <!-- UPI Direct Pay Box -->
+          <div id="upiPaymentPanel" class="upi-panel">
+            <div class="upi-panel__grid">
+              <div class="upi-qr-wrap">
+                <img
+                  src="/assets/upi-qr.png"
+                  alt="ACTUS-X Direct UPI QR Code"
+                  class="upi-qr-img"
+                  data-fallback-label="SCAN UPI ID: actusx@upi"
+                />
+              </div>
+
+              <div class="upi-instructions">
+                <span class="mono-label">DIRECT UPI SETTLEMENT</span>
+                <div class="upi-id-row">
+                  <code id="displayUpiId">actusx@upi</code>
+                  <button type="button" id="copyUpiBtn" class="btn-mini">COPY UPI ID</button>
+                </div>
+                <div class="upi-payable">
+                  <span>NET PAYABLE:</span>
+                  <strong id="upiNetAmount">₹1,299</strong>
+                </div>
+
+                <a id="upiDeepLinkBtn" href="#" class="btn btn--ghost btn--full">
+                  OPEN UPI APP &amp; PAY NOW ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-top: 14px;">
+              <label class="field-label" for="upiUtrInput">12-DIGIT UPI UTR / REFERENCE NUMBER *</label>
+              <input
+                type="text"
+                id="upiUtrInput"
+                class="text-input"
+                placeholder="Enter 12-digit UTR from GPay / PhonePe / Paytm"
+                maxlength="22"
+              />
+            </div>
+          </div>
+
+          <!-- COD Notice Box -->
+          <div id="codNoticePanel" class="cod-panel" hidden>
+            <strong>COD VERIFICATION PROTOCOL:</strong> After submitting, click the WhatsApp confirmation button on the next screen. Unconfirmed COD orders are held automatically after 12 hours.
+          </div>
+
+          <!-- Totals Breakdown -->
+          <div class="totals-box">
+            <div class="totals-row">
+              <span>SUBTOTAL</span>
+              <span id="bagSubtotal">₹0</span>
+            </div>
+            <div class="totals-row" id="discountRow">
+              <span>PREPAID UPI PRIORITY DISCOUNT</span>
+              <span class="mono-highlight" id="bagDiscount">-₹100</span>
+            </div>
+            <div class="totals-row">
+              <span>SEALED TRANSIT SHIPPING</span>
+              <span>FREE</span>
+            </div>
+            <div class="totals-row totals-row--final">
+              <span>TOTAL PAYABLE</span>
+              <span id="bagTotal">₹0</span>
+            </div>
+          </div>
+
+          <div id="checkoutError" class="form-error" hidden></div>
+
+          <button type="submit" id="submitOrderBtn" class="btn btn--primary btn--full">
+            REGISTER ORDER WITH ATELIER
+          </button>
+        </form>
+      </div>
+
+      <!-- ORDER CONFIRMED STATE -->
+      <div id="orderConfirmedPanel" class="confirmed-panel" hidden>
+        <span class="mono-kicker">TRANSMISSION COMPLETE</span>
+        <h3>ORDER REGISTERED</h3>
+        <div class="confirmed-id-box">
+          <span>ORDER REFERENCE ID</span>
+          <strong id="confirmedOrderId">ACTX-1001</strong>
+        </div>
+        <p id="confirmedSummaryText">
+          Your garment care dispatch has been logged into the Atelier queue. Click below to confirm on WhatsApp and receive live AWB tracking updates.
+        </p>
+
+        <a id="confirmWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn--primary btn--full">
+          CONFIRM &amp; GET UPDATES ON WHATSAPP ↗
+        </a>
+        <a id="confirmedTrackLink" href="track.html" class="btn btn--ghost btn--full" style="margin-top: 10px;">
+          OPEN LIVE ORDER TRACKER
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TERMS & NON-DERMAL COMPLIANCE MODAL -->
+  <div id="termsModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="modal__card">
+      <div class="modal__head">
+        <h3 id="termsModalTitle">HSN 3307 COMPLIANCE &amp; TEXTILE SAFETY</h3>
+        <button type="button" id="closeTermsBtn" class="drawer__close">CLOSE ×</button>
+      </div>
+      <div class="modal__body">
+        <div class="hazard-banner hazard-banner--compact">
+          <span>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
+        </div>
+        <p><strong>1. Statutory Classification:</strong> ACTUS-X products are formulated and classified strictly as Garment Care Utility Sprays (HSN 3307) engineered for Liquid Dry-Cleaning and Textile Deodorizer applications.</p>
+        <p><strong>2. Non-Dermal Use:</strong> Contains industrial-grade Cyclopentasiloxane (D5) carrier fluid. Do not apply directly to skin, face, or hair. Always mist onto suspended garments from 20–30 cm distance.</p>
+        <p><strong>3. Fabric Testing:</strong> Perform a 1-pump weave test on an inconspicuous inner seam before treating antique dyes or delicate finishes.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
