@@ -17,7 +17,7 @@ const ACTUS_CONFIG = {
 
   OPERATIONS: {
     // Replace with your 10-digit WhatsApp Business number prefixed with 91
-    WHATSAPP_NUMBER: "919876543210",
+    WHATSAPP_NUMBER: "7559423971",
     // Replace with your direct UPI VPA & Payee Name (zero payment gateway required)
     UPI_ID: "actusx@upi",
     UPI_PAYEE_NAME: "ACTUS-X Textile Labs",
@@ -25,7 +25,8 @@ const ACTUS_CONFIG = {
     MIN_ORDER_VALUE: 749,      // Enforces MOV floor (no solo 10ml/30ml units)
     CURRENCY: "₹",
     // Paste your deployed Google Apps Script Web App URL (/exec) below
-    APPS_SCRIPT_URL: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
+    APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzDuuDaeNh9XN1wIl98YOYpVtj8jKSEDvHeYFZmsoqJHpEfFzFrs38UhA51Ter8O70/exec
+"
   },
 
   ASSETS: {
