@@ -3,179 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACTUS-X | Partner Operator Console</title>
+  <title>Admin Portal | Partner Operations Console</title>
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0B0B0C" />
+  <meta name="theme-color" content="#F5F2EB" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body data-page="admin">
 
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-mark">
-        <span class="brand-mark__word">ACTUS-X</span>
-        <span class="brand-mark__tag">OPERATOR</span>
+        <span class="brand-mark__word" data-brand-name>YOUR BRAND NAME</span>
+        <span class="brand-mark__tag">ADMIN</span>
       </a>
 
-      <nav class="site-nav">
-        <a href="index.html" class="site-nav__link">STOREFRONT ↗</a>
-        <a href="track.html" class="site-nav__link">TRACKER ↗</a>
-        <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="index.html" class="brand-mark">
-        <span class="brand-mark__word">ACTUS-X</span>
-        <span class="brand-mark__tag">OPERATOR</span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary Navigation">
-        <a href="index.html" class="site-nav__link">STOREFRONT</a>
-        <a href="track.html" class="site-nav__link">TRACKER</a>
-        <a href="admin.html" class="site-nav__link" style="color: var(--text-primary);">OPERATOR</a>
-        <button type="button" id="operatorLogoutBtn" class="site-nav__bag" hidden>LOCK CONSOLE</button>
+      <nav class="portal-nav" aria-label="Portal Switcher">
+        <a href="index.html" class="portal-pill">01. STOREFRONT</a>
+        <a href="track.html" class="portal-pill">02. TRACK ORDER</a>
+        <a href="admin.html" class="portal-pill is-active">03. ADMIN PORTAL</a>
+        <button type="button" id="operatorLogoutBtn" class="bag-btn" hidden>LOCK ADMIN</button>
       </nav>
     </div>
   </header>
 
-  <main class="admin-main">
+  <main class="portal-main">
     <div class="container">
 
-      <!-- KEY AUTHENTICATION GATE -->
+      <!-- KEY LOGIN GATE -->
       <section id="operatorGate" class="gate-card">
-        <span class="mono-kicker">RESTRICTED PARTNER ACCESS // KEY REQUIRED</span>
-        <h1 class="section-title">OPERATOR COMMAND CONSOLE</h1>
-        <p class="section-desc">
-          Enter your assigned Partner Operator Key to manage order verification, 5-stage delivery dispatch, live vessel pricing, and laboratory batch records.
+        <span class="mono-kicker">PARTNER KEY AUTHENTICATION</span>
+        <h1 class="section-title">ADMIN PORTAL</h1>
+        <p class="section-desc" style="margin-top:8px;">
+          Enter your Partner Operator Key (default master key: <strong>BRAND-MASTER-2026</strong>) to verify payments, update delivery stages, or change brand/product names and prices.
         </p>
 
-        <form id="operatorLoginForm" class="gate-form">
-          <input
-            type="password"
-            id="operatorKeyInput"
-            class="text-input text-input--lg"
-            placeholder="ENTER PARTNER OPERATOR KEY"
-            required
-          />
-          <button type="submit" id="operatorLoginBtn" class="btn btn--primary btn--full">
-            AUTHENTICATE KEY →
-          </button>
+        <form id="operatorLoginForm" style="margin-top:22px; display:flex; flex-direction:column; gap:14px;">
+          <input type="password" id="operatorKeyInput" class="text-input" placeholder="ENTER PARTNER KEY" required />
+          <button type="submit" id="operatorLoginBtn" class="btn btn--primary btn--full">UNLOCK ADMIN CONSOLE →</button>
         </form>
 
-        <div id="operatorAuthError" class="form-error" hidden></div>
+        <div id="operatorAuthError" class="form-error" hidden style="margin-top:14px;"></div>
       </section>
 
-      <!-- AUTHENTICATED WORKSPACE -->
+      <!-- UNLOCKED ADMIN CONSOLE -->
       <section id="operatorWorkspace" hidden>
         <div class="admin-topbar">
           <div>
-            <span class="mono-kicker" id="operatorIdentityBadge">AUTHENTICATED PARTNER</span>
-            <h2 class="section-title">ATELIER OPERATIONS &amp; CATALOG</h2>
+            <span class="mono-kicker" id="operatorIdentityBadge">VERIFIED PARTNER</span>
+            <h2 class="section-title">OPERATIONS &amp; STORE CONTROL</h2>
           </div>
 
-          <div class="tab-bar" role="tablist">
-            <button type="button" class="tab-btn is-active" data-admin-tab="orders">
-              01 // ORDERS &amp; DELIVERY (<span id="adminOrderCount">0</span>)
-            </button>
-            <button type="button" class="tab-btn" data-admin-tab="catalog">
-              02 // PRICES &amp; VESSELS
-            </button>
-            <button type="button" class="tab-btn" data-admin-tab="batches">
-              03 // LAB BATCHES
-            </button>
+          <div class="tab-bar">
+            <button type="button" class="tab-btn is-active" data-admin-tab="orders">01. ORDERS &amp; DELIVERY (<span id="adminOrderCount">0</span>)</button>
+            <button type="button" class="tab-btn" data-admin-tab="catalog">02. BRAND, PRODUCTS &amp; PRICES</button>
           </div>
         </div>
 
         <div id="adminToast" class="admin-toast" hidden></div>
 
-        <!-- MODULE 1: ORDER VERIFICATION & DELIVERY DISPATCH -->
-        <div id="adminTabOrders" class="admin-panel">
-          <div class="admin-toolbar">
-            <div class="pill-row" id="orderFilterPills">
-              <button type="button" class="diag-pill is-selected" data-filter="ALL">ALL ORDERS</button>
-              <button type="button" class="diag-pill" data-filter="UNVERIFIED">PENDING VERIFICATION</button>
-              <button type="button" class="diag-pill" data-filter="ACTIVE">IN FULFILLMENT</button>
-              <button type="button" class="diag-pill" data-filter="DELIVERED">DELIVERED</button>
-            </div>
-            <button type="button" id="refreshOrdersBtn" class="btn btn--ghost">↻ REFRESH SHEET</button>
+        <!-- TAB 1: ORDERS & DELIVERY -->
+        <div id="adminTabOrders">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+            <span class="mono-label">VERIFY UPI UTRs &amp; PUSH LIVE DELIVERY UPDATES</span>
+            <button type="button" id="refreshOrdersBtn" class="btn btn--ghost">↻ REFRESH ORDERS</button>
           </div>
-
-          <div id="adminOrdersList" class="admin-orders-grid">
-            <!-- Populated dynamically from Google Sheets -->
-          </div>
+          <div id="adminOrdersList"></div>
         </div>
 
-        <!-- MODULE 2: LIVE PRICES & PRODUCT CATALOG CONTROLLER -->
-        <div id="adminTabCatalog" class="admin-panel" hidden>
-          <div class="admin-toolbar">
-            <div>
-              <span class="mono-label">LIVE GOOGLE SHEETS CATALOG SYNC</span>
-              <p class="section-desc" style="margin-top:4px;">
-                Edit vessel prices, titles, badges, or availability below. Saving updates the live storefront immediately.
-              </p>
-            </div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" id="addNewSkuBtn" class="btn btn--ghost">+ ADD NEW VESSEL SKU</button>
-              <button type="button" id="saveCatalogBtn" class="btn btn--primary">DEPLOY CATALOG CHANGES</button>
+        <!-- TAB 2: BRAND NAME, NOTICE & PRODUCT PRICES -->
+        <div id="adminTabCatalog" hidden>
+          <div class="catalog-edit-card" style="margin-bottom:24px;">
+            <span class="mono-kicker">LIVE BRAND &amp; STICKER NOTICE SETTINGS</span>
+            <div class="form-row form-row--split" style="margin-top:12px;">
+              <div>
+                <label class="field-label" for="adminBrandNameInput">BRAND NAME</label>
+                <input type="text" id="adminBrandNameInput" class="text-input" />
+              </div>
+              <div>
+                <label class="field-label" for="adminNoticeTextInput">COMPLIANCE NOTICE TEXT</label>
+                <input type="text" id="adminNoticeTextInput" class="text-input" />
+              </div>
             </div>
           </div>
 
-          <div id="adminCatalogEditor" class="admin-catalog-grid">
-            <!-- Editable SKU cards generated here -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+            <span class="mono-label">EDIT PRODUCT NAMES, VOLUMES &amp; PRICES</span>
+            <div style="display:flex; gap:10px;">
+              <button type="button" id="addNewSkuBtn" class="btn btn--ghost">+ ADD PRODUCT</button>
+              <button type="button" id="saveCatalogBtn" class="btn btn--primary">SAVE &amp; PUBLISH LIVE</button>
+            </div>
           </div>
+
+          <div id="adminCatalogEditor" class="admin-catalog-grid"></div>
         </div>
-
-        <!-- MODULE 3: LAB BATCH REGISTRY -->
-        <div id="adminTabBatches" class="admin-panel" hidden>
-          <div class="batch-admin-grid">
-            <form id="adminBatchForm" class="dossier-card">
-              <span class="mono-kicker">REGISTER NEW LABORATORY BATCH</span>
-              <h3 class="dossier-card__title">PUBLISH BATCH CERTIFICATE</h3>
-
-              <div class="form-row">
-                <label class="field-label" for="newBatchCode">BATCH CODE *</label>
-                <input type="text" id="newBatchCode" class="text-input" placeholder="e.g., BATCH 02" required />
-              </div>
-
-              <div class="form-row">
-                <label class="field-label" for="newBatchFormulation">FORMULATION MATRIX *</label>
-                <input type="text" id="newBatchFormulation" class="text-input" value="0% Water | 0% Alcohol | 99.4% Cyclopentasiloxane (D5) Matrix" required />
-              </div>
-
-              <div class="form-row form-row--split">
-                <div>
-                  <label class="field-label" for="newBatchSize">BATCH QUANTITY *</label>
-                  <input type="text" id="newBatchSize" class="text-input" value="500 Serialized Units" required />
-                </div>
-                <div>
-                  <label class="field-label" for="newBatchOrigin">LAB ORIGIN *</label>
-                  <input type="text" id="newBatchOrigin" class="text-input" value="ACTUS-X Textile Labs, India" required />
-                </div>
-              </div>
-
-              <div class="form-row">
-                <label class="field-label" for="newBatchFlashTest">60s FLASH-DRY &amp; ZARI OXIDATION RESULT *</label>
-                <input type="text" id="newBatchFlashTest" class="text-input" value="52 Seconds @ 26°C — 0.00% Zari Oxidation — PASS" required />
-              </div>
-
-              <button type="submit" class="btn btn--primary btn--full">PUBLISH TO LIVE VERIFIER</button>
-            </form>
-
-            <div class="dossier-card">
-              <span class="mono-kicker">ACTIVE VERIFIABLE BATCHES</span>
-              <div id="adminBatchesList" class="batch-list-stack"></div>
-            </div>
-          </div>
-        </div>
-
       </section>
+
     </div>
   </main>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
