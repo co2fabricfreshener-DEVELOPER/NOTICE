@@ -1,45 +1,37 @@
 /**
- * MASTER BRAND, CATALOG & OPERATIONS CONFIGURATION
- * Edit your Brand Name, Notice Sticker, Product Names, and Prices below.
- * Any changes saved in admin.html will also update the live site automatically.
+ * MASTER STOREFRONT & OPERATIONS CONFIGURATION
+ * All brand titles, sticker images, product names, and prices can also be
+ * updated live from admin.html without touching this file.
  */
 
 window.ACTUS_CONFIG = {
   BRAND: {
-    // 1. PUT YOUR EXACT BRAND NAME HERE (Updates headers, footers, titles & WhatsApp automatically)
-    NAME: "YOUR BRAND NAME",
+    NAME: "ACTUS-X",
     SUBTITLE: "TEXTILE CARE LABS",
     CLASSIFICATION: "Garment Care Utility Spray — HSN 3307",
     ORIGIN: "India",
     DOMAIN: window.location.origin,
 
-    // 2. YOUR UPLOADED BRAND LOGO & NOTICE STICKER PATHS (Place inside your /assets/ folder)
+    // Default paths (auto-resolved from your GitHub repo or Admin Media Picker)
     LOGO_IMAGE: "./assets/brand-logo.png",
     NOTICE_STICKER_IMAGE: "./assets/notice-sticker.png",
+    HERO_IMAGE: "./assets/hero-vessel.webp",
 
-    // 3. MANDATORY NOTICE TEXT (Displayed alongside your sticker notice)
     NOTICE_TEXT: "INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN."
   },
 
   OPERATIONS: {
-    WHATSAPP_NUMBER: "75559423971", // Your 10-digit WhatsApp number with 91 prefix
-    UPI_ID: "yourbrand@upi",           // Your direct UPI ID (no Razorpay/gateway needed)
-    UPI_PAYEE_NAME: "Textile Care Labs",
-    UPI_PREPAID_DISCOUNT: 100,         // ₹100 instant discount on Prepaid UPI
-    MIN_ORDER_VALUE: 749,              // Enforces Minimum Order Value
+    WHATSAPP_NUMBER: "919876543210", // Replace with your 10-digit WhatsApp number prefixed with 91
+    UPI_ID: "actusx@upi",              // Replace with your direct UPI ID
+    UPI_PAYEE_NAME: "ACTUS-X Textile Labs",
+    UPI_QR_IMAGE: "./assets/upi-qr.png",
+    UPI_PREPAID_DISCOUNT: 100,
+    MIN_ORDER_VALUE: 749,
     CURRENCY: "₹",
-    // Paste your Google Apps Script Web App URL (/exec) below once deployed
+    // Paste your deployed Google Apps Script Web App URL (/exec) below
     APPS_SCRIPT_URL: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
   },
 
-  ASSETS: {
-    PRELOADER_VIDEO: "./assets/preloader-wardrobe.mp4",
-    HERO_VESSEL: "./assets/hero-vessel.webp",
-    PROOF_VIDEO: "./assets/proof-60s.mp4",
-    UPI_QR: "./assets/upi-qr.png"
-  },
-
-  // 4. YOUR PRODUCT CATALOG (Edit names, volumes, prices & image filenames here)
   DEFAULT_CATALOG: [
     {
       id: "SKU-01",
@@ -102,7 +94,7 @@ window.ACTUS_CONFIG = {
   DEFAULT_BATCHES: {
     "BATCH 01": {
       batchCode: "BATCH 01",
-      formulation: "0% Water | Pure Perfumery grade solvent Textile Carrier Matrix",
+      formulation: "0% Water | Pure Cyclopentasiloxane (D5) Textile Carrier Matrix",
       batchSize: "250 Serialized Units",
       flashDryTest: "54 Seconds @ 26°C — PASS",
       zariTarnishTest: "0.00% Metallic Oxidation — PASS",
