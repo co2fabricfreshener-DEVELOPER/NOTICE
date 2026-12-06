@@ -102,7 +102,7 @@ window.ACTUS_CONFIG = {
   DEFAULT_BATCHES: {
     "BATCH 01": {
       batchCode: "BATCH 01",
-      formulation: "0% Water | Pure Cyclopentasiloxane (D5) Textile Carrier Matrix",
+      formulation: "0% Water | Pure Perfumery grade solvent Textile Carrier Matrix",
       batchSize: "250 Serialized Units",
       flashDryTest: "54 Seconds @ 26°C — PASS",
       zariTarnishTest: "0.00% Metallic Oxidation — PASS",
