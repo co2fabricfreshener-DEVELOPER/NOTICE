@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOTICE | Creation &amp; Vessel Sizes</title>
+  <meta name="description" content="Select 10ml, 30ml, 250ml, or 1 Litre vessels for your chosen NOTICE Garment Care Utility creation." />
+  <meta name="theme-color" content="#070709" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="product">
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-mark">
+        <img data-brand-logo src="./assets/brand-logo.png" alt="NOTICE Logo" class="brand-mark__logo" style="display:none;" />
+        <span class="brand-mark__word" data-brand-name>NOTICE</span>
+        <span class="brand-mark__tag">HSN 3307</span>
+      </a>
+
+      <nav class="portal-nav" aria-label="Primary Navigation">
+        <a href="index.html#creations" class="portal-pill">← ALL CREATIONS</a>
+        <a href="index.html#mood-calibrator" class="portal-pill">MOOD METER</a>
+        <a href="track.html" class="portal-pill">TRACK ORDER</a>
+        <button type="button" id="openBagBtn" class="bag-btn">BAG (<span id="headerBagCount">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <div class="container">
+      <!-- Quick Creation Switcher Bar -->
+      <div class="pdp-switcher-bar" id="pdpCreationSwitcher"></div>
+
+      <div class="pdp-hero-grid">
+        <!-- Left: Studio Vessel Gallery + Dedicated Foil Label -->
+        <div>
+          <div class="pdp-gallery-card" id="pdpGalleryStage">
+            <span class="sku-badge" id="pdpEditionBadge">EDITION NO. 01</span>
+            <img id="pdpBottleImg" class="pdp-bottle-main" alt="NOTICE Vessel" style="display:none;" />
+            <div class="sku-sticker-badge" style="width:76px; height:76px;">
+              <img id="pdpStickerImg" alt="Edition Sticker" style="display:none;" />
+            </div>
+          </div>
+
+          <div class="notice-strip" style="margin-top:16px;" role="alert">
+            <img data-notice-sticker src="./assets/notice-sticker.png" alt="NOTICE Compliance Sticker" class="notice-sticker-img" style="display:none;" />
+            <span data-notice-text>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
+          </div>
+        </div>
+
+        <!-- Right: Olfactory Architecture & ALL SIZES (10ml, 30ml, 250ml, 1 Litre) -->
+        <div>
+          <span class="gold-kicker" id="pdpCodeKicker">EDITION NO. 01 // CLEAR PERFUME-GRADE SOLVENT</span>
+          <h1 class="section-title" id="pdpCreationName">Velours Noir</h1>
+          <p id="pdpCreationSubtitle" style="font-family:var(--font-serif); font-size:1.35rem; color:var(--gold-foil); margin-top:4px;">
+            Midnight Cedar, Smoked Vetiver &amp; Black Iris
+          </p>
+          <p id="pdpCreationSummary" style="color:var(--text-muted); margin-top:14px; font-size:0.95rem;"></p>
+
+          <!-- Olfactory Notes Pyramid -->
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:20px; padding:16px; background:var(--bg-slate); border:1px solid var(--border-hairline);">
+            <div>
+              <span class="mono-label">TOP NOTES</span>
+              <strong id="pdpTopNotes" style="font-size:0.84rem;">—</strong>
+            </div>
+            <div>
+              <span class="mono-label">HEART NOTES</span>
+              <strong id="pdpHeartNotes" style="font-size:0.84rem;">—</strong>
+            </div>
+            <div>
+              <span class="mono-label">72HR FIBER BOND</span>
+              <strong id="pdpBaseNotes" style="font-size:0.84rem;">—</strong>
+            </div>
+          </div>
+
+          <!-- ALL SIZES SELECTION MATRIX (10 ML | 30 ML | 250 ML | 1 LITRE) -->
+          <div style="margin-top:28px;">
+            <span class="gold-kicker" style="margin-bottom:4px;">STEP 02 // SELECT VESSEL CAPACITY</span>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Every vessel is filled with 0% Water Clear Perfume-Grade Solvent and sealed with its edition sticker.</p>
+            <div id="pdpSizesGrid" class="sizes-matrix-grid"></div>
+          </div>
+
+          <!-- Fabric Compatibility -->
+          <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border-hairline);">
+            <span class="mono-label">VERIFIED DARK &amp; COLORFAST TEXTILE COMPATIBILITY</span>
+            <div id="pdpCompatibility" class="compat-tags"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="notice-strip" role="alert">
+        <img data-notice-sticker src="./assets/notice-sticker.png" alt="NOTICE Sticker" class="notice-sticker-img" style="display:none;" />
+        <span data-notice-text>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>© 2026 NOTICE TEXTILE LABS (HSN 3307). ALL RIGHTS RESERVED.</span>
+        <a href="admin.html" class="staff-discreet-link">ATELIER STAFF // CONSOLE</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OUT BAG & CHECKOUT DRAWER (Shared across index.html & product.html) -->
+  <div id="drawerBackdrop" class="backdrop" hidden></div>
+  <aside id="bagDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer__header">
+      <span class="gold-kicker" style="margin:0;">DISPATCH BAG &amp; CHECKOUT</span>
+      <button type="button" class="drawer__close" data-close-drawer>CLOSE ×</button>
+    </div>
+
+    <div class="drawer__body">
+      <div id="bagItemsContainer"></div>
+      <div id="movAlert" class="form-error" hidden style="margin-top:12px;">
+        Minimum Order Value is ₹499.
+      </div>
+
+      <div id="checkoutSection" hidden style="margin-top:20px;">
+        <form id="checkoutForm" novalidate>
+          <div class="form-row">
+            <label class="field-label" for="custName">FULL NAME *</label>
+            <input type="text" id="custName" class="text-input" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-row form-row--split">
+            <div>
+              <label class="field-label" for="custPhone">WHATSAPP NUMBER *</label>
+              <input type="tel" id="custPhone" class="text-input" placeholder="10-digit mobile" maxlength="10" required />
+            </div>
+            <div>
+              <label class="field-label" for="custPincode">PINCODE *</label>
+              <input type="text" id="custPincode" class="text-input" placeholder="6-digit pincode" maxlength="6" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label" for="custAddress">DELIVERY ADDRESS *</label>
+            <textarea id="custAddress" class="text-input" rows="2" placeholder="House/Flat, Street, Landmark, City, State" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <span class="field-label">PAYMENT METHOD</span>
+            <div class="payment-options">
+              <label class="pay-card is-selected" id="payOptionUpi">
+                <input type="radio" name="paymentMode" value="UPI_PREPAID" checked />
+                <div class="pay-card__head">
+                  <strong>PREPAID UPI (DIRECT)</strong>
+                  <span class="discount-pill">₹100 INSTANT PRIORITY DISCOUNT</span>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Pay directly via any UPI app or QR code.</p>
+              </label>
+
+              <label class="pay-card" id="payOptionCod">
+                <input type="radio" name="paymentMode" value="COD" />
+                <div class="pay-card__head">
+                  <strong>CASH ON DELIVERY (COD)</strong>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-muted);">Pay cash on doorstep after WhatsApp confirmation.</p>
+              </label>
+            </div>
+          </div>
+
+          <div id="upiPaymentPanel" class="upi-panel">
+            <div class="upi-panel__grid">
+              <div class="upi-qr-wrap">
+                <img id="upiQrImg" src="./assets/upi-qr.png" alt="UPI QR" style="width:100%; height:100%; object-fit:contain;" />
+              </div>
+              <div>
+                <span class="mono-label">DIRECT UPI ID</span>
+                <div class="upi-id-row">
+                  <code id="displayUpiId">notice@upi</code>
+                  <button type="button" id="copyUpiBtn" class="btn-mini">COPY</button>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:0.85rem; margin-bottom:8px;">
+                  PAYABLE: <strong id="upiNetAmount" style="color:var(--gold-foil);">₹0</strong>
+                </div>
+                <a id="upiDeepLinkBtn" href="#" class="btn btn--ghost btn--full" style="padding:10px;">OPEN UPI APP ↗</a>
+              </div>
+            </div>
+
+            <div class="form-row" style="margin-top:12px; margin-bottom:0;">
+              <label class="field-label" for="upiUtrInput">12-DIGIT UPI UTR / REFERENCE NUMBER *</label>
+              <input type="text" id="upiUtrInput" class="text-input" placeholder="Enter 12-digit UTR number" maxlength="22" />
+            </div>
+          </div>
+
+          <div id="codNoticePanel" class="upi-panel" hidden>
+            <p style="font-size:0.82rem;"><strong>COD NOTE:</strong> Click the WhatsApp confirmation button after placing your order to confirm dispatch.</p>
+          </div>
+
+          <div class="totals-box">
+            <div class="totals-row"><span>SUBTOTAL</span><span id="bagSubtotal">₹0</span></div>
+            <div class="totals-row" id="discountRow"><span>PREPAID UPI DISCOUNT</span><span id="bagDiscount">-₹100</span></div>
+            <div class="totals-row"><span>SHIPPING</span><span>FREE</span></div>
+            <div class="totals-row totals-row--final"><span>TOTAL PAYABLE</span><span id="bagTotal">₹0</span></div>
+          </div>
+
+          <div id="checkoutError" class="form-error" hidden></div>
+          <button type="submit" id="submitOrderBtn" class="btn btn--gold btn--full">REGISTER ORDER WITH NOTICE</button>
+        </form>
+      </div>
+
+      <div id="orderConfirmedPanel" class="confirmed-panel" hidden>
+        <span class="gold-kicker">ORDER CONFIRMED</span>
+        <h3>DISPATCH REGISTERED</h3>
+        <div class="confirmed-id-box">
+          <span class="mono-label">YOUR ORDER REFERENCE ID</span>
+          <strong id="confirmedOrderId" style="font-family:var(--font-mono); font-size:1.55rem; color:var(--gold-foil);">NTC-1001</strong>
+        </div>
+        <a id="confirmWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn--gold btn--full">
+          CONFIRM ON WHATSAPP ↗
+        </a>
+        <a id="confirmedTrackLink" href="track.html" class="btn btn--ghost btn--full" style="margin-top:10px;">
+          TRACK THIS ORDER
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
