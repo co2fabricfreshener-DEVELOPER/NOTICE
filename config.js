@@ -25,7 +25,6 @@ window.NOTICE_CONFIG = {
     ORIGIN: "India",
     DOMAIN: window.location.origin,
 
-    // Default paths (auto-matched to your GitHub repo images or assignable in admin.html)
     LOGO_IMAGE: "./assets/brand-logo.png",
     NOTICE_STICKER_IMAGE: "./assets/notice-sticker.png",
     HERO_IMAGE: "./assets/hero-vessel.webp",
@@ -63,123 +62,123 @@ window.NOTICE_CONFIG = {
     APPS_SCRIPT_URL: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
   },
 
-  // 4 Distinct Olfactory Flavours (Editable, Addable & Removable in Admin Portal)
-  DEFAULT_FLAVOURS: [
+  // GLOBAL SIZES MATRIX (Editable, Addable & Removable in Admin Portal)
+  DEFAULT_SIZES: [
     {
-      id: "velours-noir",
-      code: "NO. 01",
-      name: "Velours Noir",
-      jewelHex: "#152645",
-      topNotes: "Black Peppercorn, Bergamot Rind",
-      heartNotes: "Midnight Cedar, Smoked Vetiver",
-      baseNotes: "Black Iris, Dark Resins",
-      idealFor: "Evening Velvet, Bandhgalas & Dark Cashmere",
-      stickerImage: "./assets/sticker-velours-noir.png"
+      id: "SIZE-10ML",
+      label: "10 ML",
+      volumeText: "10ml Pocket Calibration Flacon",
+      price: 499,
+      refreshes: "45+ calibrated passes",
+      badge: "POCKET CALIBRATION",
+      active: true
     },
     {
-      id: "ambre-rouge",
-      code: "NO. 02",
-      name: "Ambre Rouge",
-      jewelHex: "#5E161E",
-      topNotes: "Kashmiri Saffron, Pink Cardamom",
-      heartNotes: "Warm Labdanum, Damask Bark",
-      baseNotes: "Roasted Tonka, Red Benzoin",
-      idealFor: "Ceremonial Silk, Zardozi Brocade & Formal Tailoring",
-      stickerImage: "./assets/sticker-ambre-rouge.png"
+      id: "SIZE-30ML",
+      label: "30 ML",
+      volumeText: "30ml Matte Obsidian Transit Vessel",
+      price: 899,
+      refreshes: "130+ calibrated passes",
+      badge: "TRANSIT EDITION",
+      active: true
     },
     {
-      id: "soleil-dor",
-      code: "NO. 03",
-      name: "Soleil d'Or",
-      jewelHex: "#143B30",
-      topNotes: "Crushed Green Cardamom, Neroli Leaf",
-      heartNotes: "Hinoki Cypress, White Vetiver",
-      baseNotes: "Mineral Amber, Dry Guaiacwood",
-      idealFor: "Structured Linen, Raw Silk & Daily Wardrobes",
-      stickerImage: "./assets/sticker-soleil-dor.png"
+      id: "SIZE-250ML",
+      label: "250 ML",
+      volumeText: "250ml Heavy Closet Decanter",
+      price: 2299,
+      refreshes: "1,100+ calibrated passes",
+      badge: "MOST SELECTED",
+      active: true
     },
     {
-      id: "bois-fumee",
-      code: "NO. 04",
-      name: "Bois Fumée",
-      jewelHex: "#523518",
-      topNotes: "Charred Nutmeg, Clove Bud",
-      heartNotes: "Aged Teakwood, Smoked Incense",
-      baseNotes: "Sandalwood Heart, Oud Accord",
-      idealFor: "Heirloom Shawls, Sherwanis & Couture Vaults",
-      stickerImage: "./assets/sticker-bois-fumee.png"
+      id: "SIZE-1L",
+      label: "1 LITRE",
+      volumeText: "1000ml Atelier Reserve Refill + Spout",
+      price: 4999,
+      refreshes: "4,500+ calibrated passes",
+      badge: "ATELIER RESERVE",
+      active: true
     }
   ],
 
-  // 4 Separate Vessels: 10ml, 30ml, 250ml & 1 Litre — Each with Distinct Flavour & Dedicated Sticker
-  DEFAULT_CATALOG: [
+  // 4 SIGNATURE CREATIONS (Shown First on Page 1 -> Opens All Sizes on Page 2)
+  DEFAULT_CREATIONS: [
     {
-      id: "NTC-10ML",
-      skuCode: "V-10",
-      sizeLabel: "10 ML",
-      name: "Pocket Calibration Flacon",
-      volume: "10ml Precision Glass Atomizer",
-      flavour: "Velours Noir",
-      price: 499,
-      badge: "10 ML // POCKET EDITION",
+      id: "velours-noir",
+      code: "EDITION NO. 01",
+      name: "Velours Noir",
+      subtitle: "Midnight Cedar, Smoked Vetiver & Black Iris",
+      jewelHex: "#152645",
+      badge: "SIGNATURE NOIR",
       active: true,
       image: "./assets/sku-10ml.webp",
       stickerImage: "./assets/sticker-velours-noir.png",
-      refreshes: "45+ calibrated passes",
-      profile: "Velours Noir — Smoked Vetiver, Midnight Cedar & Black Iris",
+      topNotes: "Black Peppercorn, Bergamot Rind",
+      heartNotes: "Midnight Cedar, Smoked Vetiver",
+      baseNotes: "Black Iris, Dark Resins",
+      idealFor: "Evening Velvet, Bandhgalas, Tuxedos & Dark Cashmere",
       compatibility: ["Dark Raw Silk", "Evening Velvet", "Bespoke Wool", "Dark Linen"],
-      summary: "Pocket-caliber frosted flacon formulated with Clear Perfume-Grade Solvent in Velours Noir. Fitted with its dedicated Velours Noir gold-foiled label."
+      summary:
+        "Architecturally tailored for evening wear and intimate dinners. Formulated with 0% Water Clear Perfume-Grade Solvent to lock deep cedar and vetiver fibers into dark tailoring for 72 hours.",
+      sizeOverrides: {}
     },
     {
-      id: "NTC-30ML",
-      skuCode: "V-30",
-      sizeLabel: "30 ML",
-      name: "Transit Wardrobe Vessel",
-      volume: "30ml Matte Obsidian Travel Spray",
-      flavour: "Ambre Rouge",
-      price: 899,
-      badge: "30 ML // TRANSIT EDITION",
+      id: "ambre-rouge",
+      code: "EDITION NO. 02",
+      name: "Ambre Rouge",
+      subtitle: "Kashmiri Saffron, Warm Labdanum & Roasted Tonka",
+      jewelHex: "#5E161E",
+      badge: "CEREMONIAL & PARTY",
       active: true,
       image: "./assets/sku-30ml.webp",
       stickerImage: "./assets/sticker-ambre-rouge.png",
-      refreshes: "130+ calibrated passes",
-      profile: "Ambre Rouge — Kashmiri Saffron, Warm Labdanum & Roasted Tonka",
-      compatibility: ["Ceremonial Couture", "Sherwani & Tuxedo", "Dark Brocade", "Cashmere"],
-      summary: "Travel-ready 30ml obsidian atomizer formulated in Ambre Rouge with its signature crimson-and-gold NOTICE label."
+      topNotes: "Kashmiri Saffron, Pink Cardamom",
+      heartNotes: "Warm Labdanum, Damask Bark",
+      baseNotes: "Roasted Tonka, Red Benzoin",
+      idealFor: "After-Party Smoke Neutralization, Zardozi Brocade & Weddings",
+      compatibility: ["Ceremonial Couture", "Zardozi & Zari Weaves", "Dark Brocade", "Cashmere"],
+      summary:
+        "High-projection ceremonial composition engineered to neutralize late-night lounge smoke and food aromas while protecting metallic zari from moisture oxidation.",
+      sizeOverrides: {}
     },
     {
-      id: "NTC-250ML",
-      skuCode: "V-250",
-      sizeLabel: "250 ML",
-      name: "Master Closet Decanter",
-      volume: "250ml Heavy Architectural Vessel",
-      flavour: "Soleil d'Or",
-      price: 2299,
-      badge: "250 ML // MOST SELECTED",
+      id: "soleil-dor",
+      code: "EDITION NO. 03",
+      name: "Soleil d'Or",
+      subtitle: "Crushed Cardamom, Hinoki Cypress & Mineral Amber",
+      jewelHex: "#143B30",
+      badge: "MOST SELECTED",
       active: true,
       image: "./assets/sku-250ml.webp",
       stickerImage: "./assets/sticker-soleil-dor.png",
-      refreshes: "1,100+ calibrated passes",
-      profile: "Soleil d'Or — Crushed Cardamom, Hinoki Cypress & Mineral Amber",
+      topNotes: "Crushed Green Cardamom, Neroli Leaf",
+      heartNotes: "Hinoki Cypress, White Vetiver",
+      baseNotes: "Mineral Amber, Dry Guaiacwood",
+      idealFor: "Structured Linen, Raw Silk & Daily Executive Wardrobes",
       compatibility: ["Full Suiting Vaults", "Dark Handloom Weaves", "Structured Jackets", "Heirloom Shawls"],
-      summary: "Flagship household decanter engineered for continuous closet preservation in Soleil d'Or, complete with its emerald-gold edition sticker."
+      summary:
+        "Crisp botanical and mineral wood architecture built for daily closet preservation, evaporating cleanly within 60 seconds without leaving residue on fine linings.",
+      sizeOverrides: {}
     },
     {
-      id: "NTC-1L",
-      skuCode: "V-1000",
-      sizeLabel: "1 LITRE",
-      name: "Atelier Reserve Refill",
-      volume: "1000ml Industrial Refill Vessel + Pouring Spout",
-      flavour: "Bois Fumée",
-      price: 4999,
-      badge: "1 LITRE // ATELIER RESERVE",
+      id: "bois-fumee",
+      code: "EDITION NO. 04",
+      name: "Bois Fumée",
+      subtitle: "Aged Teakwood, Smoked Incense & Sandalwood Heart",
+      jewelHex: "#523518",
+      badge: "COUTURE VAULT",
       active: true,
       image: "./assets/sku-1l.webp",
       stickerImage: "./assets/sticker-bois-fumee.png",
-      refreshes: "4,500+ calibrated passes",
-      profile: "Bois Fumée — Aged Teakwood, Smoked Incense & Sandalwood Heart",
-      compatibility: ["Couture Ateliers", "Bridal Trousseau Rooms", "Costume Houses", "High-Rotation Closets"],
-      summary: "Commercial 1 Litre reserve supply in Bois Fumée with precision anti-drip pouring spout and industrial compliance seal for replenishing 10ml, 30ml, and 250ml vessels."
+      topNotes: "Charred Nutmeg, Clove Bud",
+      heartNotes: "Aged Teakwood, Smoked Incense",
+      baseNotes: "Sandalwood Heart, Oud Accord",
+      idealFor: "Heirloom Shawls, Sherwanis & Deep Wardrobe Storage",
+      compatibility: ["Couture Ateliers", "Bridal Trousseau Rooms", "Pashmina & Wool", "High-Rotation Closets"],
+      summary:
+        "Rich, resonant resin and aged teakwood profile crafted for heavy ceremonial garments and long-term closet dormancy.",
+      sizeOverrides: {}
     }
   ],
 
