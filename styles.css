@@ -1,24 +1,22 @@
 /* ==========================================================================
    NOTICE — HAUTE PARFUMERIE & TEXTILE CARE DESIGN SYSTEM
-   Obsidian Noir #070709 | Smoked Slate #111115 | Champagne Gold #C8A96A
-   Parchment Ivory #F4EFE6 | 4 Olfactory Jewel Tones
+   Obsidian Noir #070709 | Smoked Slate #101014 | Champagne Gold #C8A96A
+   Parchment Ivory #F4EFE6 | 4 Signature Jewel Editions
    ========================================================================== */
 
 :root {
   --bg-obsidian: #070709;
   --bg-slate: #101014;
-  --bg-elevated: #17171D;
+  --bg-elevated: #17171E;
   --text-ivory: #F4EFE6;
-  --text-muted: #9A958C;
+  --text-muted: #9B968D;
   --gold-foil: #C8A96A;
-  --gold-bright: #E2C78B;
+  --gold-bright: #E4CA8E;
   --gold-border: rgba(200, 169, 106, 0.36);
   --gold-glow: rgba(200, 169, 106, 0.14);
   --hazard-red: #D9383A;
   --hazard-bg: rgba(217, 56, 58, 0.11);
   --border-hairline: rgba(244, 239, 230, 0.1);
-
-  --active-jewel: #152645;
 
   --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -124,7 +122,7 @@ button, input, textarea, select {
 }
 
 .section-desc {
-  max-width: 480px;
+  max-width: 490px;
   color: var(--text-muted);
   font-size: 0.96rem;
 }
@@ -159,7 +157,7 @@ button, input, textarea, select {
 }
 
 .btn--gold {
-  background: linear-gradient(135deg, #D5B87A 0%, #B89552 100%);
+  background: linear-gradient(135deg, #D8BB7E 0%, #B5924E 100%);
   color: #070709;
   border-color: var(--gold-bright);
 }
@@ -168,7 +166,7 @@ button, input, textarea, select {
   background: var(--text-ivory);
   border-color: var(--text-ivory);
   color: #070709;
-  box-shadow: 0 10px 28px rgba(200, 169, 106, 0.28);
+  box-shadow: 0 12px 32px rgba(200, 169, 106, 0.3);
 }
 
 .btn--ghost {
@@ -208,7 +206,7 @@ button, input, textarea, select {
   cursor: pointer;
 }
 
-/* Regulatory Warning & Sticker Seal */
+/* Compliance Warning & Sticker Seal */
 .notice-strip {
   display: flex;
   align-items: center;
@@ -242,13 +240,13 @@ button, input, textarea, select {
 }
 
 /* ==========================================================================
-   1. MAISON VEIL PRELOADER (1.6s GOLD FOIL REVEAL + INSTANT SKIP)
+   1. MAISON VEIL PRELOADER (1.5s GOLD FOIL REVEAL + INSTANT SKIP)
    ========================================================================== */
 .maison-veil {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: radial-gradient(circle at center, #14141A 0%, #050507 100%);
+  background: radial-gradient(circle at center, #15151C 0%, #050507 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -286,8 +284,8 @@ button, input, textarea, select {
 .maison-veil__frame {
   padding: 40px 56px;
   border: 1px solid var(--gold-border);
-  background: rgba(7, 7, 9, 0.78);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+  background: rgba(7, 7, 9, 0.82);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
 }
 
 .maison-veil__title {
@@ -320,7 +318,7 @@ button, input, textarea, select {
   height: 100%;
   background: var(--gold-foil);
   transform-origin: left;
-  animation: veilSweep 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: veilSweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes veilSweep {
@@ -329,14 +327,14 @@ button, input, textarea, select {
 }
 
 /* ==========================================================================
-   2. STICKY HEADER WITH ALL 3 PORTALS
+   2. STICKY HEADER (CLEAN CUSTOMER NAV — ADMIN HIDDEN IN FOOTER)
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   width: 100%;
-  background-color: rgba(7, 7, 9, 0.9);
+  background-color: rgba(7, 7, 9, 0.92);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-hairline);
 }
@@ -432,13 +430,15 @@ button, input, textarea, select {
 }
 
 /* ==========================================================================
-   3. HERO FOLD (VOLUMETRIC GOLD MIST & SILK SHADER + SCARCITY ALLOCATION)
+   3. HERO FOLD (VOLUMETRIC LIGHT RAYS + 3D PEDESTAL + SCARCITY BAR)
    ========================================================================== */
 .hero {
   position: relative;
   padding: 76px 0 92px;
   overflow: hidden;
-  background: radial-gradient(circle at 75% 42%, rgba(200, 169, 106, 0.16) 0%, #070709 64%);
+  background:
+    radial-gradient(ellipse at 74% 38%, rgba(200, 169, 106, 0.2) 0%, transparent 58%),
+    radial-gradient(circle at 20% 80%, rgba(21, 38, 69, 0.28) 0%, #070709 70%);
 }
 
 #heroMistCanvas {
@@ -519,18 +519,23 @@ button, input, textarea, select {
 }
 
 .hero__vessel-stage {
-  background: linear-gradient(155deg, #16161C 0%, #0B0B0E 100%);
+  background: linear-gradient(155deg, #17171E 0%, #0B0B0E 100%);
   border: 1px solid var(--gold-border);
-  padding: 22px;
-  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
+  padding: 24px;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.8);
   position: relative;
+  transition: transform 0.35s ease;
+}
+
+.hero__vessel-stage:hover {
+  transform: translateY(-4px);
 }
 
 .hero__vessel-stage::after {
   content: "";
   position: absolute;
   inset: 9px;
-  border: 1px solid rgba(200, 169, 106, 0.2);
+  border: 1px solid rgba(200, 169, 106, 0.22);
   pointer-events: none;
 }
 
@@ -539,6 +544,20 @@ button, input, textarea, select {
   max-height: 500px;
   object-fit: contain;
   margin: 0 auto;
+}
+
+.hero-floating-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--gold-foil);
+  letter-spacing: 0.08em;
 }
 
 /* Studio-Lit Luxury Flacon Illustration (Fallback if image not yet assigned) */
@@ -602,146 +621,58 @@ button, input, textarea, select {
 }
 
 /* ==========================================================================
-   5. INTERACTIVE 4-FLAVOUR OLFACTORY ATELIER
+   5. PAGE 1 PRIMARY SHOWCASE: THE 4 SIGNATURE CREATIONS (CLICK -> PAGE 2 SIZES)
    ========================================================================== */
-.flavour-atelier {
-  display: grid;
-  grid-template-columns: 1fr 1.18fr;
-  gap: 32px;
-  background: var(--bg-slate);
-  border: 1px solid var(--gold-border);
-  padding: 34px;
-}
-
-@media (max-width: 860px) {
-  .flavour-atelier {
-    grid-template-columns: 1fr;
-    padding: 22px;
-  }
-}
-
-.flavour-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.flavour-tab-btn {
-  text-align: left;
-  padding: 18px 20px;
-  background: var(--bg-obsidian);
-  border: 1px solid var(--border-hairline);
-  cursor: pointer;
-  transition: all 0.25s ease;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.flavour-tab-btn:hover {
-  border-color: var(--gold-border);
-}
-
-.flavour-tab-btn.is-active {
-  border-color: var(--gold-foil);
-  background: var(--bg-elevated);
-  box-shadow: inset 3px 0 0 var(--gold-foil);
-}
-
-.flavour-swatch {
-  width: 22px;
-  height: 22px;
-  border: 1px solid var(--gold-foil);
-  flex-shrink: 0;
-}
-
-.label-preview-stage {
-  padding: 34px;
-  border: 1px solid var(--gold-border);
-  background-color: var(--active-jewel);
-  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 22px;
-  position: relative;
-}
-
-.label-preview-inner {
-  border: 1px solid rgba(200, 169, 106, 0.65);
-  padding: 28px;
-  background: rgba(7, 7, 9, 0.42);
-  backdrop-filter: blur(6px);
-}
-
-.notes-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(244, 239, 230, 0.16);
-}
-
-@media (max-width: 540px) {
-  .notes-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ==========================================================================
-   6. SEPARATE VESSEL COLLECTION (10ML | 30ML | 250ML | 1 LITRE)
-   ========================================================================== */
-.vessel-grid {
+.creations-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 32px;
 }
 
 @media (max-width: 860px) {
-  .vessel-grid {
+  .creations-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.vessel-card {
+.creation-card {
   background-color: var(--bg-slate);
   border: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.vessel-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold-border);
-  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.6);
-}
-
-.vessel-card__media {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   position: relative;
-  height: 320px;
+  overflow: hidden;
+}
+
+.creation-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-foil);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+}
+
+.creation-card__media {
+  position: relative;
+  height: 330px;
   background: radial-gradient(circle at 50% 45%, #1E1E26 0%, #0A0A0D 100%);
   border-bottom: 1px solid var(--border-hairline);
-  padding: 20px;
+  padding: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  cursor: pointer;
 }
 
-.vessel-card__media img {
+.creation-card__media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 0.45s ease;
+  transition: transform 0.5s ease;
 }
 
-.vessel-card:hover .vessel-card__media img {
-  transform: scale(1.04);
+.creation-card:hover .creation-card__media img {
+  transform: scale(1.05);
 }
 
 .sku-badge {
@@ -780,48 +711,56 @@ button, input, textarea, select {
   object-fit: contain;
 }
 
-.vessel-card__body {
-  padding: 26px;
+.creation-card__body {
+  padding: 28px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   flex: 1;
 }
 
-.vessel-card__top {
+.creation-card__top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
 }
 
-.vessel-card__title {
+.creation-card__title {
   font-family: var(--font-serif);
-  font-size: 1.7rem;
+  font-size: 1.95rem;
   font-weight: 600;
-  line-height: 1.12;
-  cursor: pointer;
+  line-height: 1.08;
 }
 
-.vessel-card__price {
+.creation-card__price {
   font-family: var(--font-mono);
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--gold-foil);
+  white-space: nowrap;
 }
 
-.vessel-card__vol {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-.vessel-card__profile {
-  font-size: 0.86rem;
+.creation-card__notes {
+  font-size: 0.9rem;
   padding: 12px 14px;
   background: var(--bg-obsidian);
   border-left: 3px solid var(--gold-foil);
+}
+
+.size-pills-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.size-pill-mini {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 4px 8px;
+  background: var(--bg-obsidian);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-muted);
 }
 
 .vessel-card__warn {
@@ -832,53 +771,251 @@ button, input, textarea, select {
   letter-spacing: 0.06em;
 }
 
-.vessel-card__actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: auto;
-}
-
 /* ==========================================================================
-   7. WARDROBE ECONOMICS CALCULATOR & PROTOCOL
+   6. INTERACTIVE MOOD, DATE & AFTER-PARTY CALIBRATOR (CONVERSION ENGINE)
    ========================================================================== */
-.economics-grid {
+.calibrator-shell {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 28px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
   background: var(--bg-slate);
-  border: 1px solid var(--border-hairline);
-  padding: 34px;
+  border: 1px solid var(--gold-border);
+  padding: 36px;
 }
 
-@media (max-width: 840px) {
-  .economics-grid {
+@media (max-width: 880px) {
+  .calibrator-shell {
     grid-template-columns: 1fr;
     padding: 22px;
   }
+}
+
+.meter-block {
+  background: var(--bg-obsidian);
+  border: 1px solid var(--border-hairline);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.meter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  margin-bottom: 8px;
+}
+
+.meter-header strong {
+  color: var(--gold-bright);
+}
+
+.meter-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  margin-top: 6px;
 }
 
 .range-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 3px;
-  background: var(--gold-border);
+  height: 4px;
+  background: linear-gradient(90deg, rgba(200, 169, 106, 0.25), var(--gold-foil));
   outline: none;
   cursor: pointer;
-  margin-top: 10px;
 }
 
 .range-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 20px;
-  background: var(--gold-foil);
+  width: 22px;
+  height: 22px;
+  background: var(--gold-bright);
   border: 2px solid #070709;
+  box-shadow: 0 0 12px rgba(228, 202, 142, 0.6);
   cursor: pointer;
 }
 
+.fabric-selector-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.fabric-chip {
+  padding: 8px 12px;
+  background: var(--bg-obsidian);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fabric-chip.is-selected {
+  border-color: var(--gold-foil);
+  color: var(--gold-bright);
+  background: var(--bg-elevated);
+}
+
+.calibrator-output {
+  border: 1px solid var(--gold-border);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: background-color 0.45s ease;
+  background-color: #152645;
+  position: relative;
+  overflow: hidden;
+}
+
+.calibrator-canvas-box {
+  height: 150px;
+  border: 1px solid rgba(200, 169, 106, 0.35);
+  background: rgba(7, 7, 9, 0.45);
+  position: relative;
+}
+
+#auraPulseCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+.prescription-box {
+  background: rgba(7, 7, 9, 0.58);
+  border: 1px solid rgba(200, 169, 106, 0.4);
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.prescription-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(244, 239, 230, 0.14);
+}
+
+/* ==========================================================================
+   7. PAGE 2 (product.html) — DEDICATED CREATION & MULTI-SIZE SELECTOR
+   ========================================================================== */
+.pdp-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.pdp-switch-pill {
+  padding: 10px 16px;
+  background: var(--bg-slate);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pdp-switch-pill.is-active {
+  border-color: var(--gold-foil);
+  color: var(--gold-bright);
+  background: var(--bg-elevated);
+}
+
+.pdp-hero-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 44px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .pdp-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pdp-gallery-card {
+  background: radial-gradient(circle at 50% 42%, #1E1E28 0%, #0A0A0D 100%);
+  border: 1px solid var(--gold-border);
+  padding: 28px;
+  position: relative;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdp-gallery-card img.pdp-bottle-main {
+  max-height: 420px;
+  width: 100%;
+  object-fit: contain;
+}
+
+.sizes-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (max-width: 560px) {
+  .sizes-matrix-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.size-option-card {
+  background: var(--bg-slate);
+  border: 1px solid var(--border-hairline);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: all 0.25s ease;
+}
+
+.size-option-card:hover {
+  border-color: var(--gold-foil);
+  background: var(--bg-elevated);
+}
+
+.size-option-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.size-option-card__size {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-ivory);
+}
+
+.size-option-card__price {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-foil);
+}
+
+/* ==========================================================================
+   8. WARDROBE PROTOCOL & BATCH VERIFICATION
+   ========================================================================== */
 .protocol-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -917,7 +1054,6 @@ button, input, textarea, select {
   color: var(--text-muted);
 }
 
-/* Batch Box */
 .batch-box {
   background: var(--bg-slate);
   border: 1px solid var(--border-hairline);
@@ -945,11 +1081,11 @@ button, input, textarea, select {
 }
 
 /* ==========================================================================
-   8. FOOTER
+   9. FOOTER (INCLUDES DISCREET PARTNER ACCESS AT BOTTOM)
    ========================================================================== */
 .site-footer {
   border-top: 1px solid var(--border-hairline);
-  padding: 52px 0 68px;
+  padding: 52px 0 42px;
   background-color: #050507;
 }
 
@@ -984,8 +1120,159 @@ button, input, textarea, select {
   color: var(--gold-foil);
 }
 
+.footer-bottom-bar {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(244, 239, 230, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #5E5B55;
+}
+
+.staff-discreet-link {
+  color: #6B665E;
+  letter-spacing: 0.14em;
+  padding: 4px 8px;
+  border: 1px solid rgba(200, 169, 106, 0.14);
+  transition: all 0.25s ease;
+}
+
+.staff-discreet-link:hover {
+  color: var(--gold-foil);
+  border-color: var(--gold-border);
+}
+
 /* ==========================================================================
-   DRAWERS, BAG & CHECKOUT
+   FLOATING AI TEXTILE CONCIERGE WIDGET
+   ========================================================================== */
+.ai-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 350;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  background: #0B0B0F;
+  border: 1px solid var(--gold-foil);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ai-fab:hover {
+  background: var(--gold-foil);
+  color: #070709;
+}
+
+.ai-chat-panel {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  z-index: 360;
+  width: calc(100vw - 48px);
+  max-width: 400px;
+  background: var(--bg-slate);
+  border: 1px solid var(--gold-foil);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-chat-panel[hidden] {
+  display: none;
+}
+
+.ai-chat__head {
+  padding: 14px 18px;
+  background: var(--bg-obsidian);
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-chat__messages {
+  padding: 16px;
+  max-height: 290px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+
+.ai-msg {
+  padding: 12px 14px;
+  background: var(--bg-obsidian);
+  border: 1px solid var(--border-hairline);
+  line-height: 1.5;
+}
+
+.ai-msg--user {
+  border-color: var(--gold-border);
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.ai-presets {
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-obsidian);
+}
+
+.ai-preset-chip {
+  padding: 5px 9px;
+  background: var(--bg-slate);
+  border: 1px solid var(--gold-border);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--gold-foil);
+  cursor: pointer;
+}
+
+.ai-chat__form {
+  display: flex;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.ai-chat__form input {
+  flex: 1;
+  background: var(--bg-obsidian);
+  border: none;
+  padding: 12px 14px;
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.ai-chat__form button {
+  padding: 0 16px;
+  background: var(--gold-foil);
+  color: #070709;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   BAG DRAWER & CHECKOUT
    ========================================================================== */
 .backdrop {
   position: fixed;
@@ -1041,31 +1328,6 @@ button, input, textarea, select {
   flex: 1;
 }
 
-.drawer__footer {
-  padding: 18px 22px;
-  border-top: 1px solid var(--border-hairline);
-  background: var(--bg-obsidian);
-}
-
-.pdp-visual {
-  position: relative;
-  height: 290px;
-  background: radial-gradient(circle at 50% 45%, #1E1E26 0%, #0A0A0D 100%);
-  border: 1px solid var(--border-hairline);
-  margin-bottom: 16px;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.pdp-visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 .compat-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1080,7 +1342,6 @@ button, input, textarea, select {
   border: 1px solid var(--border-hairline);
 }
 
-/* Bag & Forms */
 .bag-item {
   display: flex;
   justify-content: space-between;
@@ -1278,7 +1539,7 @@ button, input, textarea, select {
 }
 
 /* ==========================================================================
-   TRACKING PORTAL (track.html) & FULL-POWER ADMIN CONSOLE (admin.html)
+   TRACKING PORTAL (track.html) & ENTERPRISE ADMIN CONSOLE (admin.html)
    ========================================================================== */
 .portal-main {
   min-height: calc(100vh - 180px);
