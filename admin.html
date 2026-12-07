@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOTICE | Partner Admin Console</title>
+  <title>NOTICE | Atelier Staff Console</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#070709" />
 
@@ -20,14 +20,13 @@
       <a href="index.html" class="brand-mark">
         <img data-brand-logo src="./assets/brand-logo.png" alt="NOTICE Logo" class="brand-mark__logo" style="display:none;" />
         <span class="brand-mark__word" data-brand-name>NOTICE</span>
-        <span class="brand-mark__tag">ADMIN</span>
+        <span class="brand-mark__tag">STAFF CONSOLE</span>
       </a>
 
-      <nav class="portal-nav" aria-label="Portal Switcher">
-        <a href="index.html" class="portal-pill">01. STOREFRONT</a>
-        <a href="track.html" class="portal-pill">02. TRACK ORDER</a>
-        <a href="admin.html" class="portal-pill is-active">03. ADMIN PORTAL</a>
-        <button type="button" id="operatorLogoutBtn" class="bag-btn" hidden>LOCK ADMIN</button>
+      <nav class="portal-nav" aria-label="Console Navigation">
+        <a href="index.html" class="portal-pill">← VIEW STOREFRONT</a>
+        <a href="track.html" class="portal-pill">TRACKER</a>
+        <button type="button" id="operatorLogoutBtn" class="bag-btn" hidden>LOCK CONSOLE</button>
       </nav>
     </div>
   </header>
@@ -37,15 +36,15 @@
 
       <!-- KEY LOGIN GATE -->
       <section id="operatorGate" class="gate-card">
-        <span class="gold-kicker">PARTNER KEY AUTHENTICATION</span>
-        <h1 class="section-title">Admin Console</h1>
+        <span class="gold-kicker">AUTHORIZED PARTNER KEY REQUIRED</span>
+        <h1 class="section-title">Atelier Console</h1>
         <p class="section-desc" style="margin-top:8px;">
-          Enter your Partner Key (default master key: <strong>NOTICE-MASTER-2026</strong>) to verify payments, update live delivery stages, or add/edit/delete vessels, flavours, stickers, and storefront segments.
+          Enter your Partner Operator Key (default master key: <strong>NOTICE-MASTER-2026</strong>) to verify payments, update live delivery stages, or add/edit/delete creations, sizes, stickers, and prices.
         </p>
 
         <form id="operatorLoginForm" style="margin-top:22px; display:flex; flex-direction:column; gap:14px;">
           <input type="password" id="operatorKeyInput" class="text-input" placeholder="ENTER PARTNER KEY" required />
-          <button type="submit" id="operatorLoginBtn" class="btn btn--gold btn--full">UNLOCK ADMIN CONSOLE →</button>
+          <button type="submit" id="operatorLoginBtn" class="btn btn--gold btn--full">UNLOCK CONSOLE →</button>
         </form>
 
         <div id="operatorAuthError" class="form-error" hidden style="margin-top:14px;"></div>
@@ -56,13 +55,13 @@
         <div class="admin-topbar">
           <div>
             <span class="gold-kicker" id="operatorIdentityBadge">VERIFIED PARTNER</span>
-            <h2 class="section-title">NOTICE Command Center</h2>
+            <h2 class="section-title">NOTICE Master Control</h2>
           </div>
 
           <div class="tab-bar">
             <button type="button" class="tab-btn is-active" data-admin-tab="orders">01. ORDERS (<span id="adminOrderCount">0</span>)</button>
-            <button type="button" class="tab-btn" data-admin-tab="catalog">02. VESSELS &amp; PRICES</button>
-            <button type="button" class="tab-btn" data-admin-tab="flavours">03. 4 FLAVOURS &amp; STICKERS</button>
+            <button type="button" class="tab-btn" data-admin-tab="creations">02. CREATIONS (ADD / EDIT)</button>
+            <button type="button" class="tab-btn" data-admin-tab="sizes">03. SIZES &amp; PRICES</button>
             <button type="button" class="tab-btn" data-admin-tab="segments">04. SEGMENTS &amp; GITHUB MEDIA</button>
           </div>
         </div>
@@ -78,46 +77,46 @@
           <div id="adminOrdersList"></div>
         </div>
 
-        <!-- TAB 02: VESSELS (10ML, 30ML, 250ML, 1L — ADD / EDIT / DELETE) -->
-        <div id="adminTabCatalog" hidden>
+        <!-- TAB 02: CREATIONS MANAGER (ADD / EDIT / DELETE PRODUCTS & CUSTOM PER-SIZE PRICES) -->
+        <div id="adminTabCreations" hidden>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
             <div>
-              <span class="gold-kicker" style="margin:0;">MANAGE VESSELS, SIZES, STICKERS &amp; PRICES</span>
-              <p style="font-size:0.86rem; color:var(--text-muted);">Add new vessels, delete existing ones, or edit sizes (10ml / 30ml / 250ml / 1L), flavours, images, and prices.</p>
+              <span class="gold-kicker" style="margin:0;">MANAGE CREATIONS (SHOWN ON PAGE 1)</span>
+              <p style="font-size:0.86rem; color:var(--text-muted);">Add new creations, remove existing ones, edit bottle images, edition stickers, olfactory notes, and custom size prices.</p>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" id="addNewSkuBtn" class="btn btn--ghost">+ ADD NEW VESSEL</button>
+              <button type="button" id="addNewCreationBtn" class="btn btn--ghost">+ ADD NEW CREATION</button>
               <button type="button" id="saveAllMasterBtn" class="btn btn--gold">PUBLISH ALL CHANGES LIVE</button>
             </div>
           </div>
 
-          <div id="adminCatalogEditor" class="admin-catalog-grid"></div>
+          <div id="adminCreationsEditor" class="admin-catalog-grid"></div>
         </div>
 
-        <!-- TAB 03: 4 FLAVOURS & STICKERS (ADD / EDIT / DELETE) -->
-        <div id="adminTabFlavours" hidden>
+        <!-- TAB 03: SIZES & GLOBAL PRICE MATRIX (10 ML, 30 ML, 250 ML, 1 LITRE — ADD / EDIT / DELETE) -->
+        <div id="adminTabSizes" hidden>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
             <div>
-              <span class="gold-kicker" style="margin:0;">MANAGE OLFACTORY FLAVOURS &amp; JEWEL LABELS</span>
-              <p style="font-size:0.86rem; color:var(--text-muted);">Edit or add flavours, jewel background colors, top/heart/base notes, and dedicated label stickers.</p>
+              <span class="gold-kicker" style="margin:0;">MANAGE VESSEL SIZES &amp; BASE PRICING (SHOWN ON PAGE 2)</span>
+              <p style="font-size:0.86rem; color:var(--text-muted);">Add new sizes (e.g., 50 ML, 500 ML), delete sizes, or edit prices, pass counts, and badges across all creations.</p>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" id="addNewFlavourBtn" class="btn btn--ghost">+ ADD FLAVOUR</button>
+              <button type="button" id="addNewSizeBtn" class="btn btn--ghost">+ ADD NEW SIZE</button>
               <button type="button" class="btn btn--gold" data-trigger-master-save>PUBLISH ALL CHANGES LIVE</button>
             </div>
           </div>
 
-          <div id="adminFlavoursEditor" class="admin-catalog-grid"></div>
+          <div id="adminSizesEditor" class="admin-catalog-grid"></div>
         </div>
 
-        <!-- TAB 04: SEGMENTS, SCARCITY & GITHUB REPO IMAGE MAPPER -->
+        <!-- TAB 04: SEGMENTS, SCARCITY & GITHUB MEDIA MAPPER -->
         <div id="adminTabSegments" hidden>
           <div class="catalog-edit-card" style="margin-bottom:24px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
               <div>
                 <span class="gold-kicker" style="margin:0;">UPLOADED GITHUB REPO MEDIA BROWSER</span>
                 <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
-                  Click the dropdown below any uploaded image in your GitHub repository to assign it to a Vessel, Flavour Sticker, Logo, Hero, or UPI QR.
+                  Click the dropdown below any uploaded image in your GitHub repository to assign it to a Creation Bottle, Edition Sticker, Hero, Logo, or UPI QR.
                 </p>
               </div>
               <button type="button" id="scanGithubAssetsBtn" class="btn btn--ghost">↻ SCAN GITHUB IMAGES</button>
