@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NOTICE | Textile &amp; Wardrobe Spray (HSN 3307)</title>
-  <meta name="description" content="NOTICE Textile & Wardrobe Spray (HSN 3307). 0% Water, Clear Perfume-Grade Solvent Liquid Dry-Cleaning and 72-Hour Fiber Bond in 10ml, 30ml, 250ml & 1 Litre vessels." />
+  <meta name="description" content="NOTICE Textile & Wardrobe Spray (HSN 3307). 0% Water, Clear Perfume-Grade Solvent Liquid Dry-Cleaning and 72-Hour Fiber Bond." />
   <meta name="theme-color" content="#070709" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +15,7 @@
 </head>
 <body data-page="storefront">
 
-  <!-- MAISON VEIL PRELOADER (1.6s GOLD FOIL REVEAL + INSTANT SKIP) -->
+  <!-- MAISON VEIL PRELOADER (1.5s GOLD FOIL REVEAL + INSTANT SKIP) -->
   <div id="maisonVeil" class="maison-veil" aria-hidden="true">
     <button type="button" class="maison-veil__skip" onclick="window.__closeVeil && window.__closeVeil()">SKIP INTRO →</button>
     <div class="maison-veil__frame">
@@ -37,11 +37,11 @@
         veil.classList.add("is-hidden");
         setTimeout(function () { if (veil.parentNode) veil.remove(); }, 500);
       };
-      setTimeout(window.__closeVeil, 1650);
+      setTimeout(window.__closeVeil, 1550);
     })();
   </script>
 
-  <!-- STICKY HEADER WITH ALL 3 INTERFACES -->
+  <!-- STICKY HEADER (CLEAN CUSTOMER NAVIGATION — NO PUBLIC ADMIN BUTTON) -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-mark">
@@ -50,17 +50,17 @@
         <span class="brand-mark__tag">HSN 3307</span>
       </a>
 
-      <nav class="portal-nav" aria-label="Portal Switcher">
-        <a href="index.html" class="portal-pill is-active">01. STOREFRONT</a>
-        <a href="track.html" class="portal-pill">02. TRACK ORDER</a>
-        <a href="admin.html" class="portal-pill">03. ADMIN PORTAL</a>
+      <nav class="portal-nav" aria-label="Primary Navigation">
+        <a href="#creations" class="portal-pill is-active">01. CREATIONS</a>
+        <a href="#mood-calibrator" class="portal-pill">02. MOOD METER</a>
+        <a href="track.html" class="portal-pill">03. TRACK ORDER</a>
         <button type="button" id="openBagBtn" class="bag-btn">BAG (<span id="headerBagCount">0</span>)</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- HERO FOLD WITH INTERACTIVE GOLD MICRO-MIST CANVAS -->
+    <!-- HERO FOLD -->
     <section class="hero">
       <canvas id="heroMistCanvas" aria-hidden="true"></canvas>
 
@@ -78,8 +78,8 @@
           </p>
 
           <div class="hero__actions">
-            <a href="#collection" class="btn btn--gold">EXPLORE 10ML – 1L VESSELS</a>
-            <a href="#olfactory-atelier" class="btn btn--ghost">4 SIGNATURE FLAVOURS</a>
+            <a href="#creations" class="btn btn--gold">EXPLORE THE 4 CREATIONS</a>
+            <a href="#mood-calibrator" class="btn btn--ghost">CALIBRATE MOOD &amp; DATE METER</a>
           </div>
 
           <div class="notice-strip" role="alert">
@@ -95,6 +95,11 @@
             alt="NOTICE Textile & Wardrobe Spray Vessel"
             class="hero__img"
           />
+          <div class="hero-floating-specs">
+            <span>0% WATER</span>
+            <span>60s FLASH-DRY</span>
+            <span>72HR FIBER BOND</span>
+          </div>
         </div>
       </div>
     </section>
@@ -104,146 +109,130 @@
       <div class="marquee-track" id="editorialMarquee"></div>
     </div>
 
-    <!-- SECTION 1: INTERACTIVE 4-FLAVOUR OLFACTORY ATELIER -->
-    <section class="section" id="olfactory-atelier">
+    <!-- SECTION 1: THE 4 SIGNATURE CREATIONS (CLICK ANY CREATION -> OPENS PAGE 2 WITH ALL SIZES) -->
+    <section class="section" id="creations">
       <div class="container">
         <div class="section-head reveal-up">
           <div>
-            <span class="gold-kicker">4 DISTINCT OLFACTORY COMPOSITIONS</span>
-            <h2 class="section-title">The Flavour Architecture</h2>
+            <span class="gold-kicker">STEP 01 // SELECT YOUR COMPOSITION</span>
+            <h2 class="section-title">The Four Creations</h2>
           </div>
           <p class="section-desc">
-            Select any of our four signature compositions below to inspect its jewel-toned bottle label, olfactory pyramid, and recommended dark textile pairing.
+            Choose your signature olfactory composition below to enter its dedicated atelier page and select from <strong>10 ML</strong>, <strong>30 ML</strong>, <strong>250 ML</strong>, or <strong>1 LITRE</strong> vessels.
           </p>
         </div>
 
-        <div class="flavour-atelier reveal-up">
-          <div class="flavour-tabs" id="flavourTabsList"></div>
+        <div id="creationsGrid" class="creations-grid"></div>
+      </div>
+    </section>
 
-          <div class="label-preview-stage" id="flavourPreviewStage">
-            <div class="label-preview-inner">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-                <div>
-                  <span class="gold-kicker" id="flvCodeLabel" style="margin-bottom:4px;">NO. 01</span>
-                  <h3 id="flvTitle" style="font-family:var(--font-serif); font-size:2.2rem; line-height:1.1;">Velours Noir</h3>
-                  <p style="font-family:var(--font-mono); font-size:0.7rem; color:var(--gold-foil); margin-top:4px;">
-                    TEXTILE &amp; WARDROBE SPRAY • CLEAR PERFUME-GRADE SOLVENT
-                  </p>
-                </div>
-                <img id="flvStickerImg" src="" alt="Flavour Label" class="notice-sticker-img" style="display:none;" />
+    <!-- SECTION 2: INTERACTIVE DATE, AFTER-PARTY & MOOD CALIBRATOR -->
+    <section class="section" id="mood-calibrator">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <span class="gold-kicker">INTERACTIVE OCCASION &amp; AURA CUSTOMIZER</span>
+            <h2 class="section-title">Date, Party &amp; Mood Meter</h2>
+          </div>
+          <p class="section-desc">
+            Dial in your evening intensity across the <strong>Date Meter</strong>, <strong>After-Party Meter</strong>, and <strong>Presence Meter</strong> to unlock your personalized NOTICE prescription.
+          </p>
+        </div>
+
+        <div class="calibrator-shell reveal-up">
+          <div>
+            <div class="meter-block">
+              <div class="meter-header">
+                <label for="dateMeterSlider">01 // THE DATE METER (INTIMACY &amp; WARMTH)</label>
+                <strong id="dateMeterVal">65% — CANDLELIGHT</strong>
               </div>
-
-              <div class="notes-grid">
-                <div>
-                  <span class="mono-label">TOP NOTES</span>
-                  <strong id="flvTopNotes" style="font-size:0.84rem;">—</strong>
-                </div>
-                <div>
-                  <span class="mono-label">HEART NOTES</span>
-                  <strong id="flvHeartNotes" style="font-size:0.84rem;">—</strong>
-                </div>
-                <div>
-                  <span class="mono-label">BASE FIBER BOND</span>
-                  <strong id="flvBaseNotes" style="font-size:0.84rem;">—</strong>
-                </div>
-              </div>
-
-              <div style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(244,239,230,0.16); font-size:0.86rem;">
-                <span class="mono-label">RECOMMENDED TEXTILE PAIRING</span>
-                <span id="flvIdealFor">—</span>
+              <input type="range" id="dateMeterSlider" class="range-slider" min="0" max="100" value="65" />
+              <div class="meter-scale-labels">
+                <span>COFFEE / DAY</span>
+                <span>CANDLELIGHT DINNER</span>
+                <span>MIDNIGHT TERRACE</span>
               </div>
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
-              <span style="font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.08em;">
-                AVAILABLE ACROSS 10ML, 30ML, 250ML &amp; 1 LITRE VESSELS
+            <div class="meter-block">
+              <div class="meter-header">
+                <label for="partyMeterSlider">02 // THE AFTER-PARTY METER (SMOKE &amp; CROWD SHIELD)</label>
+                <strong id="partyMeterVal">40% — LOUNGE</strong>
+              </div>
+              <input type="range" id="partyMeterSlider" class="range-slider" min="0" max="100" value="40" />
+              <div class="meter-scale-labels">
+                <span>PRIVATE SOIRÉE</span>
+                <span>COCKTAIL LOUNGE</span>
+                <span>LATE-NIGHT CLUB</span>
+              </div>
+            </div>
+
+            <div class="meter-block">
+              <div class="meter-header">
+                <label for="moodMeterSlider">03 // THE MOOD &amp; PRESENCE METER (AURA RADIUS)</label>
+                <strong id="moodMeterVal">55% — MAGNETIC</strong>
+              </div>
+              <input type="range" id="moodMeterSlider" class="range-slider" min="0" max="100" value="55" />
+              <div class="meter-scale-labels">
+                <span>QUIET LUXURY</span>
+                <span>MAGNETIC</span>
+                <span>COMMANDING</span>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <span class="mono-label">04 // SELECT YOUR GARMENT FABRIC</span>
+              <div class="fabric-selector-row" id="fabricChipsRow">
+                <button type="button" class="fabric-chip is-selected" data-fabric="Evening Velvet / Wool">Evening Velvet / Wool</button>
+                <button type="button" class="fabric-chip" data-fabric="Raw Silk / Zardozi">Raw Silk / Zardozi</button>
+                <button type="button" class="fabric-chip" data-fabric="Structured Dark Linen">Structured Dark Linen</button>
+                <button type="button" class="fabric-chip" data-fabric="Heirloom Shawl / Couture">Heirloom Shawl / Couture</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Calibrated Output Stage -->
+          <div class="calibrator-output" id="calibratorOutputStage">
+            <div class="calibrator-canvas-box">
+              <canvas id="auraPulseCanvas"></canvas>
+              <span style="position:absolute; top:10px; left:12px; font-family:var(--font-mono); font-size:0.62rem; color:var(--gold-bright); letter-spacing:0.12em;">
+                LIVE FIBER DIFFUSION TELEMETRY
               </span>
-              <a href="#collection" class="btn btn--gold">SELECT VESSEL SIZE ↓</a>
+            </div>
+
+            <div class="prescription-box">
+              <span class="gold-kicker" style="margin-bottom:4px;" id="calMatchBadge">RECOMMENDED MATCH</span>
+              <h3 id="calCreationTitle" style="font-family:var(--font-serif); font-size:2rem; line-height:1.1;">Velours Noir</h3>
+              <p id="calRationale" style="font-size:0.88rem; color:var(--text-muted); margin-top:8px;">
+                Tailored for intimate evening settings on Evening Velvet / Wool.
+              </p>
+
+              <div class="prescription-metrics">
+                <div>
+                  <span class="mono-label">PUMPS</span>
+                  <strong id="calPumps" style="font-family:var(--font-mono); font-size:0.86rem;">4 PASSES</strong>
+                </div>
+                <div>
+                  <span class="mono-label">DISTANCE</span>
+                  <strong style="font-family:var(--font-mono); font-size:0.86rem;">35 CM</strong>
+                </div>
+                <div>
+                  <span class="mono-label">IDEAL SIZE</span>
+                  <strong id="calIdealSize" style="font-family:var(--font-mono); font-size:0.86rem; color:var(--gold-foil);">30 ML</strong>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <a id="calOpenCreationLink" href="product.html?id=velours-noir" class="btn btn--ghost">VIEW ALL SIZES →</a>
+              <button type="button" id="calQuickAddBtn" class="btn btn--gold">ADD RECOMMENDED</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: SEPARATE VESSEL COLLECTION (10ML | 30ML | 250ML | 1 LITRE) -->
-    <section class="section" id="collection">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <div>
-            <span class="gold-kicker">10ML • 30ML • 250ML • 1 LITRE</span>
-            <h2 class="section-title">The Vessel Collection</h2>
-          </div>
-          <p class="section-desc">
-            Each capacity is crafted with its own signature flavour, dedicated foil sticker, and calibrated micro-mist atomizer. You may also customize your flavour before adding to bag.
-          </p>
-        </div>
-
-        <div id="vesselGrid" class="vessel-grid"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: WARDROBE PRESERVATION ECONOMICS CALCULATOR -->
-    <section class="section" id="economics">
-      <div class="container">
-        <div class="section-head reveal-up">
-          <div>
-            <span class="gold-kicker">COUTURE PRESERVATION ECONOMICS</span>
-            <h2 class="section-title">Dry-Cleaning Burn vs. NOTICE</h2>
-          </div>
-          <p class="section-desc">
-            Calculate how much harsh chemical dry-cleaning costs your wardrobe each year compared to preserving garments with NOTICE's Clear Perfume-Grade Solvent.
-          </p>
-        </div>
-
-        <div class="economics-grid reveal-up">
-          <div style="display:flex; flex-direction:column; justify-content:center; gap:24px;">
-            <div>
-              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem;">
-                <label for="calcGarmentsSlider">GARMENTS DRY-CLEANED PER MONTH</label>
-                <strong id="calcGarmentsVal" style="color:var(--gold-foil);">8 GARMENTS</strong>
-              </div>
-              <input type="range" id="calcGarmentsSlider" class="range-slider" min="1" max="30" value="8" />
-            </div>
-
-            <div>
-              <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem;">
-                <label for="calcCostSlider">AVG COST PER GARMENT (₹)</label>
-                <strong id="calcCostVal" style="color:var(--gold-foil);">₹450</strong>
-              </div>
-              <input type="range" id="calcCostSlider" class="range-slider" min="200" max="2500" step="50" value="450" />
-            </div>
-
-            <p style="font-size:0.82rem; color:var(--text-muted);">
-              *Repeated hydrocarbon/perc dry-cleaning strips natural silk luster and oxidizes metallic zari. NOTICE refreshes garments in 60 seconds with 0% water.
-            </p>
-          </div>
-
-          <div style="background:var(--bg-obsidian); border:1px solid var(--gold-border); padding:28px; display:flex; flex-direction:column; gap:18px;">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
-              <div style="padding:16px; background:var(--bg-slate); border:1px solid var(--border-hairline);">
-                <span class="mono-label">ANNUAL DRY-CLEANING EXPENSE</span>
-                <strong id="calcAnnualBurn" style="font-family:var(--font-mono); font-size:1.5rem; color:#FF8A8C;">₹43,200</strong>
-              </div>
-              <div style="padding:16px; background:var(--bg-slate); border:1px solid var(--gold-border);">
-                <span class="mono-label">250ML MASTER DECANTER</span>
-                <strong id="calcDecanterCost" style="font-family:var(--font-mono); font-size:1.5rem; color:var(--gold-foil);">₹2,299</strong>
-              </div>
-            </div>
-
-            <div style="padding:16px; background:rgba(200,169,106,0.1); border:1px solid var(--gold-border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <span style="font-family:var(--font-mono); font-size:0.72rem;">ESTIMATED ANNUAL SAVINGS</span>
-              <strong id="calcNetSavings" style="font-family:var(--font-mono); font-size:1.25rem; color:var(--gold-bright);">₹40,901 / YR</strong>
-            </div>
-
-            <button type="button" id="claimDecanterBtn" class="btn btn--gold btn--full">
-              ADD 250ML MASTER DECANTER TO BAG
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: WARDROBE PROTOCOL (EDITABLE IN ADMIN) -->
+    <!-- SECTION 3: WARDROBE PROTOCOL -->
     <section class="section">
       <div class="container">
         <div class="section-head reveal-up">
@@ -257,7 +246,7 @@
       </div>
     </section>
 
-    <!-- SECTION 5: LABORATORY BATCH VERIFICATION -->
+    <!-- SECTION 4: LABORATORY BATCH VERIFICATION -->
     <section class="section" id="batch-verify">
       <div class="container">
         <div class="batch-box reveal-up">
@@ -276,7 +265,7 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER (WITH DISCREET PARTNER CONSOLE LINK AT THE VERY BOTTOM) -->
   <footer class="site-footer">
     <div class="container">
       <div class="notice-strip" role="alert">
@@ -293,10 +282,10 @@
         </div>
 
         <div class="footer-links">
-          <span class="mono-label">THREE INTERFACES</span>
-          <a href="index.html">01. Customer Storefront</a>
-          <a href="track.html">02. Live Order Tracker</a>
-          <a href="admin.html">03. Partner Admin Portal</a>
+          <span class="mono-label">NAVIGATION</span>
+          <a href="index.html#creations">The Four Creations</a>
+          <a href="index.html#mood-calibrator">Date, Party &amp; Mood Meter</a>
+          <a href="track.html">Live Order Tracker</a>
         </div>
 
         <div class="footer-links">
@@ -305,55 +294,44 @@
           <span class="mono-label" style="margin-top:8px;">HSN 3307 // MADE IN INDIA</span>
         </div>
       </div>
+
+      <div class="footer-bottom-bar">
+        <span>© 2026 NOTICE TEXTILE LABS. ALL RIGHTS RESERVED.</span>
+        <a href="admin.html" class="staff-discreet-link" title="Authorized Partner Access">ATELIER STAFF // CONSOLE</a>
+      </div>
     </div>
   </footer>
 
-  <!-- PRODUCT DETAIL DRAWER -->
-  <div id="drawerBackdrop" class="backdrop" hidden></div>
+  <!-- FLOATING AI TEXTILE CONCIERGE -->
+  <button type="button" id="aiConciergeFab" class="ai-fab" aria-label="Open NOTICE AI Concierge">
+    <span>✦ ASK NOTICE CONCIERGE</span>
+  </button>
 
-  <aside id="pdpDrawer" class="drawer" aria-hidden="true">
-    <div class="drawer__header">
-      <span class="gold-kicker" style="margin:0;" id="pdpSkuCode">V-250 // HSN 3307</span>
-      <button type="button" class="drawer__close" data-close-drawer>CLOSE ×</button>
+  <div id="aiConciergePanel" class="ai-chat-panel" hidden>
+    <div class="ai-chat__head">
+      <span class="gold-kicker" style="margin:0; font-size:0.66rem;">✦ NOTICE AI TEXTILE CONCIERGE</span>
+      <button type="button" id="closeAiChatBtn" class="btn-mini">CLOSE ×</button>
     </div>
-
-    <div class="drawer__body">
-      <div class="pdp-visual" id="pdpVisualWrap"></div>
-
-      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
-        <h2 id="pdpTitle" style="font-family:var(--font-serif); font-size:1.8rem;"></h2>
-        <div id="pdpPrice" style="font-family:var(--font-mono); font-size:1.3rem; font-weight:700; color:var(--gold-foil);"></div>
-      </div>
-      <p id="pdpVolume" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted); margin:4px 0 14px;"></p>
-      <p id="pdpSummary" style="font-size:0.92rem; color:var(--text-muted); margin-bottom:16px;"></p>
-
-      <div class="form-row">
-        <label class="field-label" for="pdpFlavourSelect">SELECT OLFACTORY FLAVOUR</label>
-        <select id="pdpFlavourSelect" class="text-input"></select>
-      </div>
-
-      <div style="padding-top:14px; border-top:1px solid var(--border-hairline); margin-bottom:14px;">
-        <span class="mono-label">SOLVENT &amp; FIBER SPECIFICATION</span>
-        <p style="font-size:0.88rem;">0% Water • Clear Perfume-Grade Solvent Matrix • 60-Second Flash-Dry</p>
-      </div>
-
-      <div style="padding-top:14px; border-top:1px solid var(--border-hairline);">
-        <span class="mono-label">VERIFIED DARK TEXTILE COMPATIBILITY</span>
-        <div id="pdpCompatibility" class="compat-tags"></div>
-      </div>
-
-      <div class="notice-strip notice-strip--compact">
-        <img data-notice-sticker src="./assets/notice-sticker.png" alt="NOTICE Sticker" class="notice-sticker-img" style="display:none;" />
-        <span data-notice-text>INDUSTRIAL TEXTILE STRENGTH. FOR TEXTILES ONLY — KEEP OFF SKIN.</span>
+    <div id="aiChatMessages" class="ai-chat__messages">
+      <div class="ai-msg">
+        Welcome to <strong>NOTICE</strong>. Tell me your occasion (Date Night, After-Party, Wedding, Office) or garment fabric, and I will match your ideal creation and vessel size.
       </div>
     </div>
-
-    <div class="drawer__footer">
-      <button type="button" id="pdpAddToBagBtn" class="btn btn--gold btn--full">ADD TO BAG</button>
+    <div class="ai-presets">
+      <button type="button" class="ai-preset-chip" data-ai-q="Best choice for a Date Night?">Date Night</button>
+      <button type="button" class="ai-preset-chip" data-ai-q="After-party smoke and food odor?">After-Party</button>
+      <button type="button" class="ai-preset-chip" data-ai-q="Safe for wedding silk and zari?">Wedding Zari</button>
+      <button type="button" class="ai-preset-chip" data-ai-q="Compare 10ml, 30ml, 250ml and 1 Litre">Compare Sizes</button>
     </div>
-  </aside>
+    <form id="aiChatForm" class="ai-chat__form">
+      <input type="text" id="aiChatInput" placeholder="Ask about occasion, fabric, or size..." required />
+      <button type="submit">ASK</button>
+    </form>
+  </div>
 
   <!-- SLIDE-OUT BAG & 1-PAGE CHECKOUT DRAWER -->
+  <div id="drawerBackdrop" class="backdrop" hidden></div>
+
   <aside id="bagDrawer" class="drawer" aria-hidden="true">
     <div class="drawer__header">
       <span class="gold-kicker" style="margin:0;">DISPATCH BAG &amp; CHECKOUT</span>
