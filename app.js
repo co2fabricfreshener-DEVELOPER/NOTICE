@@ -1,6 +1,6 @@
 /**
- * NOTICE — LUXURY STOREFRONT, TRACKER & FULL-CONTROL ADMIN ENGINE
- * Zero external dependencies | Pure Vanilla JS
+ * NOTICE — MULTI-PAGE LUXURY STOREFRONT, MOOD CALIBRATOR, AI CONCIERGE & ADMIN ENGINE
+ * Pure Vanilla JS | Zero Dependencies
  */
 
 (function () {
@@ -11,10 +11,17 @@
   const STATE = {
     brand: { ...CFG.BRAND },
     ops: { ...CFG.OPERATIONS },
-    flavours: [...CFG.DEFAULT_FLAVOURS],
-    catalog: [...CFG.DEFAULT_CATALOG],
+    sizes: [...CFG.DEFAULT_SIZES],
+    creations: [...CFG.DEFAULT_CREATIONS],
     batches: { ...CFG.DEFAULT_BATCHES },
-    activeFlavourIdx: 0,
+    calibrator: {
+      date: 65,
+      party: 40,
+      mood: 55,
+      fabric: "Evening Velvet / Wool",
+      matchedCreationId: "velours-noir",
+      matchedSizeId: "SIZE-30ML"
+    },
     repoImages: [],
     bag: loadBag(),
     operator: {
@@ -40,6 +47,14 @@
   function isBackendLive() {
     const url = STATE.ops.APPS_SCRIPT_URL;
     return url && !url.includes("YOUR_DEPLOYMENT_ID");
+  }
+
+  function getCreationSizePrice(creation, sizeObj) {
+    if (creation && creation.sizeOverrides && creation.sizeOverrides[sizeObj.id] != null) {
+      const overrideVal = Number(creation.sizeOverrides[sizeObj.id]);
+      if (!Number.isNaN(overrideVal) && overrideVal > 0) return overrideVal;
+    }
+    return Number(sizeObj.price);
   }
 
   /* Studio-Rendered Luxury Flacon SVG (Fallback if photo not yet assigned) */
@@ -136,14 +151,13 @@
         STATE.brand.HERO_IMAGE = heroMatch;
       }
 
-      // Auto-assign uploaded bottle photos across 10ml, 30ml, 250ml, 1L if defaults are missing
       const bottleImages = imageFiles.filter(
         (p) => p !== stickerMatch && p !== logoMatch && !p.toLowerCase().includes("qr")
       );
       if (bottleImages.length > 0) {
-        STATE.catalog.forEach((sku, i) => {
-          if (sku.image.startsWith("./assets/sku-") && bottleImages[i]) {
-            sku.image = bottleImages[i];
+        STATE.creations.forEach((cr, i) => {
+          if (cr.image.startsWith("./assets/sku-") && bottleImages[i]) {
+            cr.image = bottleImages[i];
           }
         });
       }
@@ -171,7 +185,6 @@
     const batchBanner = document.getElementById("heroBatchBanner");
     if (batchBanner) batchBanner.textContent = STATE.brand.BATCH_BANNER;
 
-    // Marquee
     const marquee = document.getElementById("editorialMarquee");
     if (marquee) {
       const items = STATE.brand.MARQUEE_ITEMS || CFG.BRAND.MARQUEE_ITEMS;
@@ -179,7 +192,6 @@
       marquee.innerHTML = repeated.map((t) => `<span>✦ ${esc(t)}</span>`).join("");
     }
 
-    // Protocol Rules
     const protoGrid = document.getElementById("protocolGrid");
     if (protoGrid) {
       const rules = STATE.brand.PROTOCOL_RULES || CFG.BRAND.PROTOCOL_RULES;
@@ -212,7 +224,10 @@
     if (heroImg) {
       loadSmartImage(heroImg, STATE.brand.HERO_IMAGE, () => {
         const stage = document.getElementById("heroVesselStage");
-        if (stage) stage.innerHTML = createLuxuryFlaconHTML("NOTICE // CLEAR PERFUME-GRADE SOLVENT", "#152645");
+        if (stage) {
+          heroImg.remove();
+          stage.insertAdjacentHTML("afterbegin", createLuxuryFlaconHTML("NOTICE // CLEAR PERFUME-GRADE SOLVENT", "#152645"));
+        }
       });
     }
 
@@ -243,24 +258,27 @@
           }
           applyBrandAndSegments();
         }
-        if (Array.isArray(data.flavours) && data.flavours.length > 0) {
-          STATE.flavours = data.flavours;
-          renderFlavourAtelier();
+        if (Array.isArray(data.sizes) && data.sizes.length > 0) {
+          STATE.sizes = data.sizes.filter((s) => s.active !== false);
         }
-        if (Array.isArray(data.catalog) && data.catalog.length > 0) {
-          STATE.catalog = data.catalog.filter((item) => item.active !== false);
-          renderVesselGrid();
-          updateEconomicsCalculator();
+        if (Array.isArray(data.creations) && data.creations.length > 0) {
+          STATE.creations = data.creations.filter((c) => c.active !== false);
         }
         if (data.batches) {
           STATE.batches = { ...STATE.batches, ...data.batches };
+        }
+        if (document.body.dataset.page === "storefront") {
+          renderCreationsGrid();
+          updateMoodCalibrator();
+        } else if (document.body.dataset.page === "product") {
+          renderProductPage();
         }
       }
     } catch {}
   }
 
   /* ========================================================================
-     INTERACTIVE GOLD MICRO-MIST & SILK SHADER CANVAS (HERO BACKGROUND)
+     VOLUMETRIC LIGHT RAYS & GOLD MICRO-MIST CANVAS (HERO BACKGROUND)
      ======================================================================== */
   function initHeroMistCanvas() {
     const canvas = document.getElementById("heroMistCanvas");
@@ -275,13 +293,13 @@
       mouseY = e.clientY - rect.top;
     });
 
-    const motes = Array.from({ length: 70 }, () => ({
+    const motes = Array.from({ length: 85 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: 0.8 + Math.random() * 2.2,
+      r: 0.8 + Math.random() * 2.4,
       vx: (Math.random() - 0.5) * 0.0005,
       vy: -0.0002 - Math.random() * 0.0006,
-      alpha: 0.15 + Math.random() * 0.55
+      alpha: 0.18 + Math.random() * 0.55
     }));
 
     function resize() {
@@ -302,20 +320,33 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle golden silk wave contours
-      ctx.strokeStyle = "rgba(200, 169, 106, 0.07)";
+      // Volumetric atelier light beams
+      const grad = ctx.createLinearGradient(w * 0.65, 0, w * 0.35, h);
+      grad.addColorStop(0, "rgba(200, 169, 106, 0.09)");
+      grad.addColorStop(1, "rgba(200, 169, 106, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.55, 0);
+      ctx.lineTo(w * 0.95, 0);
+      ctx.lineTo(w * 0.65, h);
+      ctx.lineTo(w * 0.25, h);
+      ctx.closePath();
+      ctx.fill();
+
+      // Golden silk wave threads
+      ctx.strokeStyle = "rgba(200, 169, 106, 0.08)";
       ctx.lineWidth = 1;
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < 6; i++) {
         ctx.beginPath();
-        for (let x = 0; x <= w; x += 40) {
-          const y = h * (0.25 + i * 0.14) + Math.sin(x * 0.003 + t + i) * 28;
+        for (let x = 0; x <= w; x += 36) {
+          const y = h * (0.2 + i * 0.13) + Math.sin(x * 0.003 + t + i) * 32;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
       }
 
-      // Floating gold atomized mist motes
+      // Floating atomized gold mist particles
       motes.forEach((m) => {
         m.x += m.vx;
         m.y += m.vy;
@@ -329,14 +360,14 @@
         const dx = px - mouseX;
         const dy = py - mouseY;
         const dist = Math.hypot(dx, dy);
-        if (dist < 140 && dist > 0) {
-          px += (dx / dist) * (140 - dist) * 0.18;
-          py += (dy / dist) * (140 - dist) * 0.18;
+        if (dist < 150 && dist > 0) {
+          px += (dx / dist) * (150 - dist) * 0.2;
+          py += (dy / dist) * (150 - dist) * 0.2;
         }
 
         ctx.beginPath();
         ctx.arc(px, py, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226, 199, 139, ${m.alpha})`;
+        ctx.fillStyle = `rgba(228, 202, 142, ${m.alpha})`;
         ctx.fill();
       });
 
@@ -347,206 +378,359 @@
   }
 
   /* ========================================================================
-     INTERACTIVE 4-FLAVOUR OLFACTORY ATELIER
+     PAGE 1: THE 4 CREATIONS GRID (CLICKS THROUGH TO product.html?id=...)
      ======================================================================== */
-  function renderFlavourAtelier() {
-    const tabsList = document.getElementById("flavourTabsList");
-    if (!tabsList || STATE.flavours.length === 0) return;
-
-    if (STATE.activeFlavourIdx >= STATE.flavours.length) STATE.activeFlavourIdx = 0;
-
-    tabsList.innerHTML = STATE.flavours
-      .map(
-        (flv, idx) => `
-      <button type="button" class="flavour-tab-btn ${idx === STATE.activeFlavourIdx ? "is-active" : ""}" data-flavour-idx="${idx}">
-        <div>
-          <span class="mono-label" style="margin-bottom:2px; color:var(--gold-foil);">${esc(flv.code)}</span>
-          <strong style="font-family:var(--font-serif); font-size:1.45rem;">${esc(flv.name)}</strong>
-        </div>
-        <span class="flavour-swatch" style="background-color:${esc(flv.jewelHex)};"></span>
-      </button>
-    `
-      )
-      .join("");
-
-    tabsList.querySelectorAll("[data-flavour-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        STATE.activeFlavourIdx = parseInt(btn.dataset.flavourIdx, 10);
-        renderFlavourAtelier();
-      });
-    });
-
-    const active = STATE.flavours[STATE.activeFlavourIdx];
-    const stage = document.getElementById("flavourPreviewStage");
-    stage.style.setProperty("--active-jewel", active.jewelHex || "#152645");
-
-    document.getElementById("flvCodeLabel").textContent = `${active.code} // SIGNATURE EDITION`;
-    document.getElementById("flvTitle").textContent = active.name;
-    document.getElementById("flvTopNotes").textContent = active.topNotes;
-    document.getElementById("flvHeartNotes").textContent = active.heartNotes;
-    document.getElementById("flvBaseNotes").textContent = active.baseNotes;
-    document.getElementById("flvIdealFor").textContent = active.idealFor;
-
-    const stickerEl = document.getElementById("flvStickerImg");
-    if (stickerEl) {
-      loadSmartImage(stickerEl, active.stickerImage, () => {
-        stickerEl.style.display = "none";
-      });
-    }
-  }
-
-  /* ========================================================================
-     SEPARATE VESSEL COLLECTION (10ML | 30ML | 250ML | 1 LITRE)
-     ======================================================================== */
-  function renderVesselGrid() {
-    const grid = document.getElementById("vesselGrid");
+  function renderCreationsGrid() {
+    const grid = document.getElementById("creationsGrid");
     if (!grid) return;
 
-    grid.innerHTML = STATE.catalog
-      .map((sku) => {
-        const flavourObj = STATE.flavours.find((f) => f.name.toLowerCase() === String(sku.flavour || "").toLowerCase());
-        const jewelHex = flavourObj ? flavourObj.jewelHex : "#152645";
+    const activeSizes = STATE.sizes.filter((s) => s.active !== false);
+
+    grid.innerHTML = STATE.creations
+      .map((cr) => {
+        const prices = activeSizes.map((s) => getCreationSizePrice(cr, s));
+        const minPrice = prices.length ? Math.min(...prices) : 499;
+        const sizeLabelsHTML = activeSizes
+          .map((s) => `<span class="size-pill-mini">${esc(s.label)}</span>`)
+          .join("");
 
         return `
-        <article class="vessel-card reveal-up is-visible">
-          <div class="vessel-card__media" data-open-pdp="${esc(sku.id)}">
-            ${sku.badge ? `<span class="sku-badge">${esc(sku.badge)}</span>` : ""}
-            <img data-sku-img="${esc(sku.id)}" alt="${esc(sku.name)}" style="display:none;" />
-            <div class="sku-sticker-badge" title="Dedicated Vessel Sticker">
-              <img data-sku-sticker="${esc(sku.id)}" alt="${esc(sku.flavour)} Sticker" style="display:none;" />
+        <article class="creation-card reveal-up is-visible">
+          <a href="product.html?id=${encodeURIComponent(cr.id)}" class="creation-card__media" aria-label="Explore ${esc(cr.name)} sizes">
+            ${cr.badge ? `<span class="sku-badge">${esc(cr.badge)}</span>` : ""}
+            <img data-cr-img="${esc(cr.id)}" alt="${esc(cr.name)}" style="display:none;" />
+            <div class="sku-sticker-badge" title="${esc(cr.name)} Edition Sticker">
+              <img data-cr-sticker="${esc(cr.id)}" alt="${esc(cr.name)} Sticker" style="display:none;" />
             </div>
-          </div>
+          </a>
 
-          <div class="vessel-card__body">
+          <div class="creation-card__body">
             <div>
-              <div class="vessel-card__top">
-                <h3 class="vessel-card__title" data-open-pdp="${esc(sku.id)}">${esc(sku.name)}</h3>
-                <span class="vessel-card__price">${formatINR(sku.price)}</span>
+              <div class="creation-card__top">
+                <div>
+                  <span class="mono-label" style="color:var(--gold-foil); margin-bottom:2px;">${esc(cr.code)}</span>
+                  <h3 class="creation-card__title">
+                    <a href="product.html?id=${encodeURIComponent(cr.id)}">${esc(cr.name)}</a>
+                  </h3>
+                </div>
+                <span class="creation-card__price">FROM ${formatINR(minPrice)}</span>
               </div>
-              <p class="vessel-card__vol">${esc(sku.sizeLabel || "")} • ${esc(sku.volume)} • ${esc(sku.refreshes || "")}</p>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">${esc(cr.subtitle)}</p>
             </div>
 
-            <div class="vessel-card__profile" style="border-left-color:${esc(jewelHex)};">
-              <span class="mono-label">SIGNATURE FLAVOUR &amp; SOLVENT</span>
-              <strong>${esc(sku.flavour)}</strong> — ${esc(sku.profile)}
+            <div class="creation-card__notes" style="border-left-color:${esc(cr.jewelHex || "#C8A96A")};">
+              <span class="mono-label">IDEAL TEXTILE PAIRING</span>
+              ${esc(cr.idealFor)}
+            </div>
+
+            <div>
+              <span class="mono-label">AVAILABLE SIZES INSIDE</span>
+              <div class="size-pills-preview">${sizeLabelsHTML}</div>
             </div>
 
             <div class="vessel-card__warn">▲ ${esc(STATE.brand.NOTICE_TEXT)}</div>
 
-            <div class="vessel-card__actions">
-              <button type="button" class="btn btn--ghost" data-open-pdp="${esc(sku.id)}">DETAILS &amp; FLAVOUR</button>
-              <button type="button" class="btn btn--gold" data-add-sku="${esc(sku.id)}">ADD TO BAG</button>
-            </div>
+            <a href="product.html?id=${encodeURIComponent(cr.id)}" class="btn btn--gold btn--full" style="margin-top:auto;">
+              SELECT SIZE (${activeSizes.map((s) => s.label).join(" • ")}) →
+            </a>
           </div>
         </article>
       `;
       })
       .join("");
 
-    STATE.catalog.forEach((sku) => {
-      const flavourObj = STATE.flavours.find((f) => f.name.toLowerCase() === String(sku.flavour || "").toLowerCase());
-      const jewelHex = flavourObj ? flavourObj.jewelHex : "#152645";
-
-      const img = grid.querySelector(`[data-sku-img="${sku.id}"]`);
-      loadSmartImage(img, sku.image, () => {
+    STATE.creations.forEach((cr) => {
+      const img = grid.querySelector(`[data-cr-img="${cr.id}"]`);
+      loadSmartImage(img, cr.image, () => {
         const media = img.parentElement;
         img.remove();
-        media.insertAdjacentHTML("afterbegin", createLuxuryFlaconHTML(`${sku.sizeLabel || sku.skuCode} // ${sku.flavour}`, jewelHex));
+        media.insertAdjacentHTML("afterbegin", createLuxuryFlaconHTML(`NOTICE // ${cr.name}`, cr.jewelHex));
       });
 
-      const stickerImg = grid.querySelector(`[data-sku-sticker="${sku.id}"]`);
-      loadSmartImage(stickerImg, sku.stickerImage || STATE.brand.NOTICE_STICKER_IMAGE, () => {
-        if (stickerImg && stickerImg.parentElement) stickerImg.parentElement.style.display = "none";
+      const stk = grid.querySelector(`[data-cr-sticker="${cr.id}"]`);
+      loadSmartImage(stk, cr.stickerImage || STATE.brand.NOTICE_STICKER_IMAGE, () => {
+        if (stk && stk.parentElement) stk.parentElement.style.display = "none";
       });
     });
-  }
-
-  function openProductDrawer(skuId) {
-    const sku = STATE.catalog.find((s) => s.id === skuId);
-    if (!sku) return;
-
-    document.getElementById("pdpSkuCode").textContent = `${sku.sizeLabel || sku.skuCode} // HSN 3307`;
-    document.getElementById("pdpTitle").textContent = sku.name;
-    document.getElementById("pdpPrice").textContent = formatINR(sku.price);
-    document.getElementById("pdpVolume").textContent = `${sku.volume} • ${sku.refreshes || ""}`;
-    document.getElementById("pdpSummary").textContent = sku.summary || "";
-
-    const visualWrap = document.getElementById("pdpVisualWrap");
-    visualWrap.innerHTML = `
-      ${sku.badge ? `<span class="sku-badge">${esc(sku.badge)}</span>` : ""}
-      <img id="pdpMainImg" alt="${esc(sku.name)}" style="display:none;" />
-    `;
-    const pdpImg = document.getElementById("pdpMainImg");
-    loadSmartImage(pdpImg, sku.image, () => {
-      pdpImg.remove();
-      visualWrap.insertAdjacentHTML("beforeend", createLuxuryFlaconHTML(`${sku.sizeLabel || sku.skuCode} // ${sku.name}`, "#152645"));
-    });
-
-    const flavSelect = document.getElementById("pdpFlavourSelect");
-    flavSelect.innerHTML = STATE.flavours
-      .map((f) => `<option value="${esc(f.name)}" ${f.name === sku.flavour ? "selected" : ""}>${esc(f.code)} — ${esc(f.name)} (${esc(f.heartNotes)})</option>`)
-      .join("");
-
-    document.getElementById("pdpCompatibility").innerHTML = (sku.compatibility || [])
-      .map((c) => `<span class="compat-tag">${esc(c)}</span>`)
-      .join("");
-
-    applyBrandAndSegments();
-
-    const addBtn = document.getElementById("pdpAddToBagBtn");
-    addBtn.textContent = `ADD TO BAG — ${formatINR(sku.price)}`;
-    addBtn.onclick = () => {
-      addToBag(sku.id, flavSelect.value);
-      closeAllDrawers();
-      openBagDrawer();
-    };
-
-    showDrawer("pdpDrawer");
   }
 
   /* ========================================================================
-     WARDROBE ECONOMICS CALCULATOR
+     INTERACTIVE DATE, AFTER-PARTY & MOOD CALIBRATOR
      ======================================================================== */
-  function initEconomicsCalculator() {
-    const gSlider = document.getElementById("calcGarmentsSlider");
-    const cSlider = document.getElementById("calcCostSlider");
-    if (!gSlider || !cSlider) return;
+  function initMoodCalibrator() {
+    const dateSlider = document.getElementById("dateMeterSlider");
+    const partySlider = document.getElementById("partyMeterSlider");
+    const moodSlider = document.getElementById("moodMeterSlider");
+    if (!dateSlider || !partySlider || !moodSlider) return;
 
-    gSlider.addEventListener("input", updateEconomicsCalculator);
-    cSlider.addEventListener("input", updateEconomicsCalculator);
+    dateSlider.addEventListener("input", (e) => {
+      STATE.calibrator.date = parseInt(e.target.value, 10);
+      updateMoodCalibrator();
+    });
+    partySlider.addEventListener("input", (e) => {
+      STATE.calibrator.party = parseInt(e.target.value, 10);
+      updateMoodCalibrator();
+    });
+    moodSlider.addEventListener("input", (e) => {
+      STATE.calibrator.mood = parseInt(e.target.value, 10);
+      updateMoodCalibrator();
+    });
 
-    const claimBtn = document.getElementById("claimDecanterBtn");
-    if (claimBtn) {
-      claimBtn.addEventListener("click", () => {
-        const decanter = STATE.catalog.find((s) => s.id === "NTC-250ML") || STATE.catalog[0];
-        if (decanter) {
-          addToBag(decanter.id, decanter.flavour);
-          openBagDrawer();
-        }
+    document.querySelectorAll("#fabricChipsRow .fabric-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#fabricChipsRow .fabric-chip").forEach((c) => c.classList.remove("is-selected"));
+        chip.classList.add("is-selected");
+        STATE.calibrator.fabric = chip.dataset.fabric;
+        updateMoodCalibrator();
+      });
+    });
+
+    const quickAddBtn = document.getElementById("calQuickAddBtn");
+    if (quickAddBtn) {
+      quickAddBtn.addEventListener("click", () => {
+        addToBag(STATE.calibrator.matchedCreationId, STATE.calibrator.matchedSizeId);
+        openBagDrawer();
       });
     }
 
-    updateEconomicsCalculator();
+    initAuraPulseCanvas();
+    updateMoodCalibrator();
   }
 
-  function updateEconomicsCalculator() {
-    const gSlider = document.getElementById("calcGarmentsSlider");
-    const cSlider = document.getElementById("calcCostSlider");
-    if (!gSlider || !cSlider) return;
+  function updateMoodCalibrator() {
+    const { date, party, mood, fabric } = STATE.calibrator;
+    const dateValEl = document.getElementById("dateMeterVal");
+    if (!dateValEl) return;
 
-    const garments = parseInt(gSlider.value, 10);
-    const cost = parseInt(cSlider.value, 10);
-    const annualBurn = garments * cost * 12;
+    dateValEl.textContent = `${date}% — ${date < 35 ? "DAYTIME" : date < 75 ? "CANDLELIGHT" : "MIDNIGHT"}`;
+    document.getElementById("partyMeterVal").textContent = `${party}% — ${party < 35 ? "SOIRÉE" : party < 75 ? "LOUNGE" : "CLUB SHIELD"}`;
+    document.getElementById("moodMeterVal").textContent = `${mood}% — ${mood < 35 ? "QUIET" : mood < 75 ? "MAGNETIC" : "COMMANDING"}`;
 
-    const decanter = STATE.catalog.find((s) => s.id === "NTC-250ML") || STATE.catalog[0];
-    const decanterPrice = decanter ? decanter.price : 2299;
-    const netSavings = Math.max(0, annualBurn - decanterPrice);
+    // Match creation based on Date, Party, Mood & Fabric
+    let targetId = "velours-noir";
+    if (party >= 65) {
+      targetId = "ambre-rouge";
+    } else if (fabric.includes("Heirloom") || mood >= 78) {
+      targetId = "bois-fumee";
+    } else if (date >= 55) {
+      targetId = "velours-noir";
+    } else {
+      targetId = "soleil-dor";
+    }
 
-    document.getElementById("calcGarmentsVal").textContent = `${garments} GARMENT${garments > 1 ? "S" : ""}`;
-    document.getElementById("calcCostVal").textContent = formatINR(cost);
-    document.getElementById("calcAnnualBurn").textContent = formatINR(annualBurn);
-    document.getElementById("calcDecanterCost").textContent = formatINR(decanterPrice);
-    document.getElementById("calcNetSavings").textContent = `${formatINR(netSavings)} / YR`;
+    const matchedCreation = STATE.creations.find((c) => c.id === targetId) || STATE.creations[0];
+    if (!matchedCreation) return;
+
+    // Match ideal size based on intensity
+    let idealSizeId = "SIZE-30ML";
+    if (party >= 75 || mood >= 80) idealSizeId = "SIZE-250ML";
+    else if (date < 30 && party < 30) idealSizeId = "SIZE-10ML";
+    const matchedSize = STATE.sizes.find((s) => s.id === idealSizeId) || STATE.sizes[0];
+
+    STATE.calibrator.matchedCreationId = matchedCreation.id;
+    STATE.calibrator.matchedSizeId = matchedSize.id;
+
+    const stage = document.getElementById("calibratorOutputStage");
+    stage.style.backgroundColor = matchedCreation.jewelHex || "#152645";
+
+    document.getElementById("calMatchBadge").textContent = `${matchedCreation.code} // CALIBRATED MATCH`;
+    document.getElementById("calCreationTitle").textContent = matchedCreation.name;
+    document.getElementById("calRationale").textContent =
+      `Calibrated for ${fabric} at ${date}% Date / ${party}% After-Party intensity. Clear Perfume-Grade Solvent bonds to weave fibers within 60 seconds.`;
+
+    const pumps = Math.max(2, Math.round((mood + party) / 35) + 2);
+    document.getElementById("calPumps").textContent = `${pumps} PASSES`;
+    document.getElementById("calIdealSize").textContent = matchedSize.label;
+
+    document.getElementById("calOpenCreationLink").href = `product.html?id=${encodeURIComponent(matchedCreation.id)}`;
+    document.getElementById("calQuickAddBtn").textContent = `ADD ${matchedSize.label} (${formatINR(
+      getCreationSizePrice(matchedCreation, matchedSize)
+    )})`;
+  }
+
+  function initAuraPulseCanvas() {
+    const canvas = document.getElementById("auraPulseCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width * window.devicePixelRatio;
+      canvas.height = rect.height * window.devicePixelRatio;
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let phase = 0;
+    function draw() {
+      phase += 0.03;
+      const w = canvas.width / window.devicePixelRatio;
+      const h = canvas.height / window.devicePixelRatio;
+      const intensity = (STATE.calibrator.date + STATE.calibrator.party + STATE.calibrator.mood) / 300;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const rings = 4;
+
+      for (let i = 0; i < rings; i++) {
+        const radius = 24 + i * 24 + Math.sin(phase + i) * (6 + intensity * 14);
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.max(8, radius), 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(228, 202, 142, ${0.18 + intensity * 0.35 - i * 0.05})`;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  /* ========================================================================
+     FLOATING AI TEXTILE CONCIERGE
+     ======================================================================== */
+  function initAiConcierge() {
+    const fab = document.getElementById("aiConciergeFab");
+    const panel = document.getElementById("aiConciergePanel");
+    const closeBtn = document.getElementById("closeAiChatBtn");
+    const form = document.getElementById("aiChatForm");
+    const input = document.getElementById("aiChatInput");
+    const messagesBox = document.getElementById("aiChatMessages");
+    if (!fab || !panel) return;
+
+    fab.addEventListener("click", () => {
+      panel.hidden = !panel.hidden;
+    });
+    closeBtn.addEventListener("click", () => {
+      panel.hidden = true;
+    });
+
+    function appendMessage(html, isUser) {
+      const div = document.createElement("div");
+      div.className = "ai-msg" + (isUser ? " ai-msg--user" : "");
+      div.innerHTML = html;
+      messagesBox.appendChild(div);
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    function respondToQuery(rawQ) {
+      const q = rawQ.toLowerCase();
+      let reply = "";
+
+      if (q.includes("date")) {
+        reply = `For a <strong>Date Night</strong>, select <strong>Velours Noir</strong> (Midnight Cedar, Smoked Vetiver & Black Iris). Apply 3–4 passes at 35 cm onto your jacket or collar 15 minutes before leaving.<br/><a href="product.html?id=velours-noir" style="color:var(--gold-foil); text-decoration:underline; display:inline-block; margin-top:6px;">Open Velours Noir (10ml – 1L) →</a>`;
+      } else if (q.includes("party") || q.includes("smoke") || q.includes("club")) {
+        reply = `For <strong>After-Party & Smoke Neutralization</strong>, choose <strong>Ambre Rouge</strong> (Kashmiri Saffron & Warm Labdanum). Its Clear Perfume-Grade Solvent lifts lounge odors in 60 seconds with 0% water.<br/><a href="product.html?id=ambre-rouge" style="color:var(--gold-foil); text-decoration:underline; display:inline-block; margin-top:6px;">Open Ambre Rouge (10ml – 1L) →</a>`;
+      } else if (q.includes("wedding") || q.includes("zari") || q.includes("silk") || q.includes("sherwani")) {
+        reply = `All NOTICE creations contain <strong>0% Water</strong>, ensuring <strong>0% Zari Tarnish</strong> on gold embroidery and raw silk. <strong>Soleil d'Or</strong> or <strong>Bois Fumée</strong> are ideal for ceremonial wear.<br/><a href="product.html?id=soleil-dor" style="color:var(--gold-foil); text-decoration:underline; display:inline-block; margin-top:6px;">Open Soleil d'Or →</a>`;
+      } else if (q.includes("size") || q.includes("10ml") || q.includes("30ml") || q.includes("250ml") || q.includes("litre")) {
+        reply = `• <strong>10 ML (₹499):</strong> Pocket calibration flacon (45+ passes).<br/>• <strong>30 ML (₹899):</strong> Transit travel vessel (130+ passes).<br/>• <strong>250 ML (₹2,299):</strong> Master Closet Decanter (1,100+ passes).<br/>• <strong>1 LITRE (₹4,999):</strong> Atelier Reserve Refill + spout.`;
+      } else {
+        reply = `Every NOTICE vessel uses <strong>Clear Perfume-Grade Solvent (HSN 3307)</strong> with 0% water and a 72-Hour Fiber Bond. Try <strong>Velours Noir</strong> for evening wear or <strong>Soleil d'Or</strong> for daily tailoring.<br/><a href="product.html?id=velours-noir" style="color:var(--gold-foil); text-decoration:underline; display:inline-block; margin-top:6px;">Explore Sizes →</a>`;
+      }
+
+      appendMessage(reply, false);
+    }
+
+    document.querySelectorAll("[data-ai-q]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const q = chip.dataset.aiQ;
+        appendMessage(esc(q), true);
+        setTimeout(() => respondToQuery(q), 220);
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      appendMessage(esc(q), true);
+      input.value = "";
+      setTimeout(() => respondToQuery(q), 240);
+    });
+  }
+
+  /* ========================================================================
+     PAGE 2 (product.html) — DEDICATED CREATION & ALL SIZES MATRIX
+     ======================================================================== */
+  function renderProductPage() {
+    const switcher = document.getElementById("pdpCreationSwitcher");
+    if (!switcher) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = params.get("id");
+    const creation = STATE.creations.find((c) => c.id === requestedId) || STATE.creations[0];
+    if (!creation) return;
+
+    document.title = `NOTICE | ${creation.name} (10ml – 1 Litre)`;
+
+    switcher.innerHTML = STATE.creations
+      .map(
+        (c) => `
+      <a href="product.html?id=${encodeURIComponent(c.id)}" class="pdp-switch-pill ${c.id === creation.id ? "is-active" : ""}">
+        ${esc(c.code)} — ${esc(c.name)}
+      </a>
+    `
+      )
+      .join("");
+
+    document.getElementById("pdpEditionBadge").textContent = creation.code;
+    document.getElementById("pdpCodeKicker").textContent = `${creation.code} // CLEAR PERFUME-GRADE SOLVENT`;
+    document.getElementById("pdpCreationName").textContent = creation.name;
+    document.getElementById("pdpCreationSubtitle").textContent = creation.subtitle;
+    document.getElementById("pdpCreationSummary").textContent = creation.summary;
+    document.getElementById("pdpTopNotes").textContent = creation.topNotes;
+    document.getElementById("pdpHeartNotes").textContent = creation.heartNotes;
+    document.getElementById("pdpBaseNotes").textContent = creation.baseNotes;
+
+    const bottleImg = document.getElementById("pdpBottleImg");
+    const galleryStage = document.getElementById("pdpGalleryStage");
+    if (bottleImg) {
+      loadSmartImage(bottleImg, creation.image, () => {
+        bottleImg.remove();
+        galleryStage.insertAdjacentHTML("afterbegin", createLuxuryFlaconHTML(`NOTICE // ${creation.name}`, creation.jewelHex));
+      });
+    }
+
+    const stickerImg = document.getElementById("pdpStickerImg");
+    if (stickerImg) {
+      loadSmartImage(stickerImg, creation.stickerImage || STATE.brand.NOTICE_STICKER_IMAGE, () => {
+        if (stickerImg.parentElement) stickerImg.parentElement.style.display = "none";
+      });
+    }
+
+    // Render ALL SIZES (10 ML, 30 ML, 250 ML, 1 LITRE) inside this creation page
+    const activeSizes = STATE.sizes.filter((s) => s.active !== false);
+    const sizesGrid = document.getElementById("pdpSizesGrid");
+    sizesGrid.innerHTML = activeSizes
+      .map((sz) => {
+        const price = getCreationSizePrice(creation, sz);
+        return `
+        <div class="size-option-card">
+          <div>
+            <div class="size-option-card__top">
+              <span class="size-option-card__size">${esc(sz.label)}</span>
+              <span class="size-option-card__price">${formatINR(price)}</span>
+            </div>
+            <p style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); margin-top:4px;">${esc(sz.volumeText)}</p>
+            <p style="font-family:var(--font-mono); font-size:0.66rem; color:var(--gold-foil); margin-top:4px;">${esc(sz.refreshes)} • ${esc(
+          sz.badge || ""
+        )}</p>
+          </div>
+          <button type="button" class="btn btn--gold btn--full" data-add-creation="${esc(creation.id)}" data-add-size="${esc(sz.id)}">
+            ADD ${esc(sz.label)} TO BAG
+          </button>
+        </div>
+      `;
+      })
+      .join("");
+
+    document.getElementById("pdpCompatibility").innerHTML = (creation.compatibility || [])
+      .map((c) => `<span class="compat-tag">${esc(c)}</span>`)
+      .join("");
   }
 
   /* ========================================================================
@@ -569,15 +753,15 @@
     }
   }
 
-  function addToBag(skuId, chosenFlavour) {
-    const sku = STATE.catalog.find((s) => s.id === skuId);
-    if (!sku) return;
-    const flavour = chosenFlavour || sku.flavour || "Velours Noir";
-    const key = `${skuId}::${flavour}`;
+  function addToBag(creationId, sizeId) {
+    const cr = STATE.creations.find((c) => c.id === creationId) || STATE.creations[0];
+    const sz = STATE.sizes.find((s) => s.id === sizeId) || STATE.sizes[0];
+    if (!cr || !sz) return;
 
+    const key = `${cr.id}::${sz.id}`;
     const found = STATE.bag.find((i) => i.key === key);
     if (found) found.qty += 1;
-    else STATE.bag.push({ key, id: skuId, flavour, qty: 1 });
+    else STATE.bag.push({ key, creationId: cr.id, sizeId: sz.id, qty: 1 });
     saveBag();
     renderBag();
   }
@@ -595,18 +779,29 @@
     let subtotal = 0;
     const items = [];
     STATE.bag.forEach((entry) => {
-      const sku = STATE.catalog.find((s) => s.id === entry.id);
-      if (sku) {
-        subtotal += sku.price * entry.qty;
-        items.push({ ...sku, bagKey: entry.key, selectedFlavour: entry.flavour, qty: entry.qty });
+      const cr = STATE.creations.find((c) => c.id === entry.creationId);
+      const sz = STATE.sizes.find((s) => s.id === entry.sizeId);
+      if (cr && sz) {
+        const unitPrice = getCreationSizePrice(cr, sz);
+        subtotal += unitPrice * entry.qty;
+        items.push({
+          bagKey: entry.key,
+          creationName: cr.name,
+          sizeLabel: sz.label,
+          volumeText: sz.volumeText,
+          unitPrice,
+          qty: entry.qty
+        });
       }
     });
+
     const modeEl = document.querySelector('input[name="paymentMode"]:checked');
     const paymentMode = modeEl ? modeEl.value : "UPI_PREPAID";
     const discount =
       subtotal >= STATE.ops.MIN_ORDER_VALUE && paymentMode === "UPI_PREPAID"
         ? STATE.ops.UPI_PREPAID_DISCOUNT
         : 0;
+
     return {
       items,
       subtotal,
@@ -637,9 +832,9 @@
         (item) => `
       <div class="bag-item">
         <div>
-          <strong>${esc(item.name)} (${esc(item.sizeLabel || "")})</strong>
-          <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--gold-foil);">Flavour: ${esc(item.selectedFlavour)}</div>
-          <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">${formatINR(item.price)} each</div>
+          <strong>${esc(item.creationName)} — ${esc(item.sizeLabel)}</strong>
+          <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">${esc(item.volumeText)}</div>
+          <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--gold-foil);">${formatINR(item.unitPrice)} each</div>
         </div>
         <div class="qty-controls">
           <button type="button" class="qty-btn" data-qty-delta="-1" data-bag-key="${esc(item.bagKey)}">−</button>
@@ -748,7 +943,7 @@
       }
 
       const orderId = "NTC-" + Math.floor(1000 + Math.random() * 9000);
-      const itemsText = summary.items.map((i) => `${i.name} [${i.sizeLabel} • ${i.selectedFlavour}] x${i.qty}`).join(", ");
+      const itemsText = summary.items.map((i) => `${i.creationName} [${i.sizeLabel}] x${i.qty}`).join(", ");
       const orderPayload = {
         action: "createOrder",
         orderId,
@@ -841,7 +1036,7 @@
   }
 
   /* ========================================================================
-     INTERFACE 2: ORDER TRACKER (track.html)
+     ORDER TRACKING PORTAL (track.html)
      ======================================================================== */
   function initTrackingPage() {
     const form = document.getElementById("trackOrderForm");
@@ -916,7 +1111,7 @@
   }
 
   /* ========================================================================
-     INTERFACE 3: FULL-CONTROL PARTNER ADMIN CONSOLE (admin.html)
+     ENTERPRISE PARTNER ADMIN CONSOLE (admin.html)
      ======================================================================== */
   function initAdminPage() {
     const form = document.getElementById("operatorLoginForm");
@@ -943,8 +1138,8 @@
         btn.classList.add("is-active");
         const tab = btn.dataset.adminTab;
         document.getElementById("adminTabOrders").hidden = tab !== "orders";
-        document.getElementById("adminTabCatalog").hidden = tab !== "catalog";
-        document.getElementById("adminTabFlavours").hidden = tab !== "flavours";
+        document.getElementById("adminTabCreations").hidden = tab !== "creations";
+        document.getElementById("adminTabSizes").hidden = tab !== "sizes";
         document.getElementById("adminTabSegments").hidden = tab !== "segments";
       });
     });
@@ -959,48 +1154,47 @@
       showToast(`Scanned GitHub repo: found ${STATE.repoImages.length} image(s).`);
     });
 
-    // Add New Vessel SKU
-    document.getElementById("addNewSkuBtn").addEventListener("click", () => {
-      STATE.catalog.push({
-        id: "NTC-" + Date.now().toString().slice(-4),
-        skuCode: "V-" + (STATE.catalog.length + 1),
-        sizeLabel: "50 ML",
-        name: "New Custom Vessel",
-        volume: "50ml Matte Glass Vessel",
-        flavour: STATE.flavours[0] ? STATE.flavours[0].name : "Velours Noir",
-        price: 1199,
+    // Add New Creation
+    document.getElementById("addNewCreationBtn").addEventListener("click", () => {
+      const num = STATE.creations.length + 1;
+      STATE.creations.push({
+        id: "edition-" + Date.now().toString().slice(-4),
+        code: `EDITION NO. 0${num}`,
+        name: `New Creation No. 0${num}`,
+        subtitle: "Warm Woods, Resins & Mineral Amber",
+        jewelHex: "#1E293B",
         badge: "NEW RELEASE",
         active: true,
         image: "./assets/sku-30ml.webp",
         stickerImage: "./assets/notice-sticker.png",
-        refreshes: "220+ calibrated passes",
-        profile: "Clear Perfume-Grade Solvent Matrix",
-        compatibility: ["Dark Silk", "Bespoke Wool"],
-        summary: "Calibrated Clear Perfume-Grade Solvent Garment Care vessel."
-      });
-      renderAdminCatalog();
-      showToast("New vessel added. Edit its fields and click PUBLISH ALL CHANGES LIVE.");
-    });
-
-    // Add New Flavour
-    document.getElementById("addNewFlavourBtn").addEventListener("click", () => {
-      const num = STATE.flavours.length + 1;
-      STATE.flavours.push({
-        id: "flavour-" + num,
-        code: `NO. 0${num}`,
-        name: `Edition No. 0${num}`,
-        jewelHex: "#1E293B",
         topNotes: "Bergamot, Spiced Pepper",
         heartNotes: "Cedarwood, Vetiver",
-        baseNotes: "Amber Resin, Musk",
+        baseNotes: "Amber Resin, Dark Woods",
         idealFor: "Dark Couture & Structured Tailoring",
-        stickerImage: "./assets/notice-sticker.png"
+        compatibility: ["Dark Silk", "Bespoke Wool"],
+        summary: "Clear Perfume-Grade Solvent Garment Care creation.",
+        sizeOverrides: {}
       });
-      renderAdminFlavours();
-      showToast("New flavour added. Edit its notes & color, then click PUBLISH ALL CHANGES LIVE.");
+      renderAdminCreations();
+      showToast("New Creation added. Edit its details and click PUBLISH ALL CHANGES LIVE.");
     });
 
-    // Master Save Listeners
+    // Add New Size
+    document.getElementById("addNewSizeBtn").addEventListener("click", () => {
+      STATE.sizes.push({
+        id: "SIZE-" + Date.now().toString().slice(-4),
+        label: "50 ML",
+        volumeText: "50ml Matte Glass Vessel",
+        price: 1299,
+        refreshes: "220+ calibrated passes",
+        badge: "STUDIO SIZE",
+        active: true
+      });
+      renderAdminSizes();
+      renderAdminCreations();
+      showToast("New Size added. Click PUBLISH ALL CHANGES LIVE to update Page 2.");
+    });
+
     document.getElementById("saveAllMasterBtn").addEventListener("click", saveAllMasterChanges);
     document.querySelectorAll("[data-trigger-master-save]").forEach((b) => {
       b.addEventListener("click", saveAllMasterChanges);
@@ -1035,8 +1229,8 @@
         partnerName: "FOUNDER MASTER",
         role: "MASTER",
         orders: localOrders,
-        catalog: STATE.catalog,
-        flavours: STATE.flavours,
+        creations: STATE.creations,
+        sizes: STATE.sizes,
         brand: STATE.brand
       };
     }
@@ -1050,8 +1244,8 @@
     STATE.operator.partnerName = result.partnerName || "PARTNER";
     STATE.operator.role = result.role || "MASTER";
     STATE.operator.orders = result.orders || [];
-    if (Array.isArray(result.catalog) && result.catalog.length > 0) STATE.catalog = result.catalog;
-    if (Array.isArray(result.flavours) && result.flavours.length > 0) STATE.flavours = result.flavours;
+    if (Array.isArray(result.creations) && result.creations.length > 0) STATE.creations = result.creations;
+    if (Array.isArray(result.sizes) && result.sizes.length > 0) STATE.sizes = result.sizes;
     if (result.brand) {
       STATE.brand = { ...STATE.brand, ...result.brand };
       if (result.brand.UPI_ID) STATE.ops.UPI_ID = result.brand.UPI_ID;
@@ -1066,8 +1260,8 @@
     document.getElementById("operatorIdentityBadge").textContent = `VERIFIED // ${STATE.operator.partnerName} (${STATE.operator.role})`;
 
     renderAdminOrders();
-    renderAdminCatalog();
-    renderAdminFlavours();
+    renderAdminCreations();
+    renderAdminSizes();
     renderAdminSegments();
     renderGitHubMediaBrowser();
   }
@@ -1173,148 +1367,152 @@
     });
   }
 
-  function renderAdminCatalog() {
-    const editor = document.getElementById("adminCatalogEditor");
-    editor.innerHTML = STATE.catalog
+  function renderAdminCreations() {
+    const editor = document.getElementById("adminCreationsEditor");
+    editor.innerHTML = STATE.creations
+      .map((cr, idx) => {
+        const sizePriceInputs = STATE.sizes
+          .map((sz) => {
+            const currentP = getCreationSizePrice(cr, sz);
+            return `
+            <div>
+              <label class="field-label">${esc(sz.label)} PRICE (₹)</label>
+              <input type="number" class="text-input" data-cr-size-price="${esc(sz.id)}" value="${currentP}" />
+            </div>
+          `;
+          })
+          .join("");
+
+        return `
+        <div class="catalog-edit-card" data-cr-idx="${idx}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="gold-kicker" style="margin:0;">${esc(cr.code)} (${esc(cr.id)})</span>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <label style="font-family:var(--font-mono); font-size:0.7rem;">
+                <input type="checkbox" data-cr="active" ${cr.active !== false ? "checked" : ""} /> VISIBLE
+              </label>
+              <button type="button" class="btn btn--danger" style="padding:5px 10px; font-size:0.64rem;" data-delete-cr="${idx}">DELETE</button>
+            </div>
+          </div>
+
+          <div class="form-row form-row--split">
+            <div>
+              <label class="field-label">CREATION NAME</label>
+              <input type="text" class="text-input" data-cr="name" value="${esc(cr.name)}" />
+            </div>
+            <div>
+              <label class="field-label">JEWEL COLOR (HEX)</label>
+              <input type="color" class="text-input" style="height:44px; padding:4px;" data-cr="jewelHex" value="${esc(cr.jewelHex || "#152645")}" />
+            </div>
+          </div>
+
+          <div class="form-row form-row--split">
+            <div>
+              <label class="field-label">SUBTITLE / OLFACTORY NOTES</label>
+              <input type="text" class="text-input" data-cr="subtitle" value="${esc(cr.subtitle)}" />
+            </div>
+            <div>
+              <label class="field-label">BADGE TAG</label>
+              <input type="text" class="text-input" data-cr="badge" value="${esc(cr.badge || "")}" />
+            </div>
+          </div>
+
+          <div class="form-row form-row--split">
+            <div>
+              <label class="field-label">BOTTLE PHOTO PATH</label>
+              <input type="text" class="text-input" data-cr="image" value="${esc(cr.image)}" />
+            </div>
+            <div>
+              <label class="field-label">DEDICATED STICKER PATH</label>
+              <input type="text" class="text-input" data-cr="stickerImage" value="${esc(cr.stickerImage || "")}" />
+            </div>
+          </div>
+
+          <div class="form-row form-row--split">
+            <div>
+              <label class="field-label">IDEAL TEXTILE PAIRING</label>
+              <input type="text" class="text-input" data-cr="idealFor" value="${esc(cr.idealFor)}" />
+            </div>
+            <div>
+              <label class="field-label">SUMMARY DESCRIPTION</label>
+              <input type="text" class="text-input" data-cr="summary" value="${esc(cr.summary || "")}" />
+            </div>
+          </div>
+
+          <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-hairline);">
+            <span class="mono-label">CUSTOM SIZE PRICING FOR ${esc(cr.name.toUpperCase())}</span>
+            <div class="form-row--split" style="margin-top:8px;">
+              ${sizePriceInputs}
+            </div>
+          </div>
+        </div>
+      `;
+      })
+      .join("");
+
+    editor.querySelectorAll("[data-delete-cr]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.dataset.deleteCr, 10);
+        STATE.creations.splice(idx, 1);
+        renderAdminCreations();
+        showToast("Creation deleted. Click PUBLISH ALL CHANGES LIVE to save.");
+      });
+    });
+  }
+
+  function renderAdminSizes() {
+    const editor = document.getElementById("adminSizesEditor");
+    editor.innerHTML = STATE.sizes
       .map(
-        (sku, idx) => `
-      <div class="catalog-edit-card" data-sku-idx="${idx}">
+        (sz, idx) => `
+      <div class="catalog-edit-card" data-sz-idx="${idx}">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <span class="gold-kicker" style="margin:0;">${esc(sku.id)}</span>
+          <span class="gold-kicker" style="margin:0;">${esc(sz.id)}</span>
           <div style="display:flex; align-items:center; gap:10px;">
             <label style="font-family:var(--font-mono); font-size:0.7rem;">
-              <input type="checkbox" data-cat="active" ${sku.active !== false ? "checked" : ""} /> ACTIVE
+              <input type="checkbox" data-sz="active" ${sz.active !== false ? "checked" : ""} /> ACTIVE
             </label>
-            <button type="button" class="btn btn--danger" style="padding:5px 10px; font-size:0.64rem;" data-delete-sku="${idx}">DELETE</button>
+            <button type="button" class="btn btn--danger" style="padding:5px 10px; font-size:0.64rem;" data-delete-sz="${idx}">DELETE</button>
           </div>
         </div>
 
         <div class="form-row form-row--split">
-          <div>
-            <label class="field-label">VESSEL NAME</label>
-            <input type="text" class="text-input" data-cat="name" value="${esc(sku.name)}" />
-          </div>
           <div>
             <label class="field-label">SIZE LABEL (e.g., 10 ML / 30 ML / 250 ML / 1 LITRE)</label>
-            <input type="text" class="text-input" data-cat="sizeLabel" value="${esc(sku.sizeLabel || "")}" />
-          </div>
-        </div>
-
-        <div class="form-row form-row--split">
-          <div>
-            <label class="field-label">PRICE (₹)</label>
-            <input type="number" class="text-input" data-cat="price" value="${Number(sku.price)}" />
+            <input type="text" class="text-input" data-sz="label" value="${esc(sz.label)}" />
           </div>
           <div>
-            <label class="field-label">ASSIGNED FLAVOUR</label>
-            <select class="text-input" data-cat="flavour">
-              ${STATE.flavours
-                .map((f) => `<option value="${esc(f.name)}" ${f.name === sku.flavour ? "selected" : ""}>${esc(f.name)}</option>`)
-                .join("")}
-            </select>
+            <label class="field-label">DEFAULT PRICE (₹)</label>
+            <input type="number" class="text-input" data-sz="price" value="${Number(sz.price)}" />
           </div>
         </div>
 
         <div class="form-row form-row--split">
           <div>
             <label class="field-label">VOLUME DESCRIPTION</label>
-            <input type="text" class="text-input" data-cat="volume" value="${esc(sku.volume)}" />
+            <input type="text" class="text-input" data-sz="volumeText" value="${esc(sz.volumeText)}" />
           </div>
           <div>
-            <label class="field-label">BADGE TAG</label>
-            <input type="text" class="text-input" data-cat="badge" value="${esc(sku.badge || "")}" />
-          </div>
-        </div>
-
-        <div class="form-row form-row--split">
-          <div>
-            <label class="field-label">VESSEL IMAGE PATH</label>
-            <input type="text" class="text-input" data-cat="image" value="${esc(sku.image)}" />
-          </div>
-          <div>
-            <label class="field-label">DEDICATED STICKER IMAGE PATH</label>
-            <input type="text" class="text-input" data-cat="stickerImage" value="${esc(sku.stickerImage || "")}" />
+            <label class="field-label">PASSES / REFRESHES</label>
+            <input type="text" class="text-input" data-sz="refreshes" value="${esc(sz.refreshes)}" />
           </div>
         </div>
 
         <div class="form-row" style="margin-bottom:0;">
-          <label class="field-label">DESCRIPTION / SOLVENT SUMMARY</label>
-          <input type="text" class="text-input" data-cat="summary" value="${esc(sku.summary || "")}" />
+          <label class="field-label">BADGE TAG</label>
+          <input type="text" class="text-input" data-sz="badge" value="${esc(sz.badge || "")}" />
         </div>
       </div>
     `
       )
       .join("");
 
-    editor.querySelectorAll("[data-delete-sku]").forEach((btn) => {
+    editor.querySelectorAll("[data-delete-sz]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = parseInt(btn.dataset.deleteSku, 10);
-        STATE.catalog.splice(idx, 1);
-        renderAdminCatalog();
-        showToast("Vessel removed from list. Click PUBLISH ALL CHANGES LIVE to save.");
-      });
-    });
-  }
-
-  function renderAdminFlavours() {
-    const editor = document.getElementById("adminFlavoursEditor");
-    editor.innerHTML = STATE.flavours
-      .map(
-        (flv, idx) => `
-      <div class="catalog-edit-card" data-flv-idx="${idx}">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <span class="gold-kicker" style="margin:0;">${esc(flv.code)}</span>
-          <button type="button" class="btn btn--danger" style="padding:5px 10px; font-size:0.64rem;" data-delete-flv="${idx}">DELETE</button>
-        </div>
-
-        <div class="form-row form-row--split">
-          <div>
-            <label class="field-label">FLAVOUR NAME</label>
-            <input type="text" class="text-input" data-flv="name" value="${esc(flv.name)}" />
-          </div>
-          <div>
-            <label class="field-label">JEWEL LABEL COLOR (HEX)</label>
-            <input type="color" class="text-input" style="height:44px; padding:4px;" data-flv="jewelHex" value="${esc(flv.jewelHex || "#152645")}" />
-          </div>
-        </div>
-
-        <div class="form-row form-row--split">
-          <div>
-            <label class="field-label">TOP NOTES</label>
-            <input type="text" class="text-input" data-flv="topNotes" value="${esc(flv.topNotes)}" />
-          </div>
-          <div>
-            <label class="field-label">HEART NOTES</label>
-            <input type="text" class="text-input" data-flv="heartNotes" value="${esc(flv.heartNotes)}" />
-          </div>
-        </div>
-
-        <div class="form-row form-row--split">
-          <div>
-            <label class="field-label">BASE FIBER BOND</label>
-            <input type="text" class="text-input" data-flv="baseNotes" value="${esc(flv.baseNotes)}" />
-          </div>
-          <div>
-            <label class="field-label">STICKER IMAGE PATH</label>
-            <input type="text" class="text-input" data-flv="stickerImage" value="${esc(flv.stickerImage || "")}" />
-          </div>
-        </div>
-
-        <div class="form-row" style="margin-bottom:0;">
-          <label class="field-label">RECOMMENDED TEXTILE PAIRING</label>
-          <input type="text" class="text-input" data-flv="idealFor" value="${esc(flv.idealFor)}" />
-        </div>
-      </div>
-    `
-      )
-      .join("");
-
-    editor.querySelectorAll("[data-delete-flv]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = parseInt(btn.dataset.deleteFlv, 10);
-        STATE.flavours.splice(idx, 1);
-        renderAdminFlavours();
-        renderAdminCatalog();
+        const idx = parseInt(btn.dataset.deleteSz, 10);
+        STATE.sizes.splice(idx, 1);
+        renderAdminSizes();
+        renderAdminCreations();
       });
     });
   }
@@ -1338,7 +1536,7 @@
     if (!grid) return;
 
     if (STATE.repoImages.length === 0) {
-      grid.innerHTML = `<p style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">No images auto-detected yet, or click Scan GitHub Images on your live github.io URL.</p>`;
+      grid.innerHTML = `<p style="font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted);">Click Scan GitHub Images on your live github.io URL to browse every uploaded file.</p>`;
       return;
     }
 
@@ -1354,9 +1552,8 @@
           <option value="STICKER">GLOBAL NOTICE STICKER</option>
           <option value="LOGO">BRAND LOGO</option>
           <option value="UPI_QR">UPI QR CODE</option>
-          ${STATE.catalog.map((s, i) => `<option value="SKU_IMG_${i}">VESSEL PHOTO: ${esc(s.sizeLabel)} (${esc(s.name)})</option>`).join("")}
-          ${STATE.catalog.map((s, i) => `<option value="SKU_STK_${i}">VESSEL STICKER: ${esc(s.sizeLabel)}</option>`).join("")}
-          ${STATE.flavours.map((f, i) => `<option value="FLV_STK_${i}">FLAVOUR STICKER: ${esc(f.name)}</option>`).join("")}
+          ${STATE.creations.map((c, i) => `<option value="CR_IMG_${i}">CREATION BOTTLE: ${esc(c.name)}</option>`).join("")}
+          ${STATE.creations.map((c, i) => `<option value="CR_STK_${i}">CREATION STICKER: ${esc(c.name)}</option>`).join("")}
         </select>
       </div>
     `
@@ -1373,18 +1570,14 @@
         else if (target === "STICKER") document.getElementById("segStickerImg").value = path;
         else if (target === "LOGO") document.getElementById("segLogoImg").value = path;
         else if (target === "UPI_QR") document.getElementById("segUpiQrImg").value = path;
-        else if (target.startsWith("SKU_IMG_")) {
-          const i = parseInt(target.replace("SKU_IMG_", ""), 10);
-          const card = document.querySelector(`#adminCatalogEditor [data-sku-idx="${i}"]`);
-          if (card) card.querySelector('[data-cat="image"]').value = path;
-        } else if (target.startsWith("SKU_STK_")) {
-          const i = parseInt(target.replace("SKU_STK_", ""), 10);
-          const card = document.querySelector(`#adminCatalogEditor [data-sku-idx="${i}"]`);
-          if (card) card.querySelector('[data-cat="stickerImage"]').value = path;
-        } else if (target.startsWith("FLV_STK_")) {
-          const i = parseInt(target.replace("FLV_STK_", ""), 10);
-          const card = document.querySelector(`#adminFlavoursEditor [data-flv-idx="${i}"]`);
-          if (card) card.querySelector('[data-flv="stickerImage"]').value = path;
+        else if (target.startsWith("CR_IMG_")) {
+          const i = parseInt(target.replace("CR_IMG_", ""), 10);
+          const card = document.querySelector(`#adminCreationsEditor [data-cr-idx="${i}"]`);
+          if (card) card.querySelector('[data-cr="image"]').value = path;
+        } else if (target.startsWith("CR_STK_")) {
+          const i = parseInt(target.replace("CR_STK_", ""), 10);
+          const card = document.querySelector(`#adminCreationsEditor [data-cr-idx="${i}"]`);
+          if (card) card.querySelector('[data-cr="stickerImage"]').value = path;
         }
         showToast(`Mapped ${path} -> ${target}. Click PUBLISH ALL CHANGES LIVE to deploy.`);
       });
@@ -1392,47 +1585,49 @@
   }
 
   async function saveAllMasterChanges() {
-    // Collect Catalog
-    const updatedCatalog = [];
-    document.querySelectorAll("#adminCatalogEditor .catalog-edit-card").forEach((card, idx) => {
-      const base = STATE.catalog[idx];
-      const flavName = card.querySelector('[data-cat="flavour"]').value;
-      updatedCatalog.push({
+    // 1. Collect Sizes
+    const updatedSizes = [];
+    document.querySelectorAll("#adminSizesEditor .catalog-edit-card").forEach((card, idx) => {
+      const base = STATE.sizes[idx];
+      updatedSizes.push({
         ...base,
-        active: card.querySelector('[data-cat="active"]').checked,
-        name: card.querySelector('[data-cat="name"]').value.trim(),
-        sizeLabel: card.querySelector('[data-cat="sizeLabel"]').value.trim(),
-        price: Number(card.querySelector('[data-cat="price"]').value) || base.price,
-        flavour: flavName,
-        profile: `${flavName} — Clear Perfume-Grade Solvent Matrix`,
-        volume: card.querySelector('[data-cat="volume"]').value.trim(),
-        badge: card.querySelector('[data-cat="badge"]').value.trim(),
-        image: card.querySelector('[data-cat="image"]').value.trim(),
-        stickerImage: card.querySelector('[data-cat="stickerImage"]').value.trim(),
-        summary: card.querySelector('[data-cat="summary"]').value.trim()
+        active: card.querySelector('[data-sz="active"]').checked,
+        label: card.querySelector('[data-sz="label"]').value.trim(),
+        price: Number(card.querySelector('[data-sz="price"]').value) || base.price,
+        volumeText: card.querySelector('[data-sz="volumeText"]').value.trim(),
+        refreshes: card.querySelector('[data-sz="refreshes"]').value.trim(),
+        badge: card.querySelector('[data-sz="badge"]').value.trim()
       });
     });
-    STATE.catalog = updatedCatalog;
+    STATE.sizes = updatedSizes;
 
-    // Collect Flavours
-    const updatedFlavours = [];
-    document.querySelectorAll("#adminFlavoursEditor .catalog-edit-card").forEach((card, idx) => {
-      const base = STATE.flavours[idx];
-      updatedFlavours.push({
+    // 2. Collect Creations + Per-Size Price Overrides
+    const updatedCreations = [];
+    document.querySelectorAll("#adminCreationsEditor .catalog-edit-card").forEach((card, idx) => {
+      const base = STATE.creations[idx];
+      const overrides = {};
+      card.querySelectorAll("[data-cr-size-price]").forEach((inp) => {
+        overrides[inp.dataset.crSizePrice] = Number(inp.value);
+      });
+
+      updatedCreations.push({
         ...base,
-        code: `NO. 0${idx + 1}`,
-        name: card.querySelector('[data-flv="name"]').value.trim(),
-        jewelHex: card.querySelector('[data-flv="jewelHex"]').value,
-        topNotes: card.querySelector('[data-flv="topNotes"]').value.trim(),
-        heartNotes: card.querySelector('[data-flv="heartNotes"]').value.trim(),
-        baseNotes: card.querySelector('[data-flv="baseNotes"]').value.trim(),
-        stickerImage: card.querySelector('[data-flv="stickerImage"]').value.trim(),
-        idealFor: card.querySelector('[data-flv="idealFor"]').value.trim()
+        code: `EDITION NO. 0${idx + 1}`,
+        active: card.querySelector('[data-cr="active"]').checked,
+        name: card.querySelector('[data-cr="name"]').value.trim(),
+        jewelHex: card.querySelector('[data-cr="jewelHex"]').value,
+        subtitle: card.querySelector('[data-cr="subtitle"]').value.trim(),
+        badge: card.querySelector('[data-cr="badge"]').value.trim(),
+        image: card.querySelector('[data-cr="image"]').value.trim(),
+        stickerImage: card.querySelector('[data-cr="stickerImage"]').value.trim(),
+        idealFor: card.querySelector('[data-cr="idealFor"]').value.trim(),
+        summary: card.querySelector('[data-cr="summary"]').value.trim(),
+        sizeOverrides: overrides
       });
     });
-    STATE.flavours = updatedFlavours;
+    STATE.creations = updatedCreations;
 
-    // Collect Segments
+    // 3. Collect Storefront Segments
     const brandUpdates = {
       NAME: "NOTICE",
       HERO_TITLE: document.getElementById("segHeroTitle").value.trim(),
@@ -1451,8 +1646,8 @@
     if (isBackendLive()) {
       const res = await postAdmin({
         action: "saveMasterState",
-        catalog: updatedCatalog,
-        flavours: updatedFlavours,
+        creations: updatedCreations,
+        sizes: updatedSizes,
         brand: brandUpdates
       });
       if (!res.ok) {
@@ -1461,19 +1656,16 @@
       }
     }
 
-    showToast("All Vessels, Flavours, Stickers & Storefront Segments published live!");
+    showToast("All Creations, Sizes, Stickers, Prices & Storefront Segments published live!");
   }
 
   /* ========================================================================
      GLOBAL EVENTS & INITIALIZATION
      ======================================================================== */
   document.addEventListener("click", (e) => {
-    const pdp = e.target.closest("[data-open-pdp]");
-    if (pdp) return openProductDrawer(pdp.dataset.openPdp);
-
-    const add = e.target.closest("[data-add-sku]");
-    if (add) {
-      addToBag(add.dataset.addSku);
+    const addSizeBtn = e.target.closest("[data-add-creation]");
+    if (addSizeBtn) {
+      addToBag(addSizeBtn.dataset.addCreation, addSizeBtn.dataset.addSize);
       return openBagDrawer();
     }
 
@@ -1493,7 +1685,6 @@
     await discoverGitHubRepoImages();
     applyBrandAndSegments();
 
-    // Scroll Reveal Observer
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1507,11 +1698,15 @@
     const page = document.body.dataset.page;
     if (page === "storefront") {
       initHeroMistCanvas();
-      renderFlavourAtelier();
-      renderVesselGrid();
-      initEconomicsCalculator();
+      renderCreationsGrid();
+      initMoodCalibrator();
+      initAiConcierge();
       initCheckout();
       initBatchVerifier();
+      syncLiveStorefront();
+    } else if (page === "product") {
+      renderProductPage();
+      initCheckout();
       syncLiveStorefront();
     } else if (page === "track") {
       initTrackingPage();
